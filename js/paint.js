@@ -77,16 +77,22 @@ float s = pow(max(dot(normalize(vec3(-g * 5., 1.)), normalize(vec3(-.35, .55, 1.
 o = vec4(c + .22 * s, 1.); }`,
 };
 
-// the simulation runs on its own hidden canvas and is copied into the box's plain canvas, so a box keeps its picture
-// when its simulation is put away; phones only allow a few live simulations at once
-function make(dc) {
-  const cv = document.createElement("canvas"), d2 = dc.getContext("2d");
+// one WebGL context draws every box. A box keeps its fields in textures of its own and borrows the shared canvas only
+// for the moment its picture is drawn and copied into the box's plain canvas, so a box keeps its picture when its
+// fields are put away. One context: the shaders compile once, and nothing is made while you scroll
+const KD = .45;   // dye texels per CSS pixel at a pixel ratio of 1 (the marble is soft: more doesn't show)
+let X = null;
+function shared() {
+  if (X) return X.dead ? null : X;
+  X = { dead: true };
+  const cv = document.createElement('canvas'); cv.width = cv.height = 16;
   const gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) return null;
   function compile(src) {
-    const sh = (type, s) => { const x = gl.createShader(type); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x };
-    const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, HEAD + src));
-    gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const sh = (type, s) => { const x = gl.createShader(type); gl.shaderSource(x, s); gl.compileShader(x); return x };
+    const p = gl.createProgram(), v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, HEAD + src); gl.attachShader(p, v); gl.attachShader(p, f);
+    gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(f) || gl.getProgramInfoLog(p));
     const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
     for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name) }
     return { p, u };
@@ -94,10 +100,18 @@ function make(dc) {
   let PG;
   try { PG = Object.fromEntries(Object.entries(FS).map(([k, s]) => [k, compile(s)])) }
   catch (e) { console.warn('paint:', e.message); return null }
-  document.documentElement.classList.add('has-paint');
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); X.dead = true });
+  X = { cv, gl, PG, dead: false };
+  return X;
+}
 
+function make(dc) {
+  const C = shared(); if (!C) return null;
+  const { cv, gl, PG } = C, d2 = dc.getContext("2d");
+  document.documentElement.classList.add('has-paint');
+  const made = [];
   function target(w, h, fmt) {
     const [ifmt, f, ty] = fmt === 1 ? [gl.R16F, gl.RED, gl.HALF_FLOAT] : fmt === 2 ? [gl.RG16F, gl.RG, gl.HALF_FLOAT] : [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT];
     const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -108,6 +122,8 @@ function make(dc) {
     return { tex, fb, w, h, free() { gl.deleteTexture(tex); gl.deleteFramebuffer(fb) } };
   }
   const pair = (w, h, fmt) => { let a = target(w, h, fmt), b = target(w, h, fmt); return { get r() { return a }, get w() { return b }, swap() { [a, b] = [b, a] }, free() { a.free(); b.free() } } };
+  // the picture size of this box (dye texels); the shared canvas is at least this big, and this box draws in its lower left
+  let DW = 8, DH = 8;
   function run(prog, out, uni = {}) {
     const P = PG[prog]; gl.useProgram(P.p); let unit = 0;
     for (const [k, v] of Object.entries(uni)) {
@@ -115,26 +131,29 @@ function make(dc) {
       if (v && v.tex) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, v.tex); gl.uniform1i(loc, unit++) }
       else if (Array.isArray(v)) gl['uniform' + v.length + 'f'](loc, ...v); else gl.uniform1f(loc, v);
     }
-    if (out) { gl.bindFramebuffer(gl.FRAMEBUFFER, out.fb); gl.viewport(0, 0, out.w, out.h) } else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height) }
+    if (out) { gl.bindFramebuffer(gl.FRAMEBUFFER, out.fb); gl.viewport(0, 0, out.w, out.h) } else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, DW, DH) }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
   // each box gets a marble of its own
   const seed = [Math.random() * 40, Math.random() * 40];
-  let W = 0, H = 0, quiet = 0, vel, dye, prs, dv, crl, cell = 6, t = Math.random() * 100, last = 0, still = true;
-  const P = { cv, key: null, splats: [], prev: null, used: 0 };
+  let W = 0, H = 0, quiet = 0, vel, dye, prs, dv, crl, cell = 6, t = Math.random() * 100, last = 0, still = true, gone = false;
+  const P = { key: null, splats: [], prev: null, used: 0, get dead() { return gone || C.dead } };
   function size() {
     const r = dc.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
     if (!w || !h || (w === W && h === H)) return false;
-    W = w; H = h; const k = Math.min(devicePixelRatio || 1, 2) * .75;
-    cv.width = Math.max(8, Math.round(w * k)); cv.height = Math.max(8, Math.round(h * k)); dc.width = cv.width; dc.height = cv.height;
+    W = w; H = h; const k = Math.min(devicePixelRatio || 1, 1.5) * KD;
+    DW = Math.max(8, Math.round(w * k)); DH = Math.max(8, Math.round(h * k)); dc.width = DW; dc.height = DH;
     for (const x of [vel, dye, prs, dv, crl]) if (x) x.free();
     const gw = Math.max(8, Math.round(w / cell)), gh = Math.max(4, Math.round(h / cell));
-    vel = pair(gw, gh, 2); prs = pair(gw, gh, 1); dv = target(gw, gh, 1); crl = target(gw, gh, 1); dye = pair(cv.width, cv.height, 4);
+    vel = pair(gw, gh, 2); prs = pair(gw, gh, 1); dv = target(gw, gh, 1); crl = target(gw, gh, 1); dye = pair(DW, DH, 4);
     run('base', dye.r, { t, asp: w / h, seed }); still = true;
     return true;
   }
-  const show = () => { run('show', null, { S: dye.r, st: [1 / cv.width, 1 / cv.height] }); d2.drawImage(cv, 0, 0) };
+  const show = () => {
+    if (cv.width < DW || cv.height < DH) { cv.width = Math.max(cv.width, DW); cv.height = Math.max(cv.height, DH) }
+    run('show', null, { S: dye.r, st: [1 / DW, 1 / DH] }); d2.drawImage(cv, 0, cv.height - DH, DW, DH, 0, 0, DW, DH);
+  };
   function step(dt) {
     const vt = [1 / vel.r.w, 1 / vel.r.h], asp = W / H;
     for (const [x, y, dx, dy] of P.splats.splice(0)) {
@@ -169,21 +188,17 @@ function make(dc) {
     show(); settle(dt);
     return !still;
   };
-  P.free = () => { P.dead = true; try { gl.getExtension('WEBGL_lose_context')?.loseContext() } catch {} };
-  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); P.dead = true });
+  P.free = () => { gone = true; for (const x of [vel, dye, prs, dv, crl]) if (x) x.free(); vel = dye = prs = dv = crl = null };
   return P;
 }
 
 
+// boxes with fields at once; past this the one off screen longest gives its fields back (its picture stays)
 const pool = [], MAXGL = /Android|iPhone|iPad|Mobi/.test(navigator.userAgent) ? 5 : 8;
-let raf = 0, can = null;
-// can this browser run it at all
-function probe() {
-  if (can !== null) return can;
-  try { const c = document.createElement('canvas'), g = c.getContext('webgl2'); can = !!(g && g.getExtension('EXT_color_buffer_float')); g && g.getExtension('WEBGL_lose_context')?.loseContext() } catch { can = false }
-  return can;
-}
-// a live simulation for a box on screen; if too many are live, put away the one that has been off screen longest
+let raf = 0;
+// can this browser run it at all: the shared context is made on the first box
+const probe = () => !!shared();
+// fields for a box on screen; if too many boxes have them, put away the one that has been off screen longest
 function ensure(r, now) {
   if (r.gl && !r.gl.dead) return r.gl;
   r.gl = null;
@@ -206,9 +221,9 @@ function loop(now) {
     r.seen = now;
     const g = ensure(r, now); if (!g) continue;
     if (r.splats.length) g.splats.push(...r.splats.splice(0));
-    // at rest the current is slow: 30 frames a second is enough; a push gets every frame
+    // at rest the current is slow: 20 frames a second is enough; a push gets every frame
     const pushing = r.wants || g.splats.length;
-    if (!pushing && now - (r.drawn || 0) < 30) { live = true; continue }
+    if (!pushing && now - (r.drawn || 0) < 48) { live = true; continue }
     r.drawn = now;
     r.wants = g.frame(now, false);
     live = true;
