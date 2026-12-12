@@ -6,7 +6,7 @@
 <title>SI · Joyren Terken</title>
 <meta name="description" content="SI keeps every coding agent session (Claude Code, Codex, Gemini CLI or a shell) in one window and shows which one needs you. Open source; Joyren Terken made it by directing AI agents.">
 <link rel="canonical" href="https://devcrazycube.github.io/si">
-<meta name="theme-color" content="#0b0b15">
+<meta name="theme-color" content="#050507">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -27,7 +27,7 @@
 /* VOICE a portfolio that feels like the products Joyren makes: quiet, exact, one living colour
    IDEA SI in glass mode: the page is frosted glass over dark silk, and SI's paint is the one thing alive
    PICTURE the name and a year of GitHub work pressed into a window of live paint; every section title is filled with the same paint
-   COLOUR night navy #0b0b15, lavender light in the silk; ink #efebf7; the rainbow only as paint, in a few words and on hover
+   COLOUR near-black #050507 (not #000, which smears on phone OLEDs), violet-tinted glass; ink #efebf7; the rainbow only as paint, in a few words and on hover
    TYPE Figtree (SI's own font) on one scale: name 800, section titles 800 in paint, project names 760, lead 540, body 500 at 18px, small 15px; JetBrains Mono only for file names and file contents
    LAYOUT one 1240px column; every block starts on the same left edge, a title with its one sentence under it; phone: one column */
 @font-face{font-family:"FT";src:url(a/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -648,6 +648,115 @@ body:not(:has(.page.on)) footer{visibility:hidden}
     .gls::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;opacity:.75;background:conic-gradient(from 200deg,rgb(244 114 182/.6),rgb(192 132 252/.3) 25%,rgb(125 211 252/.6) 50%,rgb(167 139 250/.25) 75%,rgb(244 114 182/.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
     #hero-paint,.chead .panel,.vglass{box-shadow:0 60px 100px -50px rgb(0 0 0/.85),0 24px 40px -30px rgb(0 0 0/.6)}
     </style>
+<style>
+/* site20: About as one column of type: the statement with its sentence under it, the card beside it, then the path */
+@media(min-width:981px){.ab-top{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,96px);align-items:start}}
+@media(max-width:980px){.ab-top{gap:28px;align-items:start}}
+.ab-main{display:grid;gap:clamp(18px,1.8vw,28px)}
+.ab-main .ab-say{max-width:21ch}
+.ab-main .ab-how{margin:0;max-width:44ch;color:var(--ink2);font-size:clamp(18px,1.45vw,22px);line-height:1.55}
+.ab-top>.me{grid-column:2;grid-row:1;align-self:start;margin-top:.5em}
+.trail{max-width:none;margin-top:clamp(56px,6vw,104px)}
+.trail li{grid-template-columns:minmax(0,10em) minmax(0,5fr) minmax(0,6fr);align-items:baseline;gap:6px clamp(24px,3vw,56px);padding:clamp(22px,2.2vw,32px) 0;border:0}
+.trail li:last-child{border:0}
+.trail .when{color:var(--ink2);font-size:16px;font-weight:600}
+.trail b{font-size:clamp(22px,2vw,30px);font-weight:740;letter-spacing:-.022em;line-height:1.15}
+.trail p{grid-column:3;font-size:clamp(16px,1.2vw,18px);line-height:1.55}
+@media(min-width:981px){body.piped .dates li{opacity:.45}body.piped .dates li.lit{opacity:1}}
+@media(max-width:980px){.ab-top>.me{grid-column:1;grid-row:auto;margin-top:8px}.trail li{grid-template-columns:minmax(0,1fr);gap:4px}.trail p{grid-column:1}}
+/* the steps: a staircase the liquid runs down, no boxes; each step is its words on the tread */
+.stops li,.stops li.lit{background:none;box-shadow:none;border-radius:0}
+.stops li{padding:0}
+.stops li{gap:6px}
+.stops .when{font-size:14px;font-weight:650;color:var(--ink3)}
+.stops b{font-size:clamp(21px,1.8vw,27px);font-weight:740;letter-spacing:-.02em;line-height:1.15}
+.stops p{font-size:clamp(16px,1.2vw,18px);line-height:1.55;max-width:34ch}
+@media(min-width:981px){
+  .stops{grid-template-columns:minmax(0,1fr);gap:clamp(30px,3vw,46px);padding:0;--tw:min(30em,46%)}
+  .stops li{margin-left:calc(var(--k) * (100% - var(--tw) - 48px) / 4);width:var(--tw);padding-left:48px}
+  .stops li:nth-child(1){--k:0}.stops li:nth-child(2){--k:1}.stops li:nth-child(3){--k:2}.stops li:nth-child(4){--k:3}.stops li:nth-child(5){--k:4}
+  .stops .node{left:0;top:.15em}
+  .road{margin-top:clamp(40px,4vw,64px)}
+  body:not(.piped) .road-tube{left:9px;right:auto;top:0;bottom:0;width:4px;height:auto}
+}
+</style>
+<style id="blk">
+    /* BLACK (owner: "make it black", 2026-12-12): near-black instead of the silk. #050507, not #000: pure black smears on phone OLEDs.
+       On black, frosted glass has nothing to frost and turns grey plastic, so each glass surface gets a faint violet body
+       (it used to borrow that colour from the silk), a brighter bevel and rim, and the five timeline cards are lifted */
+    body{background:#050507}
+    .bg{display:none}
+    .top.solid{background:rgb(5 5 7/.66)}
+    .lg{background:linear-gradient(160deg,rgb(167 139 250/.12),rgb(139 124 246/.04) 45%,rgb(125 150 250/.07))}
+    .lg::before{background:linear-gradient(172deg,rgb(240 234 255/.2),rgb(255 255 255/0) 26%),radial-gradient(90% 50% at 18% -6%,rgb(196 181 253/.16),transparent 60%);box-shadow:inset 0 2px 1px -1px rgb(255 255 255/.75),inset 0 -3px 8px -2px rgb(0 0 0/.4),inset 0 0 0 var(--wall) rgb(196 181 253/.05),inset 0 0 34px rgb(167 139 250/.08)}
+    .lg::after{background:linear-gradient(135deg,rgb(255 255 255/.95),rgb(221 214 254/.22) 28%,rgb(196 181 253/.06) 50%,rgb(196 181 253/.16) 72%,rgb(255 255 255/.65))}
+    .vessel.lg{background:linear-gradient(160deg,rgb(167 139 250/.1),rgb(139 124 246/.03) 45%,rgb(125 150 250/.06))}
+    .vessel.lg::before{background:linear-gradient(176deg,rgb(240 234 255/.16),rgb(255 255 255/0) 12%),radial-gradient(60% 18% at 20% 0%,rgb(196 181 253/.14),transparent 70%)}
+    .contact .panel.lg{background:rgb(24 19 38/.86)}
+    .glass{background:linear-gradient(160deg,rgb(167 139 250/.12),rgb(139 124 246/.035) 60%);box-shadow:inset 0 1px 0 rgb(255 255 255/.26),inset 0 0 0 1px rgb(196 181 253/.12),0 40px 80px -40px rgb(0 0 0/.65)}
+    .pn-glass{background:linear-gradient(160deg,rgb(167 139 250/.11),rgb(139 124 246/.035) 60%);box-shadow:inset 0 1px 0 rgb(255 255 255/.24),inset 0 0 0 1px rgb(196 181 253/.12),0 40px 80px -40px rgb(0 0 0/.6)}
+    .nx .next{background:linear-gradient(160deg,rgb(167 139 250/.13),rgb(139 124 246/.035) 55%,rgb(125 150 250/.07));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.24),inset 0 0 0 1px rgb(196 181 253/.12),0 60px 100px -50px rgb(0 0 0/.85),0 24px 40px -30px rgb(0 0 0/.6)}
+    .me-row,.me-tile{background:linear-gradient(160deg,rgb(196 181 253/.13),rgb(139 124 246/.05)),rgb(20 16 34/.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 0 0 1px rgb(196 181 253/.1),0 8px 20px -12px rgb(0 0 0/.5)}
+    .ic-c{background:rgb(196 181 253/.14)}
+    .st-tab{background:linear-gradient(160deg,rgb(167 139 250/.1),rgb(139 124 246/.03)),rgb(16 13 30/.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.2),inset 0 0 0 1px rgb(196 181 253/.09)}
+    .st-tab:hover{background:linear-gradient(160deg,rgb(167 139 250/.16),rgb(139 124 246/.05)),rgb(16 13 30/.5)}
+    .st-tab.on{background:linear-gradient(160deg,rgb(196 181 253/.3),rgb(139 124 246/.12) 60%,rgb(125 150 250/.14));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.6),inset 0 0 0 1px rgb(221 214 254/.2),0 12px 30px -14px rgb(0 0 0/.6),0 10px 34px -16px rgb(139 124 246/.45)}
+    .st-view{background:linear-gradient(160deg,rgb(167 139 250/.07),rgb(139 124 246/.02)),rgb(12 10 22/.7);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.3),inset 0 0 0 1px rgb(196 181 253/.1),0 24px 60px -26px rgb(0 0 0/.65)}
+    @media(prefers-reduced-motion:no-preference){.stops li{opacity:.45}.stops li.lit{opacity:1}}
+</style>
+<style id="s21">
+/* site21 (owner, 2026-12-12): air above the skills title; colour in How; Schools first without the hole; SI's screens
+   in one frame that holds still; on a project page the next project is the last panel, and it fills */
+#p-home #skills{margin-top:clamp(120px,12vw,210px)}
+
+/* How: the liquid shows through the glass, and the open rule is lit in the liquid's colours */
+.st-tab{background:linear-gradient(160deg,rgb(167 139 250/.12),rgb(139 124 246/.04)),rgb(16 13 30/.3);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7)}
+.st-tab:hover{background:linear-gradient(160deg,rgb(167 139 250/.2),rgb(139 124 246/.07)),rgb(16 13 30/.3)}
+.st-tab.on{background:linear-gradient(115deg,rgb(244 114 182/.5),rgb(167 139 250/.42) 45%,rgb(96 165 250/.42));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.6),inset 0 0 0 1px rgb(255 255 255/.18),0 14px 40px -14px rgb(192 132 252/.6)}
+.st-tab.on .st-bar{background:rgb(255 255 255/.25)}
+.st-tab.on .st-bar i{background:#fff}
+.st-view{background:linear-gradient(160deg,rgb(167 139 250/.12),rgb(139 124 246/.03) 60%),rgb(12 10 22/.42);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8)}
+
+/* Schools first: the film and its words side by side, no empty columns between them */
+@media(min-width:981px){
+  .cs .film:not(.wide){grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(48px,6vw,112px)}
+  .cs .film:not(.wide) .fm{grid-column:1}
+  .cs .film:not(.wide) .prose{grid-column:2;max-width:46ch}
+  .cs .film:not(.wide) .prose{font-size:clamp(18px,1.4vw,21px)}
+  .cs .film:not(.wide) .prose .lead{font-size:clamp(23px,1.9vw,30px);max-width:30ch}
+  .cs .film:not(.wide) .vglass{max-width:400px}
+}
+
+/* SI's screens: one glass frame holds still while the captions pass, like StudySync's phone */
+.scr-win{--pw:clamp(8px,.8vw,12px);position:relative;padding:var(--pw);border-radius:calc(var(--r) + 6px);background:linear-gradient(160deg,rgb(196 181 253/.14),rgb(139 124 246/.04) 55%,rgb(125 150 250/.08));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.28),inset 0 0 0 1px rgb(196 181 253/.14),0 60px 100px -50px rgb(0 0 0/.85),0 24px 40px -30px rgb(0 0 0/.6)}
+.scr-win img{display:block;width:100%;height:auto;border-radius:calc(var(--r) - 4px);background:#000}
+.scr-stick .scr-win::before{content:"";display:block;aspect-ratio:1400/904;border-radius:calc(var(--r) - 4px);background:#000}
+.scr-stick .scr-win>img{position:absolute;inset:var(--pw);width:calc(100% - 2 * var(--pw));height:calc(100% - 2 * var(--pw));object-fit:contain;opacity:0}
+.scr-stick .scr-win>img.on{opacity:1}
+.si-scr .scr-g{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.si-scr .scr-stick{top:max(96px,calc(50svh - 300px));justify-items:stretch}
+.si-scr .scr-caps li{max-width:24ch}
+@media(max-width:980px){.si-scr .scr-caps li{flex-basis:min(86vw,520px)}}
+
+/* the last panel's words: light over the empty glass; a copy in the dark ink shows only where the liquid stands */
+.contact .panel{color:var(--ink)}
+.contact .btn.ghost{background:rgb(255 255 255/.82);color:var(--plum)}
+.contact .btn.ghost:hover{background:#fff}
+.twin{position:absolute;inset:var(--wall,0px);z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--in) - var(--wall,0px));border-radius:calc(var(--r) - var(--wall,0px));color:var(--plum);pointer-events:none;clip-path:inset(100% 0 0 0)}
+.twin .acts{visibility:hidden}
+
+/* next project: the last panel on a project page */
+.nxe .panel{text-decoration:none;min-height:min(70svh,620px)}
+.nx-t{position:relative;z-index:2;display:grid;justify-items:start;gap:clamp(10px,1.2vw,18px)}
+.nxe .lbl{font-size:clamp(18px,1.5vw,22px);font-weight:650;color:inherit}
+.nxe h2{font-size:clamp(52px,11vw,190px)}
+.nxe .row2{align-items:center;flex-wrap:nowrap}
+.nxe .row2 p{max-width:32ch}
+.nxe .go{display:grid;place-items:center;flex:none;width:clamp(60px,6vw,92px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;transition:transform .6s var(--ease)}
+.nxe .go .ar{width:36%;height:36%}
+.nxe .panel:hover .go{transform:rotate(-45deg)}
+.nxe .panel:focus-visible{outline:2px solid #fff;outline-offset:4px}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><img alt="" id="silk"></div>
@@ -655,7 +764,7 @@ body:not(:has(.page.on)) footer{visibility:hidden}
 
 <header class="top"><div class="in">
   <a class="brand" href="./" aria-label="Joyren Terken, home"><span class="alive" aria-hidden="true"></span>Joyren Terken</a>
-  <nav aria-label="Main"><a class="ul" href="./#about">About</a><a class="ul" href="./#work">Work</a><a class="ul" href="./#how">How I work</a></nav>
+  <nav aria-label="Main"><a class="ul" href="./#about">About</a><a class="ul" href="./#work">Projects</a><a class="ul" href="./#how">How I work</a></nav>
   <a class="talk ul" href="./#contact">Let's talk<svg class="ar"><use href="#arr"/></svg></a>
 </div></header>
 
@@ -678,8 +787,10 @@ body:not(:has(.page.on)) footer{visibility:hidden}
     <div class="ab3 bare">
       <div class="sh"><h2 class="fh tt"><span class="t">About</span></h2></div>
       <div class="ab-top">
-        <p class="ab-say">I'm Joyren, 22. I build software by directing <span class="fh inl"><span class="t">AI agents</span></span>, and I run <span class="fh inl"><span class="t">StudySync</span></span>, the company I registered in November 2026.</p>
-        <p class="ab-how">I read code, but I don't write it by hand. I decide what is worth building, write the brief and the rules, and check every result before it ships.</p>
+        <div class="ab-main">
+          <p class="ab-say">I'm Joyren, 22. I build software by directing <span class="fh inl"><span class="t">AI agents</span></span>, and I run <span class="fh inl"><span class="t">StudySync</span></span>, the company I registered in November 2026.</p>
+          <p class="ab-how">I read code, but I don't write it by hand. I decide what is worth building, write the brief and the rules, and check every result before it ships.</p>
+        </div>
         <aside class="me lg" id="me">
           <div class="me-in">
             <div class="me-row"><span class="ic-c on"><svg aria-hidden="true"><use href="#i-brief"/></svg></span><span class="me-t"><b>Open for work</b><small>Building with AI agents</small></span><span class="tog" role="img" aria-label="On"><i></i></span></div>
@@ -691,20 +802,18 @@ body:not(:has(.page.on)) footer{visibility:hidden}
           </div>
         </aside>
       </div>
-      <div class="road">
-        <span class="road-tube" aria-hidden="true"><i></i></span>
-        <ol class="stops">
-          <li><span class="node" aria-hidden="true"></span><span class="when">Before software</span><b>Hospitality and food production</b><p>Cafés, restaurants and food production: Vermaat, Delifrance, Kromme Toeter, Wok Parkstad Plaza, Sofine Foods. Tempo and precision under pressure come from there.</p></li>
-          <li><span class="node" aria-hidden="true"></span><span class="when">Finished</span><b>Mbo 4 Software Developer</b><p>Vista college. Where I learned to read code.</p></li>
-          <li><span class="node" aria-hidden="true"></span><span class="when">2024</span><b>Intern, Zuyd Data Intelligence</b><p>Reinforcement learning, from simulation to a self-built car.</p></li>
-          <li><span class="node" aria-hidden="true"></span><span class="when">2025 to now</span><b>Applied Data Science and AI</b><p>Zuyd Hogeschool, bachelor.</p></li>
-          <li><span class="node" aria-hidden="true"></span><img class="st-ic" src="a/ss-icon.png" alt="" width="40" height="40"><span class="when">2026 to now</span><b>Founder, StudySync</b><p>Product, direction and sales of a study app for schools.</p></li>
-        </ol>
-      </div>
+      <ol class="dates trail" aria-label="My path so far">
+        <li><span class="when">Before software</span><b>Hospitality and food production</b><p>Cafés, restaurants and food production: Vermaat, Delifrance, Kromme Toeter, Wok Parkstad Plaza, Sofine Foods. Tempo and precision under pressure come from there.</p></li>
+        <li><span class="when">Finished</span><b>Mbo 4 Software Developer</b><p>Vista college. Where I learned to read code.</p></li>
+        <li><span class="when">2024</span><b>Intern, Zuyd Data Intelligence</b><p>Reinforcement learning, from simulation to a self-built car.</p></li>
+        <li><span class="when">2025 to now</span><b>Applied Data Science and AI</b><p>Zuyd Hogeschool, bachelor.</p></li>
+        <li><span class="when">2026 to now</span><b>Founder, StudySync</b><p>Product, direction and sales of a study app for schools.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section id="work" class="frame work" aria-label="Selected work">
+  <section id="work" class="frame work">
+    <div class="sh"><h2 class="fh tt"><span class="t">Projects</span></h2><p class="lead">Two products and a research lab, each built by directing AI agents.</p></div>
     <div class="vessel lg">
     <div class="liquid" id="work-paint" aria-hidden="true"></div>
     <div class="repos">
@@ -757,9 +866,9 @@ body:not(:has(.page.on)) footer{visibility:hidden}
   </section>
 
   <section id="skills" class="frame">
+    <div class="sh"><h2 class="fh tt"><span class="t">The skills</span></h2><p class="lead">22 skills in one git repository, read by Claude Code, Codex and Gemini. Pick one to read real lines from it.</p></div>
     <div class="pn pn-dark sk">
       <div class="sk-side">
-        <div class="sh"><h2 class="fh tt"><span class="t">The skills</span></h2><p class="lead">22 skills in one git repository, read by Claude Code, Codex and Gemini. Pick one to read real lines from it.</p></div>
         <div class="sk-l" id="skL" role="tablist" aria-label="Skills"></div>
         <p class="vend lbl">Plus 4 from the makers of tools I use: supabase, supabase-postgres-best-practices, chainstack and find-skills.</p>
       </div>
@@ -822,7 +931,7 @@ body:not(:has(.page.on)) footer{visibility:hidden}
 <section class="page case" id="p-studysync" data-title="StudySync · Joyren Terken" data-desc="StudySync turns course material from a school's learning platform into flashcards, quizzes and a weekly practice path. Joyren Terken founded it and builds it by directing AI agents.">
 <header class="chead ss"><div class="panel glass paint-host"><span class="rim"></span>
 <div class="ctext">
-<a class="back" href="./#work"><svg class="ar"><use href="#arr"/></svg>All work</a>
+<a class="back" href="./#work"><svg class="ar"><use href="#arr"/></svg>All projects</a>
 <div><p class="lbl">Founder · product, design calls and sales · April 2026 to now</p><h1>StudySync</h1><p class="d">Course material from the school's learning platform, turned into flashcards, quizzes and a weekly path.</p></div>
 <p class="lbl">Next.js · Express · Supabase · Android</p>
 </div>
@@ -916,15 +1025,11 @@ body:not(:has(.page.on)) footer{visibility:hidden}
 </div>
 
 </section>
-<section class="sec wrap cs nx"><a class="next" href="si"><div><span class="lbl">Next case</span><span class="ttl fh"><span class="t">SI</span></span></div><span class="go"><svg class="ar"><use href="#arr"/></svg></span></a></section>
-<section class="contact frame cend">
-    <div class="panel paint-host lg endp">
-      <h2>Let's<br>talk.</h2>
-      <div class="row2">
-        <p>I'm looking for a job where building with AI agents is the work. On site in Limburg, or remote.</p>
-        <div class="acts"><button class="btn mag" type="button" data-copy><span>officialjoy04@gmail.com</span></button><a class="btn ghost mag" href="https://www.linkedin.com/in/joyren-terken-0bb02429a" target="_blank" rel="noopener"><span>LinkedIn</span></a><a class="btn ghost mag" href="https://github.com/DevCrazyCube" target="_blank" rel="noopener"><span>GitHub</span></a></div>
-      </div>
-    </div>
+<section class="contact frame cend nxe">
+    <a class="panel paint-host lg endp" href="si">
+      <div class="nx-t"><span class="lbl">Next project</span><h2>SI</h2></div>
+      <div class="row2"><p>Every coding agent session in one window, and which one needs you.</p><span class="go" aria-hidden="true"><svg class="ar"><use href="#arr"/></svg></span></div>
+    </a>
   </section>
 </section>
 
@@ -932,7 +1037,7 @@ body:not(:has(.page.on)) footer{visibility:hidden}
 <section class="page case" id="p-si" data-title="SI · Joyren Terken" data-desc="SI keeps every coding agent session (Claude Code, Codex, Gemini CLI or a shell) in one window and shows which one needs you. Open source; Joyren Terken made it by directing AI agents.">
 <header class="chead si"><div class="panel paint-host glow" id="si-paint">
 <div class="ctext">
-<a class="back" href="./#work"><svg class="ar"><use href="#arr"/></svg>All work</a>
+<a class="back" href="./#work"><svg class="ar"><use href="#arr"/></svg>All projects</a>
 <div><p class="lbl">Idea, product and direction · 2026 · open source</p><h1>SI</h1><p class="d">One window for all my coding agents, and one agent that keeps an eye on the rest. This paint is SI's own.</p></div>
 <p class="lbl">Electron · tmux · Linux · Android</p>
 </div>
@@ -952,21 +1057,20 @@ body:not(:has(.page.on)) footer{visibility:hidden}
 <div class="road">
 <span class="road-tube" aria-hidden="true"><i></i></span>
 <ol class="stops">
-<li><span class="node" aria-hidden="true"></span><span class="when">1</span><b>Working</b><p>The agent is busy. SI leaves it alone.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">2</span><b>Needs approval</b><p>It wants to run something and asks first. Its options become buttons.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">3</span><b>Waiting for your reply</b><p>It finished its turn with a question for me.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">4</span><b>Ready to review</b><p>It stopped and left changes for me to look at.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">5</span><b>Done</b><p>Finished, and out of the way.</p></li>
+<li><span class="node" aria-hidden="true"></span><b>Working</b><p>The agent is busy. SI leaves it alone.</p></li>
+<li><span class="node" aria-hidden="true"></span><b>Needs approval</b><p>It wants to run something and asks first. Its options become buttons.</p></li>
+<li><span class="node" aria-hidden="true"></span><b>Waiting for your reply</b><p>It finished its turn with a question for me.</p></li>
+<li><span class="node" aria-hidden="true"></span><b>Ready to review</b><p>It stopped and left changes for me to look at.</p></li>
+<li><span class="node" aria-hidden="true"></span><b>Done</b><p>Finished, and out of the way.</p></li>
 </ol>
 </div>
 </section>
 
-<section class="sec wrap cs" style="padding-top:clamp(60px,7vw,110px)">
-<div class="g12 shots">
-<figure class="b"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="a/si-session.webp" width="1400" height="904" alt="A session in SI" loading="lazy"></div><figcaption>A session as a chat, with its terminal and changes a tab away.</figcaption></figure>
-<figure class="c"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="a/si-briefing.webp" width="1400" height="904" alt="The morning briefing" loading="lazy"></div><figcaption>The morning briefing: what needs me first.</figcaption></figure>
-<figure class="d"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="a/si-memory.webp" width="1400" height="904" alt="SI's memory page" loading="lazy"></div><figcaption>The memory page: notes about me and each project.</figcaption></figure>
-<figure class="e"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="a/si-phone.webp" width="1400" height="740" alt="SI on the phone" loading="lazy"></div><figcaption>The phone app: answer an agent from anywhere.</figcaption></figure>
+<section class="sec wrap cs scr si-scr" aria-label="Four screens of SI">
+<div class="sh"><h2 class="fh tt"><span class="t">Inside SI</span></h2></div>
+<div class="scr-g">
+<div class="scr-ph"><div class="scr-stick"><div class="scr-win"><img src="a/si-session.webp" width="1400" height="904" alt="A session in SI" class="on"><img src="a/si-briefing.webp" width="1400" height="904" alt="The morning briefing" loading="lazy"><img src="a/si-memory.webp" width="1400" height="904" alt="SI's memory page" loading="lazy"><img src="a/si-phone.webp" width="1400" height="740" alt="SI on the phone" loading="lazy"></div></div></div>
+<ol class="scr-caps"><li class="on"><div class="scr-win scr-m"><img src="a/si-session.webp" width="1400" height="904" alt="A session in SI" loading="lazy"></div><b>A session</b><p>A chat, with its terminal and changes a tab away.</p></li><li><div class="scr-win scr-m"><img src="a/si-briefing.webp" width="1400" height="904" alt="The morning briefing" loading="lazy"></div><b>The morning briefing</b><p>What needs me first.</p></li><li><div class="scr-win scr-m"><img src="a/si-memory.webp" width="1400" height="904" alt="SI's memory page" loading="lazy"></div><b>Memory</b><p>Notes about me and about each project.</p></li><li><div class="scr-win scr-m"><img src="a/si-phone.webp" width="1400" height="740" alt="SI on the phone" loading="lazy"></div><b>On the phone</b><p>Answer an agent from anywhere.</p></li></ol>
 </div>
 </section>
 
@@ -1009,15 +1113,11 @@ Write tests for the date helpers  Done            Claude Code  orbit
 </div>
 
 </section>
-<section class="sec wrap cs nx"><a class="next" href="studysync"><div><span class="lbl">Next case</span><span class="ttl fh"><span class="t">StudySync</span></span></div><span class="go"><svg class="ar"><use href="#arr"/></svg></span></a></section>
-<section class="contact frame cend">
-    <div class="panel paint-host lg endp">
-      <h2>Let's<br>talk.</h2>
-      <div class="row2">
-        <p>I'm looking for a job where building with AI agents is the work. On site in Limburg, or remote.</p>
-        <div class="acts"><button class="btn mag" type="button" data-copy><span>officialjoy04@gmail.com</span></button><a class="btn ghost mag" href="https://www.linkedin.com/in/joyren-terken-0bb02429a" target="_blank" rel="noopener"><span>LinkedIn</span></a><a class="btn ghost mag" href="https://github.com/DevCrazyCube" target="_blank" rel="noopener"><span>GitHub</span></a></div>
-      </div>
-    </div>
+<section class="contact frame cend nxe">
+    <a class="panel paint-host lg endp" href="studysync">
+      <div class="nx-t"><span class="lbl">Next project</span><h2>StudySync</h2></div>
+      <div class="row2"><p>Course material from a school's learning platform, turned into weekly practice.</p><span class="go" aria-hidden="true"><svg class="ar"><use href="#arr"/></svg></span></div>
+    </a>
   </section>
 </section>
 </main>
@@ -1059,7 +1159,9 @@ const silk = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" pr
 <path d="M200 1500C640 1220 900 1120 1200 920S1700 560 2000 380" stroke="url(#r2)" stroke-width="240" fill="none" filter="url(#b1)"/>
 <path d="M-400 700C0 470 300 380 560 200S1000-120 1300-300" stroke="url(#r2)" stroke-width="160" fill="none" filter="url(#b1)" opacity=".7"/>
 </svg>`;
-$('#silk').src = URL.createObjectURL(new Blob([silk], {type: 'image/svg+xml'}));
+const drawSilk = () => { if (!$('#silk').src) $('#silk').src = URL.createObjectURL(new Blob([silk], {type: 'image/svg+xml'})); };
+if (getComputedStyle($('.bg')).display !== 'none') drawSilk();   // hidden on black: not drawn at all
+window.drawSilk = drawSilk;
 
 
 /* smooth scroll on GSAP's clock */
@@ -1077,7 +1179,12 @@ const goTo = (target, immediate) => {
 
 /* SI's paint in the hero, the closing panel and SI's page */
 [...['#hero-paint', '#end-paint', '#si-paint'].map(s => $(s)), ...$$('.liquid'), ...$$('.endp'), ...$$('.road-tube i'), ...$$('.fh'), ...$$('.chead .panel')].forEach(el => el && window.Paint && Paint.attach(el));
-$$('#hero-paint, #end-paint, .endp, .nx .next, .stage.lg, .vessel, .chead .panel, .vglass').forEach(el => el.insertAdjacentHTML('beforeend', '<i class="gls" aria-hidden="true"></i>'));
+$$('#hero-paint, #end-paint, .endp, .stage.lg, .vessel, .chead .panel, .vglass').forEach(el => el.insertAdjacentHTML('beforeend', '<i class="gls" aria-hidden="true"></i>'));
+$$('#end-paint, .endp').forEach(el => {
+  const t = document.createElement('div'); t.className = 'twin'; t.setAttribute('aria-hidden', 'true'); t.inert = true;
+  [...el.children].filter(c => !c.matches('canvas, .gls')).forEach(c => t.appendChild(c.cloneNode(true)));
+  el.appendChild(t);
+});
 
 /* videos play only while on screen */
 // the colour ring of a glow panel: the conic turns inside a still ring mask, big enough to cover the panel's corners
@@ -1236,7 +1343,7 @@ const LQ = [];
 const lqo = new IntersectionObserver(es => es.forEach(x => LQ.forEach(e => { if (e.host === x.target) { e.vis = x.isIntersecting; e.last = -1; } })), {rootMargin: '200px'});
 function lq(host, o = {}) {
   const cv = host && $('canvas.paint', host); if (!cv) return null;
-  const e = {host, cv, f: 0, pf: 0, k: 0, gain: 1, down: !!o.down, tube: !!o.tube, amp: o.amp || 6, stream: o.stream || 0, sx: o.sx || .5, hit: !!o.hit, last: -1, seed: Math.random() * 6};
+  const e = {host, cv, f: 0, pf: 0, k: 0, gain: 1, down: !!o.down, tube: !!o.tube, amp: o.amp || 6, twin: host.querySelector(':scope > .twin'), stream: o.stream || 0, sx: o.sx || .5, hit: !!o.hit, last: -1, seed: Math.random() * 6};
   LQ.push(e); lqo.observe(host); return e;
 }
 function clipOf(e, t) {
@@ -1247,14 +1354,14 @@ function clipOf(e, t) {
   if (e.tube) return w > h ? `inset(0 ${((1 - f) * 100).toFixed(2)}% 0 0 round 4px)` : `inset(0 0 ${((1 - f) * 100).toFixed(2)}% 0 round 4px)`;
   const y0 = h * (1 - f), sx = w * e.sx, u0 = t + e.seed;
   // the surface: calm when you stop, heavy and tilting while it fills
-  const A = Math.min(e.amp * (.3 + 1.7 * k), h * .14) * Math.min(1, f * 4, (1 - f) * 4);
-  const tilt = A * .9 * Math.sin(u0 * 1.3);
+  const A = Math.min(e.amp * (.8 + 2 * k), h * .2) * Math.min(1, f * 5, (1 - f) * 5);
+  const tilt = A * 1.1 * Math.sin(u0 * 1.3);
   // the pour runs while you scroll and thins to nothing when you stop
   const sw = e.stream * Math.min(1, k * 3.5) * Math.min(1, (1 - f) * 14);
   const hitE = e.stream ? Math.min(1, k * 3.5) : e.hit ? k : 0, R = e.stream ? Math.max(40, sw * 4.5) : 46;
   const wave = x => {
     const u = x / w;
-    let y = y0 + A * (.6 * Math.sin(u * 5.5 + u0 * 2.1) + .3 * Math.sin(u * 11 - u0 * 2.9) + .1 * Math.sin(u * 19 + u0 * 4.4)) + tilt * (u - .5) * 2;
+    let y = y0 + A * (.55 * Math.sin(u * 4.6 + u0 * 1.9) + .3 * Math.sin(u * 9.5 - u0 * 2.7) + .15 * Math.sin(u * 17 + u0 * 4.2)) + tilt * (u - .5) * 2;
     if (hitE > .01) { const d = Math.abs(x - sx); y += hitE * (Math.max(A, 5) * .32 * Math.sin(d / (R * .4) - u0 * 7) * Math.exp(-d / (R * 1.6)) + (e.stream ? sw * .3 : A * .8) * Math.exp(-(d * d) / (R * R))); }
     return y;
   };
@@ -1288,11 +1395,12 @@ gsap.ticker.add(() => {
     e.k = Math.min(1, e.k * .955 + Math.abs(e.f - e.pf) * e.gain); e.pf = e.f;
     const moving = e.f > .001 && e.f < .999;
     if (!moving && e.f === e.last) continue;
-    e.cv.style.clipPath = clipOf(e, t); e.last = e.f;
+    const c = clipOf(e, t); e.cv.style.clipPath = c; if (e.twin) e.twin.style.clipPath = c; e.last = e.f;
   }
 });
 ScrollTrigger.addEventListener('refresh', () => LQ.forEach(e => e.gainSet = false));
 const cl = v => typeof v === 'string' ? `clamp(${v})` : v;
+const BOTTOM = () => ScrollTrigger.maxScroll(window) - 2;   // the end of the page
 function fill(e, trigger, start, end) { if (e) e.st = gsap.fromTo(e, {f: 0}, {f: 1, ease: 'none', scrollTrigger: {trigger, start: cl(start), end: cl(end), scrub: .5}}).scrollTrigger; }
 function pour(root) {
   LQ.length = 0;
@@ -1300,8 +1408,8 @@ function pour(root) {
   // titles fill flat on a phone; on a desktop they are glass letters on the pipe network. The liquid words stay full.
   $$('.fh', root).forEach(h => { if (h.classList.contains('inl') || (P && h.classList.contains('tt'))) return; fill(lq(h, {amp: 9}), h, 'top 88%', 'top 50%'); });
   // the glass behind the work and the last panel: on a desktop the pipe decides when they start to fill
-  const work = lq($('#work-paint', root), {amp: 26}), end = lq($('#end-paint', root), {amp: 22});
-  if (!P) { fill(work, '.vessel', 'top 65%', 'bottom bottom'); fill(end, '#end-paint', 'top 95%', 'top 35%'); }
+  const work = lq($('#work-paint', root), {amp: 30}), end = lq($('#end-paint', root), {amp: 26});
+  if (!P) { fill(work, '.vessel', 'top 65%', 'bottom bottom'); fill(end, '#end-paint', 'top 95%', BOTTOM); }
   [['#me', {scale: 60}], ['.vessel', {scale: 90, bez: 56}], ['#end-paint', {scale: 80, bez: 52}]].forEach(([q, o]) => LG.watch($(q, root), o));
   // the road: the liquid runs through a tube and lights each stop it reaches (on a desktop the network does it)
   if (!P) roadFill(root);
@@ -1598,9 +1706,9 @@ const NET = (() => {
     if (road && nodes.length) { const rt = box(road); taps.push({kind: 'road', y: rt.t + rt.h / 2}); }
     $$('.vessel', pg).forEach(v => { const vb = box(v); taps.push({kind: 'vessel', y: vb.t + Math.min(vb.h * .3, H * .3), vb, liq: $('.liquid', v)}); });
     // a time line: a short tube off the trunk to each date
-    $$('.dates li', pg).forEach(li => { const t = box($('time', li) || li); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: box(li).l - 12, li}); });
+    $$('.dates li', pg).forEach(li => { const t = box($('time, .when', li) || li); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: box(li).l - 12, li}); });
     // the app screens' phone holds still while you read; a thin feed fills as the captions pass
-    $$('.scr-stick', pg).forEach(st => { const ph = $('.phone', st); if (!ph) return; const sb = box(ph); taps.push({kind: 'sticky', y: sb.t + sb.h * .32, sb, st}); });
+    $$('.scr-stick', pg).forEach(st => { const ph = $('.phone, .scr-win', st); if (!ph) return; const sb = box(ph); taps.push({kind: 'sticky', y: sb.t + sb.h * .32, sb, st}); });
     $$('.fh.tt', pg).forEach(h => {
       const tr = titleRuns(h); if (!tr.runs.length) return;
       const rad = Math.max(3.5, tr.R), r0 = tr.runs[0], S = r0.pts[0], t = unit(S, r0.pts[Math.min(4, r0.pts.length - 1)]);
@@ -1625,8 +1733,7 @@ const NET = (() => {
     net.trunk = trunk; net.y0 = s0; net.full = hero.b + 84 - s0;   // the outlet is always full: the cup is
     sleeve(Ox, hero.b, RT); if (ends) ring(net.c.l, tp[tp.length - 1][1], RT, 'x');
     const occ = new T.Mesh(new T.PlaneGeometry(hero.w, hero.h), OCC); occ.position.set(hero.l + hero.w / 2, -(hero.t + hero.h / 2), 400); occ.renderOrder = -1; root.add(occ);
-    const docMax = docH - H + H * FL;
-    net.end = !ends ? {after() {}} : {after: x => { const e = LQ.find(q => q.host === con); if (e) { e.f = clamp(x / Math.max(80, docMax - (s0 + trunk.len) - 10)); if (!e.gainSet) { e.gain = 3; e.gainSet = true; } } }};
+    net.end = !ends ? {after() {}} : {after: x => { const e = LQ.find(q => q.host === con); if (e) { e.f = clamp(x / Math.max(80, net.docH - (net.y0 + net.trunk.len) - 4)); if (!e.gainSet) { e.gain = 3; e.gainSet = true; } } }};
     // a line off the trunk at height y along pts; its liquid fills 1:1 with scroll unless told otherwise
     const branch = (y, pts, rad, o = {}) => {
       const parent = o.parent || root;
@@ -1637,12 +1744,26 @@ const NET = (() => {
     };
     for (const tp of taps) {
       if (tp.kind === 'road') {
-        // About: the road through the five stops, a bead at each; the tube's glass stops at every bead
-        const y = tp.y, xs = nodes.map(n => { const b = box(n); return b.l + b.w / 2; }), lis = $$('.stops li', pg), RN = RB * 1.9;
-        const ls = xs.map(x => bulb(x, y, RN));
-        const b = branch(y, [[X, y], [xs[xs.length - 1], y]], RB, {D: H * .32, cap1: false, holes: xs.map(x => [x - X - into(RN, RB), x - X + into(RN, RB)])});
-        const L = b.run.len;
-        b.after = () => { const s = b.run.f * L; xs.forEach((x, i) => { const lit = s >= x - X - 2; if (ls[i].visible !== lit) { ls[i].visible = lit; dirty = true; } lis[i] && lis[i].classList.toggle('lit', lit); }); };
+        // the steps: in from the trunk to the first stop, then down and over to each next one, round at every corner,
+        // a bead at each stop; the liquid runs down the stairs as you scroll, and each step lights when it gets there
+        const ps = nodes.map(n => { const b = box(n); return [b.l + b.w / 2, b.t + b.h / 2]; }), lis = $$('.stops li', pg), RN = RB * 1.9;
+        const y = ps[0][1], rc = 22, pts = [[X, y], ps[0]], at = [0];
+        for (let i = 1; i < ps.length; i++) {
+          const [x0] = ps[i - 1], [x1, y1] = ps[i];
+          pts.push([x0, y1 - rc], ...arcP(x0 + rc, y1 - rc, rc, 180, 90).slice(1), [x1, y1]); at.push(pts.length - 1);
+        }
+        const S = at.map(k => plen(pts.slice(0, k + 1)));
+        const ls = ps.map(([x, yy]) => bulb(x, yy, RN));
+        const b = branch(y, pts, RB, {cap1: false, step: 4, holes: S.map(v => [v - into(RN, RB), v + into(RN, RB)])});
+        const L = b.run.len, lead = H * .1, ky = ps.map(q => q[1] - y + lead);
+        // scroll past the first step maps onto length along the stairs, so the head is at a step when the front is
+        b.fill = x => {
+          let s = 0;
+          if (x <= 0) s = 0; else if (x < lead) s = S[0] * x / lead;
+          else { s = S[S.length - 1]; for (let i = 1; i < ky.length; i++) if (x < ky[i]) { s = S[i - 1] + (S[i] - S[i - 1]) * (x - ky[i - 1]) / (ky[i] - ky[i - 1]); break; } }
+          b.run.set(s / L);
+          ps.forEach((_, i) => { const lit = s >= S[i] - 2; if (ls[i].visible !== lit) { ls[i].visible = lit; dirty = true; } lis[i] && lis[i].classList.toggle('lit', lit); });
+        };
       } else if (tp.kind === 'vessel') {
         // Work: a short feed into the glass that holds the projects
         const y = tp.y, vb = tp.vb, liq = tp.liq;
@@ -1727,7 +1848,7 @@ ScrollTrigger.addEventListener('refresh', () => NET && NET.build());
 
 // how: scrolling through the run walks the four lessons and fills the stage; a tab jumps to its lesson
 function howRun(root) {
-  const run = $('#howRun', root), tabs = $$('.st-tab', root), ps = $$('.st-p', root), L = lq($('#stage-paint', root), {amp: 18});
+  const run = $('#howRun', root), tabs = $$('.st-tab', root), ps = $$('.st-p', root), L = lq($('#stage-paint', root), {amp: 24});
   if (!run) return;
   let cur = -1, st = null;
   const show = i => { if (i === cur) return; cur = i; tabs.forEach((t, j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i ? 'true' : 'false'); }); ps.forEach((p, j) => p.classList.toggle('on', j === i)); };
@@ -1740,7 +1861,7 @@ function howRun(root) {
     st = ScrollTrigger.create({trigger: run, start: () => 'top ' + Math.max(84, innerHeight * .1) + 'px', end: 'bottom bottom', invalidateOnRefresh: true, onUpdate: s => {
       const p = s.progress; show(Math.min(3, Math.floor(p * 4)));
       tabs.forEach((t, j) => t.style.setProperty('--p', Math.max(0, Math.min(1, p * 4 - j)).toFixed(3)));
-      if (L) L.f = NET && PIPED() && !NET.gate ? 0 : Math.min(1, .06 + p * 1.25);
+      if (L) { const tf = NET && PIPED() && !NET.gate ? 0 : Math.min(1, .34 + p * 1.1); if (tf !== L._t) { L._t = tf; gsap.to(L, {f: tf, duration: .8, ease: 'power2.out', overwrite: true}); } }
     }});
     if (L) L.st = st;
     return () => { st = null; };
@@ -1795,7 +1916,7 @@ const builders = {
     rise('.me > p', root, '.me', .06);
     // the timeline draws down as you read, and each step lights when the line reaches it
     const end = $('#end-paint');
-    words($('.contact h2'), {stagger: .04});
+    $$('#contact h2').forEach(h => words(h, {stagger: .04}));
     pour(root);
     howRun(root);
     LG.watch($('#stage', root), {scale: 80, bez: 54});
@@ -1818,12 +1939,12 @@ const builders = {
     $$('.fh', root).forEach(h => { if (PP && h.classList.contains('tt')) return; fill(lq(h, {amp: 9}), h, 'top 92%', 'top 60%'); });
     $$('.vessel>.liquid', root).forEach(l => { const e = lq(l, {amp: 22}); if (!PP) fill(e, l.parentElement, 'top 70%', 'bottom 70%'); LG.watch(l.parentElement, {scale: 90, bez: 56}); });
     if (!PP) roadFill(root);
-    const endp = $('.endp', root); if (endp) { const e = lq(endp, {amp: 22}); if (!PP) fill(e, endp, 'top 95%', 'top 35%'); LG.watch(endp, {scale: 80, bez: 52}); words($('.cend h2', root), {stagger: .04}); }
+    const endp = $('.endp', root); if (endp) { const e = lq(endp, {amp: 26}); if (!PP) fill(e, endp, 'top 95%', BOTTOM); LG.watch(endp, {scale: 80, bez: 52}); $$('.cend h2', root).forEach(h => words(h, {stagger: .04})); }
     rise('.lms .lm', root, $('.lms', root));
     // the app screens: one phone holds still; each caption that reaches the middle swaps its screen in
     const scr = $('.scr-g', root);
     if (scr) mm.add('(min-width: 981px)', () => {
-      const caps = $$('.scr-caps li', scr), imgs = $$('.scr-stick .phone>img', scr), stick = $('.scr-stick', scr);
+      const caps = $$('.scr-caps li', scr), imgs = $$('.scr-stick :is(.phone, .scr-win)>img', scr), stick = $('.scr-stick', scr);
       let cur = 0; scr.classList.add('live');
       const show = i => {
         if (i === cur) return;
@@ -1837,8 +1958,7 @@ const builders = {
     });
     rise('.film .fm, .film .prose', root, $('.film', root));
     rise('.points > div', root, $('.points', root));
-    rise('.shots figure', root, $('.shots', root), .1);
-    const strip = $('#strip', root);
+        const strip = $('#strip', root);
     if (strip) mm.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', () => {
       const track = $('.track', strip);
       gsap.to(track, {x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: {trigger: strip, start: 'center center', end: () => '+=' + (track.scrollWidth - innerWidth), pin: true, scrub: true, invalidateOnRefresh: true}});
