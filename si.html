@@ -757,6 +757,50 @@ body:not(:has(.page.on)) footer{visibility:hidden}
 .nxe .panel:hover .go{transform:rotate(-45deg)}
 .nxe .panel:focus-visible{outline:2px solid #fff;outline-offset:4px}
 </style>
+<style id="s22">
+/* site22 (owner, 2026-12-12: "phone width is really rough"): nothing cut off on a phone, and the pipe on a phone,
+   down the very left edge with half of it showing; the titles are glass there too and fill from it */
+body.piped .fh.tt{mix-blend-mode:normal}
+body.piped .fh.tt::before,body.piped .fh.tt>canvas.paint{display:none}
+body.piped .fh.tt .t{background:none;color:transparent;mix-blend-mode:normal;box-shadow:none}
+body.piped .road-tube,body.piped .stops .node{visibility:hidden}
+.st-h{display:none}
+.code .cl{display:block;padding-left:2ch;text-indent:-2ch}
+.rp-foot .btn{flex:none}
+@media(max-width:980px){
+  /* on a project page the pipe bends out of the header and down to the edge before the first title takes its feed */
+  body.piped .chead+section{padding-top:150px}
+  /* room for the ticks off the trunk */
+  body.piped .dates li{padding-left:24px}
+  body.piped .stops{padding-left:24px}
+  body.piped .stops li{opacity:.45;transition:opacity .7s}
+  body.piped .stops li.lit{opacity:1}
+  /* How: the four rules one under the other in the one glass; no tabs, and nothing cut off */
+  .st-tabs{display:none}
+  .st-view{min-height:0}
+  .st-p{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;justify-content:flex-start;gap:14px;padding:26px 22px 28px}
+  .st-p+.st-p{border-top:1px solid rgb(255 255 255/.1)}
+  .st-h{display:block;font-size:23px;font-weight:740;letter-spacing:-.018em;line-height:1.2;color:var(--ink)}
+  .st-story{font-size:17px;line-height:1.55}
+  .st-rule p{font-size:21px;line-height:1.25}
+  .st-file{font-size:13px;margin-bottom:8px}
+  /* skills: one box; the list runs edge to edge and fades out where it goes on */
+  .sk-p,.sk-p:hover{padding:20px 0 0;background:none;box-shadow:none;min-height:0}
+  .sk-l{margin-inline:calc(-1 * var(--in));padding:4px var(--in) 14px;gap:6px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+  .sk-l button{padding:9px 14px;background:rgb(255 255 255/.05)}
+  .sk-p .code{font-size:13.5px;padding:16px 16px;line-height:1.6}
+  .sk-p h3{font-size:24px}
+  .sk-p .d{font-size:18px}
+  /* repo cards: the name, without the owner, and a button that keeps its size */
+  .rp-name .own{display:none}
+  .rp-foot{gap:12px}
+  .rp-foot .lbl{min-width:0}
+  /* terminal output keeps its columns and scrolls sideways inside its box */
+  .term{padding:20px 18px}
+  .term pre{overflow-x:auto;font-size:11.5px;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none}
+  .term pre::-webkit-scrollbar{display:none}
+}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><img alt="" id="silk"></div>
@@ -818,7 +862,7 @@ body:not(:has(.page.on)) footer{visibility:hidden}
     <div class="liquid" id="work-paint" aria-hidden="true"></div>
     <div class="repos">
     <a class="repo" href="studysync">
-      <div class="rp-bar"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg><span class="rp-name">DevCrazyCube / <b>studysync-showcase</b></span><span class="rp-vis">Public</span><span class="rp-star"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Star<i>0</i></span></div>
+      <div class="rp-bar"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg><span class="rp-name"><span class="own">DevCrazyCube / </span><b>studysync-showcase</b></span><span class="rp-vis">Public</span><span class="rp-star"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Star<i>0</i></span></div>
       <div class="rp-file"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>README.md</div>
       <div class="rp-body">
         <img class="rp-logo" src="a/ss-icon.png" alt="StudySync app icon">
@@ -831,7 +875,7 @@ body:not(:has(.page.on)) footer{visibility:hidden}
       <div class="rp-foot"><span class="lbl">Founder · product, design and sales</span><span class="btn"><span>Open the case</span><svg class="ar"><use href="#arr"/></svg></span></div>
     </a>
     <a class="repo" href="si">
-      <div class="rp-bar"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg><span class="rp-name">DevCrazyCube / <b>super-intelligence</b></span><span class="rp-vis">Public</span><span class="rp-star"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Star<i>0</i></span></div>
+      <div class="rp-bar"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg><span class="rp-name"><span class="own">DevCrazyCube / </span><b>super-intelligence</b></span><span class="rp-vis">Public</span><span class="rp-star"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Star<i>0</i></span></div>
       <div class="rp-file"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>README.md</div>
       <div class="rp-body">
         <img class="rp-logo orb" src="a/si-orb.png" alt="SI, a glossy violet ball with two eyes">
@@ -844,7 +888,7 @@ body:not(:has(.page.on)) footer{visibility:hidden}
       <div class="rp-foot"><span class="lbl">Idea, product and direction · open source</span><span class="btn"><span>Open the case</span><svg class="ar"><use href="#arr"/></svg></span></div>
     </a>
     <div class="repo wide" id="research">
-      <div class="rp-bar"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span class="rp-name">Private repository / <b>research/factory</b></span><span class="rp-vis">Private</span></div>
+      <div class="rp-bar"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span class="rp-name"><span class="own">Private repository / </span><b>research/factory</b></span><span class="rp-vis">Private</span></div>
       <div class="rp-file"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>README.md</div>
       <div class="rp-body">
         <span class="rp-mark" aria-hidden="true"><svg><use href="#i-candle"/></svg></span>
@@ -891,18 +935,22 @@ body:not(:has(.page.on)) footer{visibility:hidden}
             </div>
             <div class="st-view">
             <article class="st-p on" id="st-p0" role="tabpanel" aria-labelledby="st-t0">
+              <h3 class="st-h">Free to act, with a hard stop</h3>
               <p class="st-story">Agents don't ask me about every choice. Research, picks and fixes they decide themselves, finish end to end and report. They stop and ask before anything that costs money, pushes code, deploys, deletes, or starts a job that keeps running.</p>
               <div class="st-rule"><span class="st-file">how-we-work.md · every agent reads it before its first task</span><p>Act on your own recommendation. Stop before money, push, deploy or delete.</p></div>
             </article>
             <article class="st-p" id="st-p1" role="tabpanel" aria-labelledby="st-t1">
+              <h3 class="st-h">Prototype first</h3>
               <p class="st-story">Nothing visual goes straight into a product. An agent builds a standalone prototype with real data, renders it, checks it itself, and shows me. Only after my OK does it go into the real app. This site went through more than fifteen versions that way.</p>
               <div class="st-rule"><span class="st-file">skills/design-pass/SKILL.md</span><p>A real prototype, checked by the agent, then my OK, then the build.</p></div>
             </article>
             <article class="st-p" id="st-p2" role="tabpanel" aria-labelledby="st-t2">
+              <h3 class="st-h">A mistake happens once</h3>
               <p class="st-story">An agent forgets everything when its session ends, so telling it twice doesn't work. When something goes wrong, the fix goes into a skill every agent reads, the same day. Once an agent stopped my main session because its title was out of date. Since then every agent reads a session's last lines before trusting its title.</p>
               <div class="st-rule"><span class="st-file">skills/pick-up-work/SKILL.md · 22 skills in git, kept by the agents</span><p>The fix goes in a file, not in a reminder.</p></div>
             </article>
             <article class="st-p" id="st-p3" role="tabpanel" aria-labelledby="st-t3">
+              <h3 class="st-h">Agents check agents, then me</h3>
               <p class="st-story">Before I see anything, another agent has tried to break it. Codex audits what Claude builds: it caught a backtest whose list of wallets was picked knowing the outcome. On StudySync, ten attacker agents went at the code and six defenders fixed every issue that held up. Then I judge the result, and agents read my past verdicts before they show me new work.</p>
               <div class="st-rule"><span class="st-file">skills/research-rigor/SKILL.md · skills/feedback-ledger/SKILL.md</span><p>Agents review agents first. I give the final verdict, and every verdict is kept.</p></div>
             </article>
@@ -1326,7 +1374,7 @@ function showSkill(i, animate = true) {
   if (i === skI) return; skI = i;
   const [n, lines, d, ex] = flat[i];
   $$('button', skL).forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i));
-  skP.innerHTML = `<span class="path">~/.agents/skills/${n}/SKILL.md</span><h3>${n}</h3><p class="d">${esc(d)}</p><pre class="code">${ex.map(l => esc(l).replace(/^(\s*)([-0-9.]+)( )/, '$1<span class="m">$2</span>$3')).join('\n')}</pre><p class="meta lbl"><span>${lines} lines</span><span>Read by Claude Code, Codex and Gemini</span></p>`;
+  skP.innerHTML = `<span class="path">~/.agents/skills/${n}/SKILL.md</span><h3>${n}</h3><p class="d">${esc(d)}</p><div class="code">${ex.reduce((a, l) => (/^\s/.test(l) && a.length ? (a[a.length - 1] += ' ' + l.trim()) : a.push(l), a), []).map(l => '<span class="cl">' + esc(l).replace(/^([-0-9.]+)( )/, '<span class="m">$1</span>$2') + '</span>').join('')}</div><p class="meta lbl"><span>${lines} lines</span><span>Read by Claude Code, Codex and Gemini</span></p>`;
   if (animate && !RM) gsap.from(skP.children, {y: 14, opacity: 0, duration: .55, ease: 'expo.out', stagger: .04});
 }
 showSkill(0, false);
@@ -1432,7 +1480,7 @@ function roadFill(root) {
 const LG = {watch() {}};
 
 /* ---------- the pipe network (desktop): one glass line leaves the cup and runs down the page, and everything that fills hangs off it ---------- */
-const PIPED = () => !!window.THREE && !RM && innerWidth > 980;
+const PIPED = () => !!window.THREE && !RM;
 const FL = .66, STILL = /[?&]still/.test(location.search);   // still: no flow animation (for screenshots)   // where the liquid's front sits in the viewport while you scroll
 // a monoline tube alphabet in em, y up from the baseline. A stroke is [pieces, ends]: 'f' is a free end (it gets a round glass cap),
 // 'j' an end that runs into another tube (the glass stops at that tube's wall), 'o' a closed loop. L line, A arc (degrees), E elliptical arc
@@ -1551,22 +1599,32 @@ function letterStrokes(g, bx, by, em) {
 const flip = s => { s.pts.reverse(); [s.a, s.b] = [s.b, s.a]; [s.t0, s.t1] = [s.t1, s.t0]; };
 // the title's letters, placed where the (hidden) text sits; each space becomes a tube that carries the liquid on to the next word
 function titleRuns(h) {
-  const sy = scrollY, cs = getComputedStyle(h), em = parseFloat(cs.fontSize), R = TR * em;
+  const sy = scrollY, cs = getComputedStyle(h), em0 = parseFloat(cs.fontSize);
   const mc = titleRuns.c || (titleRuns.c = document.createElement('canvas').getContext('2d'));
-  mc.font = `${cs.fontWeight} ${em}px ${cs.fontFamily}`;
-  const asc = mc.measureText('H').fontBoundingBoxAscent || em * .95;
-  const words = [], rg = document.createRange(), walk = document.createTreeWalker($('.t', h) || h, NodeFilter.SHOW_TEXT);
-  let x = 0, top = null, cur = null;
-  for (let n; (n = walk.nextNode());) for (let i = 0; i < n.data.length; i++) {
-    const ch = n.data[i]; rg.setStart(n, i); rg.setEnd(n, i + 1); const r = rg.getBoundingClientRect();
-    if (/\s/.test(ch)) { cur = null; x += em * .32; continue; }
-    const g = GL[ch] || GL[ch.toLowerCase()]; if (!g || !r.width) continue;
-    let nl = false;
-    if (top === null || Math.abs(r.top - top) > em * .5) { nl = top !== null; top = r.top; x = r.left; cur = null; }
-    if (!cur) { cur = {letters: [], nl}; words.push(cur); }
-    const bx = x, by = r.top + sy + asc; x += (g.w + .05) * em;
-    cur.letters.push({st: letterStrokes(g, bx, by, em), by});
-  }
+  mc.font = `${cs.fontWeight} ${em0}px ${cs.fontFamily}`;
+  const asc = mc.measureText('H').fontBoundingBoxAscent || em0 * .95;
+  const rg = document.createRange(), t = $('.t', h) || h;
+  // lay the glass letters out on the text's own lines, at size em; returns the words and how far right they reach
+  const lay = em => {
+    const words = [], walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+    let x = 0, top = null, cur = null, right = -Infinity;
+    for (let n; (n = walk.nextNode());) for (let i = 0; i < n.data.length; i++) {
+      const ch = n.data[i]; rg.setStart(n, i); rg.setEnd(n, i + 1); const r = rg.getBoundingClientRect();
+      if (/\s/.test(ch)) { cur = null; x += em * .32; continue; }
+      const g = GL[ch] || GL[ch.toLowerCase()]; if (!g || !r.width) continue;
+      let nl = false;
+      if (top === null || Math.abs(r.top - top) > em0 * .5) { nl = top !== null; top = r.top; x = r.left; cur = null; }
+      if (!cur) { cur = {letters: [], nl}; words.push(cur); }
+      const bx = x, by = r.top + sy + asc; x += (g.w + .05) * em; right = Math.max(right, x - .05 * em);
+      cur.letters.push({st: letterStrokes(g, bx, by, em), by});
+    }
+    return {words, right};
+  };
+  // the glass letters run wider than the text they stand in for: on a narrow screen a title that would leave it is drawn smaller
+  let em = em0, L = lay(em);
+  const left = h.getBoundingClientRect().left, edge = Math.min(document.documentElement.clientWidth - 12, h.parentElement.getBoundingClientRect().right);
+  if (L.right > edge && edge > left) { em = em0 * Math.max(.55, (edge - left) / (L.right - left)); L = lay(em); }
+  const words = L.words, R = TR * em;
   if (!words.length) return {runs: [], em, R};
   // the space: one straight tube on the baseline, the same line for every space in the title. It starts where the last letter
   // of a word sits on the baseline (its last stem or bowl) and ends where the next word's first letter does. Its glass
@@ -1697,18 +1755,23 @@ const NET = (() => {
     const sy = scrollY, H = innerHeight;
     const box = el => { const r = el.getBoundingClientRect(); return {l: r.left, r: r.right, t: r.top + sy, b: r.bottom + sy, w: r.width, h: r.height}; };
     const hero = box(hp), lane = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lane')) || 56;
-    const X = hero.l + lane / 2, RT = 11, RB = 8, RJ = RT * 1.45, y0 = hero.b - 1;
+    const PH = innerWidth <= 980;   // a phone: the trunk's middle is the screen's left edge, so half of it shows and nothing moves right for it
+    const X = PH ? 0 : hero.l + lane / 2, RT = PH ? 9 : 11, RB = PH ? 6.5 : 8, RJ = RT * 1.45, y0 = hero.b - 1;
     const docH = document.documentElement.scrollHeight;
     net = {y0, br: [], X, maxS: docH - H, docH};
     // first the taps: where each line leaves the trunk
     const taps = [];
     const road = $('.road-tube', pg), nodes = $$('.stops .node', pg);
-    if (road && nodes.length) { const rt = box(road); taps.push({kind: 'road', y: rt.t + rt.h / 2}); }
+    if (road && nodes.length) {
+      // a phone has no room for stairs: each step gets a tick off the trunk, like the dates
+      if (PH) $$('.stops li', pg).forEach(li => { const t = box($('time, .when, b', li)); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: t.l - 10, li}); });
+      else { const rt = box(road); taps.push({kind: 'road', y: rt.t + rt.h / 2}); }
+    }
     $$('.vessel', pg).forEach(v => { const vb = box(v); taps.push({kind: 'vessel', y: vb.t + Math.min(vb.h * .3, H * .3), vb, liq: $('.liquid', v)}); });
     // a time line: a short tube off the trunk to each date
-    $$('.dates li', pg).forEach(li => { const t = box($('time, .when', li) || li); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: box(li).l - 12, li}); });
+    $$('.dates li', pg).forEach(li => { const t = box($('time, .when', li) || li); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: PH ? t.l - 10 : box(li).l - 12, li}); });
     // the app screens' phone holds still while you read; a thin feed fills as the captions pass
-    $$('.scr-stick', pg).forEach(st => { const ph = $('.phone, .scr-win', st); if (!ph) return; const sb = box(ph); taps.push({kind: 'sticky', y: sb.t + sb.h * .32, sb, st}); });
+    $$('.scr-stick', pg).forEach(st => { const ph = $('.phone, .scr-win', st); if (!ph || !ph.offsetWidth) return; const sb = box(ph); taps.push({kind: 'sticky', y: sb.t + sb.h * .32, sb, st}); });
     $$('.fh.tt', pg).forEach(h => {
       const tr = titleRuns(h); if (!tr.runs.length) return;
       const rad = Math.max(3.5, tr.R), r0 = tr.runs[0], S = r0.pts[0], t = unit(S, r0.pts[Math.min(4, r0.pts.length - 1)]);
@@ -1721,7 +1784,7 @@ const NET = (() => {
     // it leaves the cup on the straight part of its bottom edge, clear of the rounded corner, starting behind the panel,
     // and eases over into its lane with a soft S
     const cr = parseFloat(getComputedStyle(hp).borderBottomLeftRadius) || 34;
-    const Ox = Math.max(X, hero.l + cr + RT * 1.8), yTop = hero.b - 30, yS = hero.b + 18, Sh = Ox > X + .5 ? Math.max(44, (Ox - X) * 2.4) : 0;
+    const Ox = Math.max(X, hero.l + cr + RT * 1.8), yTop = hero.b - 30, yS = hero.b + 18, Sh = Ox > X + .5 ? Math.max(44, (Ox - X) * (PH ? 1.5 : 2.4)) : 0;
     const head = Sh ? [[Ox, yTop], [Ox, yS], ...bez3([Ox, yS], [Ox, yS + Sh * .5], [X, yS + Sh * .5], [X, yS + Sh], 28).slice(1)] : [[X, yTop]];
     const s0 = yTop - (Sh ? plen(head) - (yS + Sh - yTop) : 0);   // below the bend, a height y is s = y - s0 along the trunk
     let tp;
@@ -1820,7 +1883,7 @@ const NET = (() => {
     gate = net.stage ? (net.stage.run.f >= .999 ? 1 : 0) : 1;
   }
   let gate = 1, lastR = 0, lastU = -1;
-  function size() { R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.25)); R.setSize(innerWidth, innerHeight, false); cam.right = innerWidth; cam.bottom = -innerHeight; cam.updateProjectionMatrix(); dirty = true; }
+  function size() { R.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth <= 980 ? 2 : 1.25)); R.setSize(innerWidth, innerHeight, false); cam.right = innerWidth; cam.bottom = -innerHeight; cam.updateProjectionMatrix(); dirty = true; }
   size(); addEventListener('resize', size);
   // pictures that load late make the page taller: then everything below them moved, so measure again
   let chk = 0;
@@ -1830,7 +1893,7 @@ const NET = (() => {
     if (scrollY !== lastU) { lastU = scrollY; update(); }
     // the flow is slow, so at rest 20 frames a second show it; a scroll or a change draws every frame
     const sy = scrollY, now = performance.now(), flowing = net.trunk.f > 0 && !STILL;
-    if (sy === lastY && !dirty && !(flowing && now - lastR > 48)) return;
+    if (sy === lastY && !dirty && !(flowing && now - lastR > (innerWidth <= 980 ? 90 : 48))) return;
     if (flowing) tex.offset.x -= .096 * Math.min(.1, (now - (lastR || now)) / 1000);
     lastR = now; lastY = sy; dirty = false;
     cam.position.set(0, -sy, 1000);
@@ -2091,8 +2154,8 @@ addEventListener('scroll', () => { clearTimeout(keepT); keepT = setTimeout(() =>
 Promise.all(['800 100px FT', '500 17px FT', '700 40px FT', '500 13px JBM'].map(f => document.fonts.load(f))).catch(() => {}).then(() => go(here(), true));
 }
 }
-// the pipe network is three.js, drawn on a wide screen with motion only: a phone never loads it
-if (innerWidth > 980 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// the pipe network is three.js, drawn wherever motion is allowed; on a phone it runs down the left edge
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const s = document.createElement('script'); s.src = 'js/three-pipe.min.js'; s.onload = s.onerror = site; document.body.appendChild(s);
 } else site();
 </script>
