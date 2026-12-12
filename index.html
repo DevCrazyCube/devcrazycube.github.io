@@ -327,6 +327,7 @@ a.repo:hover .btn .ar{transform:translateX(3px)}
 footer{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:14px var(--in) 36px;color:var(--ink2);font-size:15px;width:min(100% - 2 * var(--m),var(--fmax));margin:0 auto}
 /* case pages */
 .page{display:none}.page.on{display:block}
+body:not(:has(.page.on)) footer{visibility:hidden}
 .zz,.zz *,.zz::before,.zz *::before,.zz *::after{animation-play-state:paused!important}
 .chead{padding-top:84px;width:min(100% - 2 * var(--m),var(--fmax));margin-inline:auto}
 .chead .panel{position:relative;min-height:min(84svh,800px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
