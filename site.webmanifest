@@ -1,0 +1,1 @@
+{ "name": "Joyren Terken", "short_name": "Joyren", "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }], "theme_color": "#0b0b15", "background_color": "#0b0b15", "display": "browser" }
