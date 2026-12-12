@@ -1856,7 +1856,8 @@ let page = null;
    #work, #how, #about and #contact are places on home. Where history can't change the path (a file, a sandbox), it falls back to #studysync. */
 const SEG = /(?:^|\/)(studysync|si)(?:\.html)?\/?$/i;
 const DIR = location.pathname.replace(SEG, '/').replace(/[^/]*$/, '');   // the folder the site lives in: '/' on GitHub Pages
-let PATHS = /^https?:$/.test(location.protocol);
+// inside a frame (the claude.ai copy) only a plain #name reaches the address bar, so paths are for the real site only
+let PATHS = /^https?:$/.test(location.protocol) && window.self === window.top;
 const urlOf = r => DIR + (r.page !== 'home' ? r.page : r.anchor ? '#' + r.anchor : '');
 function routeOf(href) {
   if (href[0] === '#') { const h = href.slice(1).toLowerCase(); return PAGES[h] ? {page: h} : ANCHORS[h] ? {page: 'home', anchor: h} : null; }
@@ -1867,7 +1868,7 @@ function routeOf(href) {
   const h = u.hash.slice(1).toLowerCase();
   return rest !== 'home' && PAGES[rest] ? (ANCHORS[h] ? {page: 'home', anchor: h} : {page: rest}) : null;
 }
-const here = () => routeOf(location.href) || {page: 'home'};
+const here = () => (!PATHS && location.hash.length > 1 && routeOf(location.hash)) || routeOf(location.href) || {page: 'home'};
 if (PATHS) try {
   // one address per page: /index.html, /studysync.html and old #si links become / , /studysync and /si
   history.scrollRestoration = 'manual';
