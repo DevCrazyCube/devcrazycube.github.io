@@ -801,6 +801,31 @@ body.piped .road-tube,body.piped .stops .node{visibility:hidden}
   .term pre::-webkit-scrollbar{display:none}
 }
 </style>
+<style id="s23">
+/* site23 (owner, 2026-12-12): skills on a phone as a deck of cards you swipe */
+.sk-deck,.sk-nav{display:none}
+@media(max-width:980px){
+  .pn-dark.sk{display:flex;flex-direction:column;background:none;box-shadow:none;padding:0}
+  .pn-dark.sk>.gls{display:none}
+  .sk-l,.sk-p{display:none}
+  .sk-deck{order:1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--m));padding:4px var(--m) 6px;scroll-padding-inline:var(--m);scrollbar-width:none;overscroll-behavior-x:contain}
+  .sk-deck::-webkit-scrollbar{display:none}
+  .sk-card{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:22px 20px;border-radius:22px;background:linear-gradient(160deg,rgb(167 139 250/.1),rgb(139 124 246/.03) 60%),#0e0d16;box-shadow:inset 0 1px 0 rgb(255 255 255/.12),inset 0 0 0 1px rgb(196 181 253/.12)}
+  .sk-g{font-size:15px;font-weight:620;color:#c4b5fd}
+  .sk-card h3{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere}
+  .sk-card .d{font-size:17px;font-weight:600;line-height:1.4;color:var(--ink)}
+  .sk-card .code{margin:0;flex:1;font-size:13.5px;line-height:1.6;padding:14px 14px;background:rgb(0 0 0/.3)}
+  .sk-card .meta{font-size:14.5px;color:var(--ink2)}
+  .sk-nav{order:2;display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+  .sk-nav button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--ink);background:rgb(255 255 255/.06);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14)}
+  .sk-nav button:disabled{opacity:.35}
+  .sk-nav .ar{width:18px;height:18px}
+  .sk-prev .ar{transform:rotate(180deg)}
+  .sk-count{font-size:16px;font-weight:620;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .sk-side{order:3;margin-top:18px}
+  .sk .vend{margin-top:0;font-size:16px}
+}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><img alt="" id="silk"></div>
@@ -1364,23 +1389,39 @@ const SK = [
     ['short-video-growth', 206, 'Hooks, retention and the numbers that grow a channel.', ['1. Premise in one line. Who it is for, what is weird', '   or at stake.', '2. Package before production.']],
     ['film-ear-eye', 82, 'Measuring how a video sounds and moves, without watching it.', ['- Before you call a film done: always both.', '  Report the numbers, not an impression.']]]]
 ];
-const skL = $('#skL'), skP = $('#skP'), flat = [];
+const skL = $('#skL'), skP = $('#skP'), flat = [], flatG = [];
 SK.forEach(([g, items]) => {
-  items.forEach(it => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = it[0]; b.dataset.i = flat.length; flat.push(it); skL.appendChild(b); });
+  items.forEach(it => { flatG.push(g); const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = it[0]; b.dataset.i = flat.length; flat.push(it); skL.appendChild(b); });
 });
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// a skill's points: the hard-wrapped lines of SKILL.md joined into one line per point, so they wrap to the width they get
+const skCode = ex => '<div class="code">' + ex.reduce((a, l) => (/^\s/.test(l) && a.length ? (a[a.length - 1] += ' ' + l.trim()) : a.push(l), a), []).map(l => '<span class="cl">' + esc(l).replace(/^([-0-9.]+)( )/, '<span class="m">$1</span>$2') + '</span>').join('') + '</div>';
 let skI = -1, skAuto = null, skUser = false;
 function showSkill(i, animate = true) {
   if (i === skI) return; skI = i;
   const [n, lines, d, ex] = flat[i];
   $$('button', skL).forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i));
-  skP.innerHTML = `<span class="path">~/.agents/skills/${n}/SKILL.md</span><h3>${n}</h3><p class="d">${esc(d)}</p><div class="code">${ex.reduce((a, l) => (/^\s/.test(l) && a.length ? (a[a.length - 1] += ' ' + l.trim()) : a.push(l), a), []).map(l => '<span class="cl">' + esc(l).replace(/^([-0-9.]+)( )/, '<span class="m">$1</span>$2') + '</span>').join('')}</div><p class="meta lbl"><span>${lines} lines</span><span>Read by Claude Code, Codex and Gemini</span></p>`;
+  skP.innerHTML = `<span class="path">~/.agents/skills/${n}/SKILL.md</span><h3>${n}</h3><p class="d">${esc(d)}</p>${skCode(ex)}<p class="meta lbl"><span>${lines} lines</span><span>Read by Claude Code, Codex and Gemini</span></p>`;
   if (animate && !RM) gsap.from(skP.children, {y: 14, opacity: 0, duration: .55, ease: 'expo.out', stagger: .04});
 }
 showSkill(0, false);
+// a phone: every skill is a card in a deck you swipe, with a count and arrows under it; nothing changes by itself
+{
+  const deck = document.createElement('div'); deck.className = 'sk-deck'; deck.setAttribute('role', 'list'); deck.setAttribute('aria-label', 'Skills');
+  deck.innerHTML = flat.map(([n, lines, d, ex], i) => `<article class="sk-card" role="listitem"><span class="sk-g">${esc(flatG[i])}</span><h3>${n}</h3><p class="d">${esc(d)}</p>${skCode(ex)}<p class="meta">${lines} lines in SKILL.md</p></article>`).join('');
+  const nav = document.createElement('div'); nav.className = 'sk-nav';
+  nav.innerHTML = '<button type="button" class="sk-prev" aria-label="Previous skill"><svg class="ar"><use href="#arr"/></svg></button><span class="sk-count" aria-live="polite"></span><button type="button" class="sk-next" aria-label="Next skill"><svg class="ar"><use href="#arr"/></svg></button>';
+  skP.after(deck, nav);
+  const cards = deck.children, cnt = $('.sk-count', nav), step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : deck.clientWidth;
+  const at = () => { const w = step(); return w > 0 ? Math.max(0, Math.min(cards.length - 1, Math.round(deck.scrollLeft / w))) : 0; };
+  const mark = () => { const i = at(); cnt.textContent = `${i + 1} / ${cards.length}`; $('.sk-prev', nav).disabled = i === 0; $('.sk-next', nav).disabled = i === cards.length - 1; };
+  deck.addEventListener('scroll', () => requestAnimationFrame(mark), {passive: true}); mark(); addEventListener('resize', mark);
+  $('.sk-prev', nav).addEventListener('click', () => deck.scrollTo({left: (at() - 1) * step(), behavior: 'smooth'}));
+  $('.sk-next', nav).addEventListener('click', () => deck.scrollTo({left: (at() + 1) * step(), behavior: 'smooth'}));
+}
 skL.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { skUser = true; stopAuto(); showSkill(+b.dataset.i); } });
 if (fine) skL.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) { skUser = true; stopAuto(); showSkill(+b.dataset.i); } });
-function startAuto() { if (skUser || RM || skAuto) return; skAuto = setInterval(() => showSkill((skI + 1) % flat.length), 3600); }
+function startAuto() { if (skUser || RM || skAuto || innerWidth <= 980) return; skAuto = setInterval(() => showSkill((skI + 1) % flat.length), 3600); }
 function stopAuto() { clearInterval(skAuto); skAuto = null; }
 
 
@@ -1883,7 +1924,20 @@ const NET = (() => {
     gate = net.stage ? (net.stage.run.f >= .999 ? 1 : 0) : 1;
   }
   let gate = 1, lastR = 0, lastU = -1;
-  function size() { R.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth <= 980 ? 2 : 1.25)); R.setSize(innerWidth, innerHeight, false); cam.right = innerWidth; cam.bottom = -innerHeight; cam.updateProjectionMatrix(); dirty = true; }
+  // A phone scrolls on its own thread, so a layer pinned to the screen and drawn on the main thread trails the page
+  // ("lagging back"). There the canvas is part of the page instead: taller than the screen by M above and below,
+  // it scrolls with everything else, and each draw re-centres it on where you are. A desktop scrolls through Lenis
+  // on the main thread, so its canvas stays pinned to the screen.
+  let ABS = false, M = 0, HC = innerHeight, sw = 0, sh = 0;
+  function size() {
+    // a phone's address bar coming and going changes the height a little: the margin already covers that, so keep the canvas
+    if (ABS && innerWidth === sw && innerWidth <= 980 && Math.abs(innerHeight - sh) < 160) return;
+    sw = innerWidth; sh = innerHeight;
+    ABS = innerWidth <= 980; M = ABS ? Math.round(innerHeight * .45) : 0; HC = innerHeight + 2 * M;
+    cv.style.position = ABS ? 'absolute' : ''; cv.style.height = ABS ? HC + 'px' : ''; if (!ABS) cv.style.transform = '';
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, ABS ? 1.75 : 1.25)); R.setSize(innerWidth, HC, false);
+    cam.right = innerWidth; cam.bottom = -HC; cam.updateProjectionMatrix(); dirty = true;
+  }
   size(); addEventListener('resize', size);
   // pictures that load late make the page taller: then everything below them moved, so measure again
   let chk = 0;
@@ -1896,7 +1950,9 @@ const NET = (() => {
     if (sy === lastY && !dirty && !(flowing && now - lastR > (innerWidth <= 980 ? 90 : 48))) return;
     if (flowing) tex.offset.x -= .096 * Math.min(.1, (now - (lastR || now)) / 1000);
     lastR = now; lastY = sy; dirty = false;
-    cam.position.set(0, -sy, 1000);
+    let top = sy;
+    if (ABS) { top = Math.max(0, Math.min(sy - M, net.docH - HC)); cv.style.transform = `translate3d(0,${top}px,0)`; }
+    cam.position.set(0, -top, 1000);
     R.render(scene, cam);
   });
   return {
@@ -1939,6 +1995,19 @@ function words(el, opts = {}) {
   return gsap.from(s.chars, {yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: opts.stagger || .02, scrollTrigger: opts.trigger === false ? null : {trigger: el, start: 'top 86%'}});
 }
 function heads(root) { $$('h2', root).forEach(h => { if (h.closest('.contact') || h.classList.contains('nohead') || (h.classList.contains('tt') && PIPED())) return; if (!h.querySelector('.rb')) words($('.t', h) || h); else gsap.from(h, {y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: h, start: 'top 86%'}}); }); }
+// every piece of text that has no motion of its own comes in as you reach it: a paragraph a line at a time, a label
+// or a name as one piece. Text inside something that already moves, or that is drawn twice (the last panel), is left alone
+function reveal(root) {
+  if (RM) return;
+  const skip = 'header.top, footer, .chead, .contact, .twin, .sk, .term, .code, [aria-hidden="true"], .scr-ph, .yr';
+  const busy = el => { for (let a = el; a && a !== root; a = a.parentElement) if (gsap.getTweensOf(a).length) return true; return false; };
+  $$('p, h3, figcaption, li > b, li > .when, li > time, .st-file', root).filter(el => el.offsetParent && el.textContent.trim() && !el.closest(skip) && !busy(el)).forEach(el => {
+    const st = {trigger: el, start: 'top 90%', once: true};
+    if (el.matches('p, h3') && el.textContent.trim().length > 40 && !el.querySelector('.fh, canvas'))
+      SplitText.create(el, {type: 'lines', autoSplit: true, onSplit: sp => gsap.from(sp.lines, {y: 22, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: st})});
+    else gsap.from(el, {y: 16, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: st});
+  });
+}
 function rise(sel, root, trigger, stagger = .08) { const els = $$(sel, root); if (els.length) gsap.from(els, {y: 34, opacity: 0, duration: 1.1, ease: 'expo.out', stagger, scrollTrigger: {trigger: trigger || els[0], start: 'top 86%'}}); }
 function parallax(root) {
   $$('[data-par]', root).forEach(el => {
@@ -1972,7 +2041,7 @@ const builders = {
     });
     parallax(root);
     skTrigger();
-    gsap.from(['.sk-l', '.sk .vend', '.sk-p'], {y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: '.sk', start: 'top 80%'}});
+    gsap.from(['.sk-l', '.sk .vend', '.sk-p', '.sk-deck', '.sk-nav'], {y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: '.sk', start: 'top 80%'}});
     // the README cards arrive together, then their pictures settle
     gsap.from('.repo', {y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: {trigger: '.repos', start: 'top 85%', once: true}, clearProps: 'transform,opacity'});
     gsap.from('.rp-t tr', {y: 16, opacity: 0, duration: .9, ease: 'expo.out', stagger: .07, scrollTrigger: {trigger: '.rp-t', start: 'top 85%'}});
@@ -1986,6 +2055,7 @@ const builders = {
     // each rule arrives as an added line
     $$('.df-l', root).forEach(l => gsap.fromTo(l, {backgroundSize: '0% 100%'}, {backgroundSize: '100% 100%', duration: 1.2, ease: 'expo.out', scrollTrigger: {trigger: l, start: 'top 85%'}}));
     $$('.ls', root).forEach(l => gsap.from($$('.ls-h, .ls-b', l), {y: 36, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: l, start: 'top 84%'}}));
+    reveal(root);
   },
   case(root) {
     const P = $('.chead .panel', root), R = parseFloat(getComputedStyle(P).borderTopLeftRadius) || 30;
@@ -2026,6 +2096,7 @@ const builders = {
       const track = $('.track', strip);
       gsap.to(track, {x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: {trigger: strip, start: 'center center', end: () => '+=' + (track.scrollWidth - innerWidth), pin: true, scrub: true, invalidateOnRefresh: true}});
     });
+    reveal(root);
   }
 };
 
