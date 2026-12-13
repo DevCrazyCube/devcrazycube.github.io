@@ -241,16 +241,20 @@ function attach(host) {
   wake();
   return true;
 }
-addEventListener('pointermove', e => {
+function stir(cx, cy, mx, my) {
   if (RM) return;
   for (const p of pool) {
     if (!p.vis) { p.prev = null; continue }
-    const r = p.dc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = 12;
+    const r = p.dc.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, m = 12;
     if (x < -m || y < -m || x > r.width + m || y > r.height + m) { p.prev = null; continue }
-    if (p.prev) { p.splats.push([x, y, x - p.prev[0], y - p.prev[1]]); wake() }
-    p.prev = [x, y];
+    // a mouse pushes the liquid where it moves over it; a finger scrolls the glass with it, so its motion on the screen counts
+    if (mx != null) { if (p.prev) { p.splats.push([x, y, mx - p.prev[0], my - p.prev[1]]); wake() } p.prev = [mx, my] }
+    else { if (p.prev) { p.splats.push([x, y, x - p.prev[0], y - p.prev[1]]); wake() } p.prev = [x, y] }
   }
-}, { passive: true });
+}
+addEventListener('pointermove', e => { if (e.pointerType !== 'touch') stir(e.clientX, e.clientY) }, { passive: true });
+addEventListener('touchmove', e => { const f = e.touches[0]; if (f) stir(f.clientX, f.clientY, f.clientX, f.clientY) }, { passive: true });
+addEventListener('touchend', () => { for (const p of pool) p.prev = null }, { passive: true });
 addEventListener('pointerleave', () => { for (const p of pool) p.prev = null });
 document.addEventListener('visibilitychange', wake);
 addEventListener('resize', wake);

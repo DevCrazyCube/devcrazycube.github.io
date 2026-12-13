@@ -885,9 +885,37 @@ html{overflow-anchor:none}
 .twin .ab-how{opacity:.82}
 @media(max-width:980px){#about-say,#about-tank{grid-column:1;grid-row:auto}#about-say{min-height:0}}
 </style>
+<style id="s27">
+/* site27: the README badges and the How file names one step bigger */
+.bd i,.bd b{font-size:12px}
+.rp-vis{font-size:13px}
+@media(max-width:980px){.st-file{font-size:13.5px}}
+</style>
+<style id="s27b">
+#hm.pre i{opacity:0;transform:scale(0)}
+#hm.in i{animation:hmIn .5s cubic-bezier(.34,1.7,.64,1) backwards;animation-delay:calc(var(--i) * 2.4ms)}
+@keyframes hmIn{from{opacity:0;transform:scale(0)}}
+</style>
+<style id="s28">
+/* the first visit: the hero glass starts empty, and the liquid comes in where the pipe leaves it */
+#hero-paint.fillin{background:linear-gradient(172deg,rgb(255 255 255/.1),rgb(255 255 255/0) 30%),linear-gradient(160deg,rgb(167 139 250/.1),rgb(125 150 250/.04) 60%),rgb(21 17 34/.94)}
+#hero-paint.fillin>.name{color:var(--ink)}
+.htw{position:absolute;inset:0;z-index:3;pointer-events:none;color:var(--plum)}
+.htw .name{color:var(--plum)}
+/* the README chrome a size up: badges 13 px, the star count 14 */
+.bd i,.bd b{font-size:13px}.rp-star,.rp-star i{font-size:14px}.rp-vis{font-size:13.5px}
+/* the app screens: each caption a third of a screen instead of half, so the six go by in about two screens */
+@media(min-width:981px){.scr-caps{padding:6svh 0 10svh}.scr-caps li{min-height:36svh}}
+.cs{padding-block:clamp(72px,7.5vw,124px) 0}
+/* a step, date or caption the reading hasn't reached is grey, not faint: at 38–45% opacity its small text fell under 4.5:1 */
+@media(prefers-reduced-motion:no-preference){
+  .stops li,body.piped .stops li,body.piped .dates li,.scr-g.live .scr-caps li{opacity:1!important}
+  .stops li:not(.lit) :is(b,p,.when),body.piped .dates li:not(.lit) :is(b,p,time,.when),.scr-g.live .scr-caps li:not(.on) :is(b,p){color:var(--ink3);transition:color .6s}
+}
+</style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><img alt="" id="silk"></div>
+<div class="bg" aria-hidden="true"><img loading="lazy" decoding="async" alt="" id="silk"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-gh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol><symbol id="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol><symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-vid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol><symbol id="i-candle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/></symbol><symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <header class="top"><div class="in">
@@ -929,11 +957,11 @@ html{overflow-anchor:none}
         </div>
       </div>
       <ol class="dates trail" aria-label="My path so far">
-        <li><span class="when">Before software</span><b>Hospitality and food production</b><p>Cafés, restaurants and food production: Vermaat, Delifrance, Kromme Toeter, Wok Parkstad Plaza, Sofine Foods. Tempo and precision under pressure come from there.</p></li>
+        <li><span class="when">Before software</span><b>Hospitality and food production</b><p>Vermaat, Delifrance, Kromme Toeter, Wok Parkstad Plaza, Sofine Foods. Tempo under pressure comes from there.</p></li>
         <li><span class="when">Finished</span><b>Mbo 4 Software Developer</b><p>Vista college. Where I learned to read code.</p></li>
         <li><span class="when">2024</span><b>Intern, Zuyd Data Intelligence</b><p>Reinforcement learning, from simulation to a self-built car.</p></li>
         <li><span class="when">2025 to now</span><b>Applied Data Science and AI</b><p>Zuyd Hogeschool, bachelor.</p></li>
-        <li><span class="when">2026 to now</span><b>Founder, StudySync</b><p>Product, direction and sales of a study app for schools.</p></li>
+        <li><span class="when">2026 to now</span><b>Founder, StudySync</b><p>A study app for schools: product, direction and sales.</p></li>
       </ol>
     </div>
   </section>
@@ -941,18 +969,18 @@ html{overflow-anchor:none}
   <section id="work" class="frame work">
     <div class="sh"><h2 class="fh tt"><span class="t">Projects</span></h2><p class="lead">Two products and a research lab, each built by directing AI agents.</p></div>
     <div class="vessel lg">
-    <div class="liquid" id="work-paint" aria-hidden="true"></div>
+    <div class="liquid" id="work-paint" aria-hidden="true" data-cap=".2"></div>
     <div class="repos">
     <a class="repo" href="studysync">
       <div class="rp-bar"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg><span class="rp-name"><span class="own">DevCrazyCube / </span><b>studysync-showcase</b></span><span class="rp-vis">Public</span><span class="rp-star"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Star<i>0</i></span></div>
       <div class="rp-file"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>README.md</div>
       <div class="rp-body">
-        <img class="rp-logo" src="a/ss-icon.png" alt="StudySync app icon">
+        <img loading="lazy" decoding="async" class="rp-logo" src="a/ss-icon.png" alt="StudySync app icon">
         <h3>StudySync</h3>
         <p class="rp-tag">Your course in Moodle or Canvas, turned into practice. Week by week.</p>
         <p class="badges"><span class="bd"><i>status</i><b style="--c:#2f55d4">pre-launch</b></span><span class="bd"><i>source</i><b style="--c:#1c3494">private</b></span><span class="bd"><i>works with</i><b style="--c:#f2b632;--t:#16131c">Moodle · Canvas</b></span></p>
         <p class="rp-links"><span>studysync.nl</span> · <span>@studysyncnl</span></p>
-        <div class="rp-vid"><div class="rp-vh"><svg class="ic" aria-hidden="true"><use href="#i-vid"/></svg>a-week-of-practice.mp4</div><video class="nat" muted loop playsinline preload="none" poster="a/ss-week-poster.jpg" src="a/ss-week.mp4" data-auto aria-label="Three StudySync screens in dark mode playing: a course path at week 4, matching terms to meanings, and a path chest opening"></video></div>
+        <div class="rp-vid"><div class="rp-vh"><svg class="ic" aria-hidden="true"><use href="#i-vid"/></svg>a-week-of-practice.mp4</div><video class="nat" muted loop playsinline preload="none" poster="a/ss-week-poster.webp" src="a/ss-week.mp4" data-auto aria-label="Three StudySync screens in dark mode playing: a course path at week 4, matching terms to meanings, and a path chest opening"></video></div>
       </div>
       <div class="rp-foot"><span class="lbl">Founder · product, design and sales</span><span class="btn"><span>Open the case</span><svg class="ar"><use href="#arr"/></svg></span></div>
     </a>
@@ -960,12 +988,12 @@ html{overflow-anchor:none}
       <div class="rp-bar"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg><span class="rp-name"><span class="own">DevCrazyCube / </span><b>super-intelligence</b></span><span class="rp-vis">Public</span><span class="rp-star"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Star<i>0</i></span></div>
       <div class="rp-file"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>README.md</div>
       <div class="rp-body">
-        <img class="rp-logo orb" src="a/si-orb.png" alt="SI, a glossy violet ball with two eyes">
+        <img loading="lazy" decoding="async" class="rp-logo orb" src="a/si-orb.webp" alt="SI, a glossy violet ball with two eyes">
         <h3>SI</h3>
         <p class="rp-tag">One window for all your coding agents, and one agent that keeps an eye on the rest.</p>
         <p class="badges"><span class="bd"><i>linux</i><b style="--c:#8b7cf6">Arch · Hyprland</b></span><span class="bd"><i>runs</i><b style="--c:#60a5fa">Claude Code · Codex · Gemini</b></span><span class="bd"><i>license</i><b style="--c:#7dd3fc;--t:#16131c">MIT</b></span></p>
         
-        <div class="rp-vid"><div class="rp-vh"><svg class="ic" aria-hidden="true"><use href="#i-vid"/></svg>SI-film.mp4</div><video muted loop playsinline preload="none" poster="a/si-poster.jpg" src="a/si-loop.mp4" data-auto></video></div>
+        <div class="rp-vid"><div class="rp-vh"><svg class="ic" aria-hidden="true"><use href="#i-vid"/></svg>SI-film.mp4</div><video muted loop playsinline preload="none" poster="a/si-poster.webp" src="a/si-loop.mp4" data-auto></video></div>
       </div>
       <div class="rp-foot"><span class="lbl">Idea, product and direction · open source</span><span class="btn"><span>Open the case</span><svg class="ar"><use href="#arr"/></svg></span></div>
     </a>
@@ -977,13 +1005,13 @@ html{overflow-anchor:none}
         <h3>Trading research</h3>
         <p class="rp-tag">A lab my agents built for testing trading strategies. Nothing here places orders.</p>
         <p class="badges"><span class="bd"><i>status</i><b style="--c:#8b7cf6">paper only</b></span><span class="bd"><i>orders</i><b style="--c:#60a5fa">none</b></span><span class="bd"><i>fundable</i><b style="--c:#f472b6">not yet</b></span></p>
-        <p class="rp-p">Every design is frozen and hashed before it sees data, holdouts stay sealed until the end, and costs come from real venues. So far nothing has earned real money, and the lab says so.</p>
+        <p class="rp-p">Every design is frozen and hashed before it sees data, and holdouts stay sealed until the end. So far nothing has earned real money, and the lab says so.</p>
         <table class="rp-t"><thead><tr><th>What was tested</th><th>Result</th></tr></thead><tbody>
-          <tr><td>16 pre-registered strategy books on FX, ETFs and crypto</td><td>Two crypto trend books passed, at a net Sharpe of 0.90. A check afterwards showed they are fragile: eight days make up all of the later return.</td></tr>
-          <tr><td>A screen of 255 formulas</td><td>One survivor. On the sealed holdout its Sharpe is 0.99 with t 1.52: positive, not proven.</td></tr>
+          <tr><td>16 pre-registered strategy books on FX, ETFs and crypto</td><td>Two crypto trend books passed at a net Sharpe of 0.90, but eight days make up all of their later return.</td></tr>
+          <tr><td>A screen of 255 formulas</td><td>One survivor: Sharpe 0.99 on the sealed holdout, t 1.52. Positive, not proven.</td></tr>
           <tr><td>Minute-scale momentum on BTC, ETH and SOL</td><td>6.4 million simulated trades. Every pair loses after fees.</td></tr>
           <tr><td>Retail accounts of €1,000 to €10,000, with leverage</td><td>At 10×, the best book is ruined on 54% of one-year paths.</td></tr>
-          <tr><td>A forward paper test, since 11 November 2026</td><td>Five frozen books logged daily from public market data, no orders. The first reading is on 9 January 2027.</td></tr>
+          <tr><td>A forward paper test, since 11 November 2026</td><td>Five frozen books logged daily, no orders. First reading on 9 January 2027.</td></tr>
           </tbody></table>
       </div>
     </div>
@@ -1004,7 +1032,7 @@ html{overflow-anchor:none}
 
   <section id="how" class="frame">
     <div class="how bare">
-      <div class="sh"><h2 class="fh tt"><span class="t">How I teach my agents</span></h2><p class="lead">I don't write code by hand. I set how the agents work: what they may decide alone, what they must show me first, and where every lesson gets written down so the next agent starts with it. Scroll, or pick one.</p></div>
+      <div class="sh"><h2 class="fh tt"><span class="t">How I teach my agents</span></h2><p class="lead">What the agents decide alone, what they show me first, and where every lesson gets written down. Scroll, or pick one.</p></div>
       <div class="how-run" id="howRun">
         <div class="stage lg" id="stage">
           <div class="liquid" id="stage-paint" aria-hidden="true"></div>
@@ -1018,29 +1046,29 @@ html{overflow-anchor:none}
             <div class="st-view">
             <article class="st-p on" id="st-p0" data-i="0" role="tabpanel" aria-labelledby="st-t0">
               <h3 class="st-h">Free to act, with a hard stop</h3>
-              <p class="st-story">Agents don't ask me about every choice. Research, picks and fixes they decide themselves, finish end to end and report. They stop and ask before anything that costs money, pushes code, deploys, deletes, or starts a job that keeps running.</p>
+              <p class="st-story">Research, picks and fixes the agents decide themselves, and they finish before they report. They stop and ask before anything that costs money, pushes code, deploys, deletes, or keeps running.</p>
               <div class="st-rule"><span class="st-file">how-we-work.md · every agent reads it before its first task</span><p>Act on your own recommendation. Stop before money, push, deploy or delete.</p></div>
             </article>
             <article class="st-p" id="st-p1" data-i="1" role="tabpanel" aria-labelledby="st-t1">
               <h3 class="st-h">Prototype first</h3>
-              <p class="st-story">Nothing visual goes straight into a product. An agent builds a standalone prototype with real data, renders it, checks it itself, and shows me. Only after my OK does it go into the real app. This site went through more than fifteen versions that way.</p>
+              <p class="st-story">Nothing visual goes straight into a product. An agent builds a prototype with real data, checks it and shows me; only my OK puts it in the app. This site went through more than fifteen versions that way.</p>
               <div class="st-rule"><span class="st-file">skills/design-pass/SKILL.md</span><p>A real prototype, checked by the agent, then my OK, then the build.</p></div>
             </article>
             <article class="st-p" id="st-p2" data-i="2" role="tabpanel" aria-labelledby="st-t2">
               <h3 class="st-h">A mistake happens once</h3>
-              <p class="st-story">An agent forgets everything when its session ends, so telling it twice doesn't work. When something goes wrong, the fix goes into a skill every agent reads, the same day. Once an agent stopped my main session because its title was out of date. Since then every agent reads a session's last lines before trusting its title.</p>
+              <p class="st-story">An agent forgets everything when its session ends, so a fix goes into a skill every agent reads, the same day. Once an agent stopped my main session because its title was out of date; now every agent reads a session's last lines first.</p>
               <div class="st-rule"><span class="st-file">skills/pick-up-work/SKILL.md · 22 skills in git, kept by the agents</span><p>The fix goes in a file, not in a reminder.</p></div>
             </article>
             <article class="st-p" id="st-p3" data-i="3" role="tabpanel" aria-labelledby="st-t3">
               <h3 class="st-h">Agents check agents, then me</h3>
-              <p class="st-story">Before I see anything, another agent has tried to break it. Codex audits what Claude builds: it caught a backtest whose list of wallets was picked knowing the outcome. On StudySync, ten attacker agents went at the code and six defenders fixed every issue that held up. Then I judge the result, and agents read my past verdicts before they show me new work.</p>
+              <p class="st-story">Before I see anything, another agent has tried to break it. Codex audits what Claude builds: it caught a backtest whose wallets were picked knowing the outcome. Then I judge, and the agents read my past verdicts before they show me new work.</p>
               <div class="st-rule"><span class="st-file">skills/research-rigor/SKILL.md · skills/feedback-ledger/SKILL.md</span><p>Agents review agents first. I give the final verdict, and every verdict is kept.</p></div>
             </article>
             </div>
           </div>
         </div>
       </div>
-      <p class="how-foot">The rules live in plain files: one <b>AGENTS.md</b> every agent reads first, a <b>CLAUDE.md</b> per project, the <b>skills</b> in git and <b>SI's memory</b> of how I work. Every night at 04:00 a curator agent turns lessons that keep coming back into skill rules, so the next morning every agent starts from them.</p>
+      <p class="how-foot">The rules live in plain files: an <b>AGENTS.md</b> every agent reads first, a <b>CLAUDE.md</b> per project, the <b>skills</b> in git and <b>SI's memory</b>. Every night at 04:00 a curator agent turns lessons that keep coming back into skill rules.</p>
     </div>
   </section>
 
@@ -1048,7 +1076,7 @@ html{overflow-anchor:none}
 
   <section id="contact" class="contact frame">
     <div class="panel paint-host lg" id="end-paint">
-      <h2>Let's<br>talk.</h2>
+      <h2>Put me<br>to work.</h2>
       <div class="row2">
         <p>I'm looking for a job where building with AI agents is the work. On site in Limburg, or remote.</p>
         <div class="acts"><button class="btn mag" type="button" data-copy><span>officialjoy04@gmail.com</span></button><a class="btn ghost mag" href="https://www.linkedin.com/in/joyren-terken-0bb02429a" target="_blank" rel="noopener"><span>LinkedIn</span></a><a class="btn ghost mag" href="https://github.com/DevCrazyCube" target="_blank" rel="noopener"><span>GitHub</span></a></div>
@@ -1067,28 +1095,28 @@ html{overflow-anchor:none}
 </div>
 <div class="cmedia">
 <span class="glow-ss"></span>
-<div class="phone" data-par="-6" style="left:8%;top:56%;translate:0 -50%;rotate:-7deg"><img src="a/ss-cards-light-1.webp" alt="Flashcards in StudySync"></div>
-<div class="phone" data-par="8" style="right:8%;top:44%;translate:0 -50%;rotate:6deg"><img src="a/ss-end-light-1.webp" alt="The daily goal reached in StudySync"></div>
-<div class="phone" data-par="-12" style="left:50%;top:50%;translate:-50% -50%;z-index:2;width:clamp(170px,17.5vw,290px)"><img src="a/ss-path-light-1.webp" alt="The week path in StudySync"></div>
+<div class="phone" data-par="-6" style="left:8%;top:56%;translate:0 -50%;rotate:-7deg"><img loading="lazy" decoding="async" src="a/ss-cards-light-1.webp" alt="Flashcards in StudySync"></div>
+<div class="phone" data-par="8" style="right:8%;top:44%;translate:0 -50%;rotate:6deg"><img loading="lazy" decoding="async" src="a/ss-end-light-1.webp" alt="The daily goal reached in StudySync"></div>
+<div class="phone" data-par="-12" style="left:50%;top:50%;translate:-50% -50%;z-index:2;width:clamp(170px,17.5vw,290px)"><img loading="lazy" decoding="async" src="a/ss-path-light-1.webp" alt="The week path in StudySync"></div>
 </div>
 </div></header>
 
 <section class="sec wrap cs">
 <div class="sh"><h2 class="fh tt"><span class="t">Schools first</span></h2></div>
 <div class="g12 film">
-<div class="fm"><div class="vglass"><video controls playsinline preload="none" poster="a/ss-promo-poster.jpg" src="a/ss-promo.mp4" width="720" height="1280"></video></div></div>
-<div class="prose"><p class="lead">Students have their course material in a learning platform, and most of it never gets practised. StudySync pulls it in and turns it into short daily practice.</p><p>I sell it to schools, not to students. That decided most of the hard parts: whose data it is, which platforms it reads, and what it may never do.</p><p>The film is the one on the StudySync home page today, 45 seconds. Agents made it from my direction; I picked every version. Sound on.</p></div>
+<div class="fm"><div class="vglass"><video controls playsinline preload="none" poster="a/ss-promo-poster.webp" src="a/ss-promo.mp4" width="720" height="1280"></video></div></div>
+<div class="prose"><p class="lead">Students have their course material in a learning platform, and most of it never gets practised. StudySync pulls it in and turns it into short daily practice.</p><p>I sell it to schools, not to students. That decided the hard parts: whose data it is, which platforms it reads, what it may never do.</p><p>The 45-second film from the StudySync home page. Agents made it from my direction; I picked every version.</p></div>
 </div>
 </section>
 
 <section class="sec wrap cs">
-<div class="sh"><h2 class="fh tt"><span class="t">How it works</span></h2><p class="lead">A student connects their school's platform once. After that, every course week turns into practice by itself.</p></div>
+<div class="sh"><h2 class="fh tt"><span class="t">How it works</span></h2><p class="lead">Connect the school's platform once, and every course week turns into practice by itself.</p></div>
 <div class="road">
 <span class="road-tube" aria-hidden="true"><i></i></span>
 <ol class="stops">
 <li><span class="node" aria-hidden="true"></span><span class="when">Connect</span><b>The school's platform</b><p>Moodle with the student's own key, or Canvas with a school sign-in. StudySync only reads.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">Sync</span><b>Courses, weeks and files</b><p>Lectures, materials, assignments and deadlines come in per week, with the student's own access.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">Write</span><b>Cards, quizzes, sheets</b><p>Claude writes flashcards and a quiz for every week and a cheatsheet for every course, each marked as AI-made.</p></li>
+<li><span class="node" aria-hidden="true"></span><span class="when">Sync</span><b>Courses, weeks and files</b><p>Lectures, materials, assignments and deadlines, per week, with the student's own access.</p></li>
+<li><span class="node" aria-hidden="true"></span><span class="when">Write</span><b>Cards, quizzes, sheets</b><p>Claude writes flashcards and a quiz per week and a cheatsheet per course, each marked as AI-made.</p></li>
 <li><span class="node" aria-hidden="true"></span><span class="when">Practise</span><b>The week path</b><p>Matching, picking and typing the week's own terms, in short steps. No AI runs while you practise.</p></li>
 <li><span class="node" aria-hidden="true"></span><span class="when">Check</span><b>A crown for the week</b><p>The week's quiz is the check. Pass it and the week gets its crown.</p></li>
 </ol>
@@ -1098,7 +1126,7 @@ html{overflow-anchor:none}
 <section class="sec wrap cs scr" aria-label="Six screens of StudySync">
 <div class="sh"><h2 class="fh tt"><span class="t">In the app</span></h2></div>
 <div class="scr-g">
-<div class="scr-ph"><div class="scr-stick"><div class="phone"><img src="a/ss-path-light-1.webp" alt="The week path" class="on"><img src="a/ss-cards-light-1.webp" alt="Flashcards" loading="lazy"><img src="a/ss-quiz-light-1.webp" alt="A quiz question" loading="lazy"><img src="a/ss-step-light-1.webp" alt="Typing a term" loading="lazy"><img src="a/ss-chest-1.webp" alt="A chest opening" loading="lazy"><img src="a/ss-end-light-1.webp" alt="The daily goal" loading="lazy"></div></div></div>
+<div class="scr-ph"><div class="scr-stick"><div class="phone"><img loading="lazy" decoding="async" src="a/ss-path-light-1.webp" alt="The week path" class="on"><img src="a/ss-cards-light-1.webp" alt="Flashcards" loading="lazy"><img src="a/ss-quiz-light-1.webp" alt="A quiz question" loading="lazy"><img src="a/ss-step-light-1.webp" alt="Typing a term" loading="lazy"><img src="a/ss-chest-1.webp" alt="A chest opening" loading="lazy"><img src="a/ss-end-light-1.webp" alt="The daily goal" loading="lazy"></div></div></div>
 <ol class="scr-caps"><li class="on"><div class="phone scr-m"><img src="a/ss-path-light-1.webp" alt="The week path" loading="lazy"></div><b>The week path</b><p>Short steps, and a crown for the week check.</p></li><li><div class="phone scr-m"><img src="a/ss-cards-light-1.webp" alt="Flashcards" loading="lazy"></div><b>Flashcards</b><p>The ones you miss come back later.</p></li><li><div class="phone scr-m"><img src="a/ss-quiz-light-1.webp" alt="A quiz question" loading="lazy"></div><b>Quizzes</b><p>An explanation when you get one wrong.</p></li><li><div class="phone scr-m"><img src="a/ss-step-light-1.webp" alt="Typing a term" loading="lazy"></div><b>Typing the term</b><p>Small typos count, capitals don't.</p></li><li><div class="phone scr-m"><img src="a/ss-chest-1.webp" alt="A chest opening" loading="lazy"></div><b>Chests</b><p>Earned by studying. Nothing in the app costs money.</p></li><li><div class="phone scr-m"><img src="a/ss-end-light-1.webp" alt="The daily goal" loading="lazy"></div><b>The daily goal</b><p>A goal for every day, counted in XP.</p></li></ol>
 </div>
 </section>
@@ -1106,10 +1134,10 @@ html{overflow-anchor:none}
 <section class="sec wrap cs">
 <div class="sh"><h2 class="fh tt"><span class="t">Platforms</span></h2><p class="lead">Schools run different learning platforms, so the app doesn't care which one a course comes from.</p></div>
 <div class="vessel cs-v">
-<div class="liquid" aria-hidden="true"></div>
+<div class="liquid" aria-hidden="true" data-cap=".34"></div>
 <div class="lms">
 <article class="lm"><span class="lbl">Live</span><b>Moodle</b><p>A student connects with their own key, and StudySync reads with exactly that student's rights.</p></article>
-<article class="lm"><span class="lbl">Built and tested</span><b>Canvas</b><p>Tested end to end against a real Canvas running locally. A school switches it on with one read-only developer key.</p></article>
+<article class="lm"><span class="lbl">Built and tested</span><b>Canvas</b><p>Tested end to end on a real Canvas. A school switches it on with one read-only developer key.</p></article>
 <article class="lm"><span class="lbl">Built, switched off</span><b>Blackboard Learn</b><p>Connect, sync, read and download all work. It stays off until a school is set up.</p></article>
 <article class="lm"><span class="lbl">On a branch</span><b>Brightspace</b><p>Mapped onto the same course model as the others. It waits for a test site.</p></article>
 </div>
@@ -1121,8 +1149,8 @@ html{overflow-anchor:none}
 <div class="sh"><h2 class="fh tt"><span class="t">Trust</span></h2></div>
 <div class="prose">
 <p>Under the GDPR, StudySync is the school's <b>processor</b> once the school signs a data processing agreement. Until then, in the private beta, StudySync is the controller for the account.</p>
-<p>Each school's courses and sources are kept apart in the database. That went live on 13 October 2026, behind a maintenance window, after a verified migration.</p>
-<p>Claude is the only AI, with no fallback to another provider. There is no chatbot, every card says it is AI-made, and the original material stays the reference.</p>
+<p>Each school's courses and sources are kept apart in the database, since 13 October 2026.</p>
+<p>Claude is the only AI, with no fallback. There is no chatbot, and the original material stays the reference.</p>
 <p>On 1 July 2026 two teams of agents went at the code: ten attackers raised 24 issues, 20 held up when checked against the source, and six defenders fixed all 20.</p>
 </div>
 </div>
@@ -1132,14 +1160,13 @@ html{overflow-anchor:none}
 <div class="sh"><h2 class="fh tt"><span class="t">So far</span></h2></div>
 <ol class="dates">
 <li><time datetime="2026-04-23">23 April 2026</time><b>The first commit</b></li>
-<li><time datetime="2026-04-25">25 April</time><b>Moodle sync works</b><p>With a student's own key, courses and files come in.</p></li>
-<li><time datetime="2026-07-01">1 July</time><b>Attackers against defenders</b><p>The agent security audit: 20 real issues found and fixed.</p></li>
-<li><time datetime="2026-10-13">13 October</time><b>Every school kept apart</b><p>Course and source isolation, live.</p></li>
-<li><time datetime="2026-10-16">16 October</time><b>Canvas, end to end</b><p>On a real Canvas, with a developer key made by following the project's own guide.</p></li>
-<li><time datetime="2026-11-13">13 November</time><b>Blackboard, and chests</b><p>Blackboard Learn built; sound, chests and rewards make practice feel alive.</p></li>
+<li><time datetime="2026-04-25">25 April</time><b>Moodle sync works</b></li>
+<li><time datetime="2026-07-01">1 July</time><b>Attackers against defenders</b></li>
+<li><time datetime="2026-10-13">13 October</time><b>Every school kept apart</b></li>
+<li><time datetime="2026-10-16">16 October</time><b>Canvas, end to end</b></li>
+<li><time datetime="2026-11-13">13 November</time><b>Blackboard, and chests</b></li>
 <li><time datetime="2026-11-27">27 November</time><b>In Google Play</b><p>In the Netherlands and Belgium.</p></li>
 <li><time datetime="2026-12-03">3 December</time><b>Vista college</b><p>Presented at the practoraat afternoon, with my former mentor.</p></li>
-<li><time datetime="2026-12-09">9 December</time><b>The film opens the site</b></li>
 </ol>
 </section>
 
@@ -1148,7 +1175,7 @@ html{overflow-anchor:none}
 <div class="sh"><h2 class="fh tt"><span class="t">Honestly</span></h2></div>
 <div class="prose">
 <p>About <b>690 commits</b> and more than <b>90 merged pull requests</b> since April 2026, and <b>more than 4,000 automated tests</b>, all written by agents from my briefs.</p>
-<p>The web app is Next.js 16 and React 19 on Vercel. The API is Express in TypeScript on Railway, with Postgres at Supabase, and AI jobs wait in a queue inside Postgres. The Android app is built with Capacitor. GitHub Actions checks types, lint, tests and a build on every pull request.</p>
+<p>Next.js 16 and React 19 on Vercel, an Express API in TypeScript on Railway, Postgres at Supabase with the AI jobs queued inside it, and Android through Capacitor. GitHub Actions checks every pull request.</p>
 <p>No school pays for it yet. The next goal is the first paying school.</p>
 <dl class="credits"><dt>Product and design calls</dt><dd>Joyren Terken</dd><dt>Code</dt><dd>Claude Code and Codex, from my briefs</dd><dt>Review</dt><dd>Agents review agents, then me</dd><dt>Film and store art</dt><dd>Made by agents, picked by me</dd></dl>
 </div>
@@ -1156,7 +1183,7 @@ html{overflow-anchor:none}
 
 </section>
 <section class="contact frame cend nxe">
-    <a class="panel paint-host lg endp" href="si">
+    <a class="panel paint-host lg endp" href="si" data-cap=".34">
       <div class="nx-t"><span class="lbl">Next project</span><h2>SI</h2></div>
       <div class="row2"><p>Every coding agent session in one window, and which one needs you.</p><span class="go" aria-hidden="true"><svg class="ar"><use href="#arr"/></svg></span></div>
     </a>
@@ -1171,14 +1198,14 @@ html{overflow-anchor:none}
 <div><p class="lbl">Idea, product and direction · 2026 · open source</p><h1>SI</h1><p class="d">One window for all my coding agents, and one agent that keeps an eye on the rest. This paint is SI's own.</p></div>
 <p class="lbl">Electron · tmux · Linux · Android</p>
 </div>
-<div class="cmedia" style="min-height:420px"><div class="win" data-par="-8" style="position:absolute;left:2%;right:-16%;top:50%;translate:0 -50%"><div class="bar"><i></i><i></i><i></i></div><img src="a/si-home.webp" alt="SI's home: ask SI how your agents are doing"></div></div>
+<div class="cmedia" style="min-height:420px"><div class="win" data-par="-8" style="position:absolute;left:2%;right:-16%;top:50%;translate:0 -50%"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" decoding="async" src="a/si-home.webp" alt="SI's home: ask SI how your agents are doing"></div></div>
 </div></header>
 
 <section class="sec wrap cs">
 <div class="sh"><h2 class="fh tt"><span class="t">Why I built it</span></h2></div>
 <div class="g12 film wide">
-<div class="fm"><div class="win"><div class="bar"><i></i><i></i><i></i></div><video controls playsinline preload="none" poster="a/si-poster.jpg" src="a/si-film.mp4"></video></div></div>
-<div class="prose"><p class="lead">I run several coding agents at once. Sooner or later one of them sat on "Do you want to proceed?" for twenty minutes while I watched another.</p><p>SI keeps every session in one window and shows which one needs me. The film is the 1:24 tour, on a demo workspace with stand-in agents and an AI voice.</p><p><a href="https://github.com/DevCrazyCube/super-intelligence" target="_blank" rel="noopener">The code is on GitHub</a>, under the MIT license.</p></div>
+<div class="fm"><div class="win"><div class="bar"><i></i><i></i><i></i></div><video controls playsinline preload="none" poster="a/si-poster.webp" src="a/si-film.mp4"></video></div></div>
+<div class="prose"><p class="lead">I run several coding agents at once. Sooner or later one of them sat on "Do you want to proceed?" for twenty minutes while I watched another.</p><p>SI keeps every session in one window and shows which one needs me. The film is a 1:24 tour on a demo workspace, with stand-in agents and an AI voice.</p><p><a href="https://github.com/DevCrazyCube/super-intelligence" target="_blank" rel="noopener">The code is on GitHub</a>, under the MIT license.</p></div>
 </div>
 </section>
 
@@ -1199,15 +1226,15 @@ html{overflow-anchor:none}
 <section class="sec wrap cs scr si-scr" aria-label="Four screens of SI">
 <div class="sh"><h2 class="fh tt"><span class="t">Inside SI</span></h2></div>
 <div class="scr-g">
-<div class="scr-ph"><div class="scr-stick"><div class="scr-win"><img src="a/si-session.webp" width="1400" height="904" alt="A session in SI" class="on"><img src="a/si-briefing.webp" width="1400" height="904" alt="The morning briefing" loading="lazy"><img src="a/si-memory.webp" width="1400" height="904" alt="SI's memory page" loading="lazy"><img src="a/si-phone.webp" width="1400" height="740" alt="SI on the phone" loading="lazy"></div></div></div>
+<div class="scr-ph"><div class="scr-stick"><div class="scr-win"><img loading="lazy" decoding="async" src="a/si-session.webp" width="1400" height="904" alt="A session in SI" class="on"><img src="a/si-briefing.webp" width="1400" height="904" alt="The morning briefing" loading="lazy"><img src="a/si-memory.webp" width="1400" height="904" alt="SI's memory page" loading="lazy"><img src="a/si-phone.webp" width="1400" height="740" alt="SI on the phone" loading="lazy"></div></div></div>
 <ol class="scr-caps"><li class="on"><div class="scr-win scr-m"><img src="a/si-session.webp" width="1400" height="904" alt="A session in SI" loading="lazy"></div><b>A session</b><p>A chat, with its terminal and changes a tab away.</p></li><li><div class="scr-win scr-m"><img src="a/si-briefing.webp" width="1400" height="904" alt="The morning briefing" loading="lazy"></div><b>The morning briefing</b><p>What needs me first.</p></li><li><div class="scr-win scr-m"><img src="a/si-memory.webp" width="1400" height="904" alt="SI's memory page" loading="lazy"></div><b>Memory</b><p>Notes about me and about each project.</p></li><li><div class="scr-win scr-m"><img src="a/si-phone.webp" width="1400" height="740" alt="SI on the phone" loading="lazy"></div><b>On the phone</b><p>Answer an agent from anywhere.</p></li></ol>
 </div>
 </section>
 
 <section class="sec wrap cs">
-<div class="sh"><h2 class="fh tt"><span class="t">The si command</span></h2><p class="lead">SI's own agent is Claude Code with one extra tool: a command that talks to the running app. Ask it what needs you, and it answers from the real terminals, not from guesses.</p></div>
+<div class="sh"><h2 class="fh tt"><span class="t">The si command</span></h2><p class="lead">SI's own agent is Claude Code with one extra tool: a command that talks to the running app, so it answers from the real terminals, not from guesses.</p></div>
 <div class="vessel cs-v">
-<div class="liquid" aria-hidden="true"></div>
+<div class="liquid" aria-hidden="true" data-cap=".34"></div>
 <div class="term"><p class="lbl">From SI's README, on its demo workspace</p><pre><code><b>$ si status</b>
 Session                           State           Agent        Project
 Fix the collision bug             Needs approval  Claude Code  pixel-garden
@@ -1224,8 +1251,8 @@ Write tests for the date helpers  Done            Claude Code  orbit
 <div class="g12 split">
 <div class="sh"><h2 class="fh tt"><span class="t">Memory</span></h2></div>
 <div class="prose">
-<p>An agent forgets everything when its session ends. SI keeps short notes on how I work and on each project, as plain files, and shows every one on its Memory page, where I can change or delete them.</p>
-<p>Skills live in one git folder that Claude Code, Codex and Gemini CLI all read. On my own laptop a curator runs every night at 04:00: it reads what the agents learned and what I corrected that day, and improves the skills. That curator is my setup, not part of SI's release.</p>
+<p>SI keeps short notes on how I work and on each project, as plain files, and shows every one on its Memory page to change or delete.</p>
+<p>Skills live in one git folder that Claude Code, Codex and Gemini CLI all read. A curator improves them every night from what the agents learned and what I corrected; it is my own setup, not part of SI's release.</p>
 </div>
 </div>
 </section>
@@ -1234,17 +1261,17 @@ Write tests for the date helpers  Done            Claude Code  orbit
 <div class="g12 split">
 <div class="sh"><h2 class="fh tt"><span class="t">How it works</span></h2></div>
 <div class="prose">
-<p>The window is Electron. Every agent runs in its own tmux session, and one capture of all of them every couple of seconds is how SI notices a question, instead of streaming every terminal.</p>
-<p>The chat is the agent's own transcript, read once and then only what is added. Schedules, like the morning briefing, are systemd timers. The phone app is a window on the same socket, over SSH.</p>
-<p>On a 53 MB conversation SI uses about 300 MB in total. Everything that moves shares one clock: 30 frames a second while I use it, 12 while it's only on screen, none while it's hidden.</p>
-<p>Open source since 10 December 2026, at version 0.2.0; 0.4.0 followed a day later.</p>
+<p>The window is Electron. Every agent runs in its own tmux session, and one capture of all of them every couple of seconds is how SI notices a question.</p>
+<p>The chat is the agent's own transcript, read once and then only what is added. The phone app is a window on the same socket, over SSH.</p>
+<p>On a 53 MB conversation SI uses about 300 MB in total, and it draws 30 frames a second while I use it, 12 while it's only on screen, none while it's hidden.</p>
+<p>Open source since 10 December 2026.</p>
 <dl class="credits"><dt>What it should do</dt><dd>Joyren Terken, from daily use</dd><dt>Code</dt><dd>Claude Code, from my briefs</dd><dt>Film and README</dt><dd>Made by agents, picked by me</dd></dl>
 </div>
 </div>
 
 </section>
 <section class="contact frame cend nxe">
-    <a class="panel paint-host lg endp" href="studysync">
+    <a class="panel paint-host lg endp" href="studysync" data-cap=".34">
       <div class="nx-t"><span class="lbl">Next project</span><h2>StudySync</h2></div>
       <div class="row2"><p>Course material from a school's learning platform, turned into weekly practice.</p><span class="go" aria-hidden="true"><svg class="ar"><use href="#arr"/></svg></span></div>
     </a>
@@ -1257,6 +1284,7 @@ Write tests for the date helpers  Done            Claude Code  orbit
 <div class="tip" id="tip" aria-hidden="true"></div>
 <div class="wipe" aria-hidden="true"><b></b></div>
 
+<link rel="preload" href="js/three-pipe.min.js" as="script" media="(prefers-reduced-motion: no-preference)">
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/SplitText.min.js"></script>
@@ -1398,7 +1426,7 @@ function buildYear() {
   GH.weeks.slice(off).forEach((w, wi) => {
     w.forEach((c, di) => {
       const d = new Date(day0 + ((wi + off) * 7 + di) * 864e5), el = document.createElement('i');
-      el.style.setProperty('--a', ALPHA[level(c)]); el.dataset.t = fmt.format(d); el.dataset.c = c;
+      el.style.setProperty('--a', ALPHA[level(c)]); el.style.setProperty('--i', wi * 7 + di); el.dataset.t = fmt.format(d); el.dataset.c = c;
       frag.appendChild(el);
     });
     const first = new Date(day0 + (wi + off) * 7 * 864e5), m = first.getUTCMonth();
@@ -1427,6 +1455,7 @@ function fitName() {
   const room = H - (yr.offsetTop + yr.offsetHeight) - inset - 24 - SOC;
   // one line from edge to edge, as wide as the year above it; on a phone, two lines as wide as the panel
   nameEl.style.setProperty('--nfs', Math.min(100 * W / w100 * .995, room / (two ? 1.95 : 1.12)) + 'px');
+  $$('.htw .name').forEach(n => n.style.setProperty('--nfs', nameEl.style.getPropertyValue('--nfs')));
 }
 let rsz = 0;
 addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (page === 'home') { buildYear(); fitName(); ScrollTrigger.refresh(); } }, 120); });
@@ -1476,7 +1505,7 @@ showSkill(0, false);
 // a phone: every skill is a card in a deck you swipe, with a count and arrows under it; nothing changes by itself
 {
   const deck = document.createElement('div'); deck.className = 'sk-deck'; deck.setAttribute('role', 'list'); deck.setAttribute('aria-label', 'Skills');
-  deck.innerHTML = flat.map(([n, lines, d, ex], i) => `<article class="sk-card" role="listitem"><span class="sk-g">${esc(flatG[i])}</span><h3>${n}</h3><p class="d">${esc(d)}</p>${skCode(ex)}<p class="meta">${lines} lines in SKILL.md</p></article>`).join('');
+  deck.innerHTML = flat.map(([n, lines, d, ex], i) => `<div class="sk-card" role="listitem"><span class="sk-g">${esc(flatG[i])}</span><h3>${n}</h3><p class="d">${esc(d)}</p>${skCode(ex)}<p class="meta">${lines} lines in SKILL.md</p></div>`).join('');
   const nav = document.createElement('div'); nav.className = 'sk-nav';
   nav.innerHTML = '<button type="button" class="sk-prev" aria-label="Previous skill"><svg class="ar"><use href="#arr"/></svg></button><span class="sk-count" aria-live="polite"></span><button type="button" class="sk-next" aria-label="Next skill"><svg class="ar"><use href="#arr"/></svg></button>';
   skP.after(deck, nav);
@@ -1500,11 +1529,12 @@ const LQ = [];
 const lqo = new IntersectionObserver(es => es.forEach(x => LQ.forEach(e => { if (e.host === x.target) { e.vis = x.isIntersecting; e.last = -1; } })), {rootMargin: '200px'});
 function lq(host, o = {}) {
   const cv = host && $('canvas.paint', host); if (!cv) return null;
-  const e = {host, cv, f: 0, pf: 0, k: 0, gain: 1, down: !!o.down, tube: !!o.tube, amp: o.amp || 6, twin: host.querySelector(':scope > .twin'), stream: o.stream || 0, sx: o.sx || .5, hit: !!o.hit, last: -1, seed: Math.random() * 6};
+  const e = {host, cv, f: 0, pf: 0, k: 0, gain: 1, down: !!o.down, tube: !!o.tube, amp: o.amp || 6, twin: host.querySelector(':scope > .twin'), stream: o.stream || 0, sx: o.sx || .5, hit: !!o.hit, swell: o.swell || 0, hr: o.hr || 0, cap: +(host.dataset.cap || 1), last: -1, seed: Math.random() * 6};
   LQ.push(e); lqo.observe(host); return e;
 }
 function clipOf(e, t) {
-  const w = e.cv.clientWidth, h = e.cv.clientHeight, f = e.f, k = e.k;
+  const w = e.cv.clientWidth, h = e.cv.clientHeight, f = e.f * e.cap, k = e.k;
+  e.wp = null;
   if (f <= .001) return 'inset(100% 0 0 0)';
   if (f >= .999) return 'none';
   if (e.down) return `inset(0 0 ${((1 - f) * 100).toFixed(2)}% 0)`;
@@ -1515,11 +1545,12 @@ function clipOf(e, t) {
   const tilt = A * 1.1 * Math.sin(u0 * 1.3);
   // the pour runs while you scroll and thins to nothing when you stop
   const sw = e.stream * Math.min(1, k * 3.5) * Math.min(1, (1 - f) * 14);
-  const hitE = e.stream ? Math.min(1, k * 3.5) : e.hit ? k : 0, R = e.stream ? Math.max(40, sw * 4.5) : 46;
+  // a pour pushes the surface down where it lands; liquid coming in from below (the hero's outlet) swells it up
+  const hitE = e.stream ? Math.min(1, k * 3.5) : e.hit ? k : 0, R = e.stream ? Math.max(40, sw * 4.5) : e.hr || 46, bump = e.stream ? sw * .3 : e.swell ? -A * e.swell : A * .8;
   const wave = x => {
     const u = x / w;
     let y = y0 + A * (.55 * Math.sin(u * 4.6 + u0 * 1.9) + .3 * Math.sin(u * 9.5 - u0 * 2.7) + .15 * Math.sin(u * 17 + u0 * 4.2)) + tilt * (u - .5) * 2;
-    if (hitE > .01) { const d = Math.abs(x - sx); y += hitE * (Math.max(A, 5) * .32 * Math.sin(d / (R * .4) - u0 * 7) * Math.exp(-d / (R * 1.6)) + (e.stream ? sw * .3 : A * .8) * Math.exp(-(d * d) / (R * R))); }
+    if (hitE > .01) { const d = Math.abs(x - sx); y += hitE * (Math.max(A, 5) * .32 * Math.sin(d / (R * .4) - u0 * 7) * Math.exp(-d / (R * 1.6)) + bump * Math.exp(-(d * d) / (R * R))); }
     return y;
   };
   const n = Math.max(16, Math.min(72, Math.round(w / 20))), pts = [`0px ${h}px`];
@@ -1537,10 +1568,17 @@ function clipOf(e, t) {
       poured = true;
     }
     if (foot && Math.abs(x - sx) < foot) continue;
-    pts.push(`${x.toFixed(1)}px ${wave(x).toFixed(1)}px`);
+    const y = wave(x); pts.push(`${x.toFixed(1)}px ${y.toFixed(1)}px`); if (e.anti && poured) (e.wp || (e.wp = [])).push([x, y]);
   }
   pts.push(`${w}px ${h}px`);
   return `polygon(${pts.join(',')})`;
+}
+function antiOf(e) {
+  const f = e.f * e.cap;
+  if (f <= .001 || !e.wp) return f >= .999 ? 'inset(0 0 100% 0)' : 'none';
+  const [ox, oy] = e.ao, w = e.cv.clientWidth, P = [`${-ox}px ${-oy}px`, `${(w - ox).toFixed(1)}px ${-oy}px`];
+  for (let i = e.wp.length - 1; i >= 0; i--) P.push(`${(e.wp[i][0] - ox).toFixed(1)}px ${(e.wp[i][1] - oy).toFixed(1)}px`);
+  return `polygon(${P.join(',')})`;
 }
 gsap.ticker.add(() => {
   if (!LQ.length) return;
@@ -1550,9 +1588,10 @@ gsap.ticker.add(() => {
     if (e.vis === false) { e.pf = e.f; continue; }
     if (e.st && !e.gainSet) { e.gain = .045 * Math.max(200, (e.st.end - e.st.start) * (e.span || 1)) / 22; e.gainSet = true; }
     e.k = Math.min(1, e.k * .955 + Math.abs(e.f - e.pf) * e.gain); e.pf = e.f;
-    const moving = e.f > .001 && e.f < .999;
+    const fe = e.f * e.cap, moving = fe > .001 && fe < .999;
     if (!moving && e.f === e.last) continue;
-    const c = clipOf(e, t); e.cv.style.clipPath = c; if (e.twin) e.twin.style.clipPath = c; e.last = e.f;
+    if (e.anti) e.ao = [e.anti.offsetLeft, e.anti.offsetTop];
+    const c = clipOf(e, t); e.cv.style.clipPath = c; if (e.twin) e.twin.style.clipPath = c; if (e.anti) e.anti.style.clipPath = antiOf(e); e.last = e.f;
   }
 });
 ScrollTrigger.addEventListener('refresh', () => LQ.forEach(e => e.gainSet = false));
@@ -1560,7 +1599,7 @@ const cl = v => typeof v === 'string' ? `clamp(${v})` : v;
 const BOTTOM = () => ScrollTrigger.maxScroll(window) - 2;   // the end of the page
 function fill(e, trigger, start, end) { if (e) e.st = gsap.fromTo(e, {f: 0}, {f: 1, ease: 'none', scrollTrigger: {trigger, start: cl(start), end: cl(end), scrub: .5}}).scrollTrigger; }
 function pour(root) {
-  LQ.length = 0;
+  { const keep = LQ.filter(e => e.keep); LQ.length = 0; LQ.push(...keep); }
   const P = PIPED();
   // titles fill flat on a phone; on a desktop they are glass letters on the pipe network. The liquid words stay full.
   $$('.fh', root).forEach(h => { if (h.classList.contains('inl') || (P && h.classList.contains('tt'))) return; fill(lq(h, {amp: 9}), h, 'top 88%', 'top 50%'); });
@@ -1755,9 +1794,10 @@ function titleRuns(h) {
   runs.forEach(r => { if (!r.closed && !r.line) r.pts = resample(r.pts, 2.5); });
   return {runs, em, R};
 }
-const NET = (() => {
+let NET = null;
+const makeNET = () => {
   const T = window.THREE; if (!T || RM) return null;
-  const cv = document.createElement('canvas'); cv.className = 'net'; cv.setAttribute('aria-hidden', 'true');
+  const cv = document.createElement('canvas'); cv.className = 'net'; cv.setAttribute('aria-hidden', 'true'); cv.style.opacity = 0; cv.style.transition = 'opacity .9s ease';
   let R; try { R = new T.WebGLRenderer({canvas: cv, alpha: true, antialias: true, premultipliedAlpha: true}); } catch (e) { return null; }
   document.body.appendChild(cv);
   R.setClearColor(0, 0); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.outputColorSpace = T.SRGBColorSpace;
@@ -1811,8 +1851,8 @@ const NET = (() => {
       const whole = a <= 0 && b >= len;
       let c = curve, n = segs;
       if (!whole && o.line) c = new T.LineCurve3(curve.getPointAt(clamp(a / len)), curve.getPointAt(clamp(b / len)));
-      else if (!whole) { n = Math.max(2, Math.ceil((b - a) / 3)); c = new T.CatmullRomCurve3(Array.from({length: n + 1}, (_, i) => curve.getPointAt(clamp((a + (b - a) * i / n) / len))), false, 'centripetal'); }
-      parent.add(new T.Mesh(new T.TubeGeometry(c, n, rad, 20, closed && whole), glass));
+      else if (!whole) { n = Math.max(2, Math.ceil((b - a) / 5)); c = new T.CatmullRomCurve3(Array.from({length: n + 1}, (_, i) => curve.getPointAt(clamp((a + (b - a) * i / n) / len))), false, 'centripetal'); }
+      parent.add(new T.Mesh(new T.TubeGeometry(c, n, rad, 16, closed && whole), glass));
       if (closed) return;
       if (a <= 0 && o.cap0 !== false) cap(curve.getPointAt(0), curve.getTangentAt(0).negate(), rad, parent);
       if (b >= len && o.cap1 !== false) cap(curve.getPointAt(1), curve.getTangentAt(1), rad, parent);
@@ -1853,8 +1893,9 @@ const NET = (() => {
   }
   const into = (R0, r) => Math.sqrt(Math.max(0, R0 * R0 - r * r)) * .985;   // how far inside a bulb a tube of radius r reaches its wall
   // the route of everything, in page pixels
+  let btok = 0;
   function build() {
-    dispose(); net = null; dirty = true; R.clear();
+    btok++; dispose(); net = null; dirty = true; R.clear();
     if (!on || !PIPED()) return;
     // home runs from the hero to the last panel; a case page from its header panel to its last title
     const pg = $('.page.on'); if (!pg) return;
@@ -1867,7 +1908,7 @@ const NET = (() => {
     const PH = innerWidth <= 980;   // a phone: the trunk's middle is the screen's left edge, so half of it shows and nothing moves right for it
     const X = PH ? 0 : hero.l + lane / 2, RT = PH ? 9 : 11, RB = PH ? 6.5 : 8, RJ = RT * 1.45, y0 = hero.b - 1;
     const docH = document.documentElement.scrollHeight;
-    net = {y0, br: [], X, maxS: docH - H, docH};
+    net = {y0, br: [], X, maxS: docH - H, docH}; cv.style.opacity = 1;
     // first the taps: where each line leaves the trunk
     const taps = [];
     const road = $('.road-tube', pg), nodes = $$('.stops .node', pg);
@@ -1883,7 +1924,7 @@ const NET = (() => {
       const top = !PH && !!sh, g0 = sh ? box(sh).b : 0, g1 = Math.min(...tks.map(q => q[1].t));
       tks.forEach(([v, vb], i) => taps.push({kind: 'tank', y: top ? g0 + (g1 - g0) * (i + 1) / (tks.length + 1) : vb.t + Math.min(vb.h * .3, H * .3), vb, v, top}));
     }
-    $$('.vessel', pg).forEach(v => { const vb = box(v); taps.push({kind: 'vessel', y: vb.t + Math.min(vb.h * .3, H * .3), vb, liq: $('.liquid', v)}); });
+    $$('.vessel', pg).forEach(v => { const vb = box(v), liq = $('.liquid', v), cap = liq ? +(liq.dataset.cap || 1) : 1, lb = liq ? box(liq) : vb; taps.push({kind: 'vessel', y: cap < 1 ? lb.b - lb.h * cap * .45 : vb.t + Math.min(vb.h * .3, H * .3), vb, liq}); });
     // a time line: a short tube off the trunk to each date
     $$('.dates li', pg).forEach(li => { const t = box($('time, .when', li) || li); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: PH ? t.l - 10 : box(li).l - 12, li}); });
     // the app screens' phone holds still while you read; a thin feed fills as the captions pass
@@ -1904,7 +1945,7 @@ const NET = (() => {
     const head = Sh ? [[Ox, yTop], [Ox, yS], ...bez3([Ox, yS], [Ox, yS + Sh * .5], [X, yS + Sh * .5], [X, yS + Sh], 28).slice(1)] : [[X, yTop]];
     const s0 = yTop - (Sh ? plen(head) - (yS + Sh - yTop) : 0);   // below the bend, a height y is s = y - s0 along the trunk
     let tp;
-    if (ends) { const c = box(con), yEnd = c.t + Math.min(c.h * .3, H * .3), rb = Math.min(22, (c.l - X) * .8); tp = [...head, [X, yEnd - rb], ...arcP(X + rb, yEnd - rb, rb, 180, 90).slice(1), [c.l + 3, yEnd]]; net.c = c; }
+    if (ends) { const c = box(con), cc = +(con.dataset.cap || 1), yEnd = cc < 1 ? c.b - c.h * cc * .45 : c.t + Math.min(c.h * .3, H * .3), rb = Math.min(22, (c.l - X) * .8); tp = [...head, [X, yEnd - rb], ...arcP(X + rb, yEnd - rb, rb, 180, 90).slice(1), [c.l + 3, yEnd]]; net.c = c; }
     else tp = [...head, [X, Math.max(y0 + 40 + Sh, ...taps.map(t => t.y)) + into(RJ, RT)]];
     // the ticks meet the trunk in a plain tee; everything else goes through a bulb, with no glass of the trunk inside it
     const holes = taps.filter(t => t.kind !== 'tick' && t.kind !== 'sticky').map(tp => [tp.y - s0 - into(RJ, RT), tp.y - s0 + into(RJ, RT)]);
@@ -1921,7 +1962,8 @@ const NET = (() => {
       const b = {y, run, jl, D: o.D || run.len, after: o.after, sticky: o.sticky, t0: o.t0, g: parent};
       net.br.push(b); return b;
     };
-    for (const tp of taps) {
+    // the branches and titles are built a few at a time with a pause between, so a slow phone never stalls for a second
+    const doTap = tp => {
       if (tp.kind === 'road') {
         // the steps: in from the trunk to the first stop, then down and over to each next one, round at every corner,
         // a bead at each stop; the liquid runs down the stairs as you scroll, and each step lights when it gets there
@@ -1984,15 +2026,24 @@ const NET = (() => {
         const sum = tubes.reduce((a, m) => a + m.len, 0), Dt = H * .3, jl = bulb(X, yb, RJ);
         net.br.push({y: yb, jl, fill: x => { let s = x <= Lb ? Math.max(0, x) : Lb + clamp((x - Lb) / Dt) * (sum - Lb); tubes.forEach(m => { m.set(s / m.len); s -= m.len; }); }});
       }
-    }
+    };
     // How: the stage holds still while you read, so its feed slides along the trunk with it (a plain tee, no bulb, since it moves)
     const st = $('#stage', pg);   // only on home: unscoped, a case page drew a stray tube at its top-left
-    if (st) {
+    const doStage = () => {
+      if (!st) return;
       const sb = box(st), y = sb.t + Math.min(sb.h * .3, H * .28), g = new T.Group(); root.add(g);
       ring(sb.l, y, RB, 'x', g);
       net.stage = branch(y, [[X, y], [sb.l + 3, y]], RB, {parent: g, sticky: st, t0: sb.t, cap1: false, bulb: false, trim0: RT * .98});
-    }
-    update();
+    };
+    const work = [...taps.map(tp => () => doTap(tp)), doStage], tok = ++btok;
+    const step = () => {
+      if (tok !== btok || !net) return;
+      const t0 = performance.now();
+      while (work.length && performance.now() - t0 < 12) work.shift()();
+      dirty = true; update();
+      if (work.length) setTimeout(step, 0);
+    };
+    step();
   }
   function update() {
     if (!net) return;
@@ -2049,9 +2100,14 @@ const NET = (() => {
     get x() { return net ? net.X : 0; },
     show(v) { on = v; cv.style.display = v ? '' : 'none'; if (!v) { dispose(); net = null; R.clear(); } }
   };
-})();
-document.body.classList.toggle('piped', PIPED());
-ScrollTrigger.addEventListener('refresh', () => NET && NET.build());
+};
+// when the 3D script has run: the pipe network is made, and a page that was already built without it is built again
+ON3 = () => {
+  NET = makeNET(); const p = PIPED(); document.body.classList.toggle('piped', p);
+  if (p === wasPiped) return; wasPiped = p;
+  if (page && !HOLD) showPage(page); else if (NET && page) NET.show(true);
+};
+ScrollTrigger.addEventListener('refresh', () => NET && !HOLD && NET.build());
 
 // how: scrolling through the run walks the four lessons and fills the stage; a tab jumps to its lesson
 function howRun(root) {
@@ -2085,6 +2141,33 @@ function howRun(root) {
 
 /* ---------- motion per page; leaving a page undoes its animations ---------- */
 let ctx = null, mm = gsap.matchMedia();
+// Lighthouse, Dec 2026: on a slow phone the hero's name painted at 10.5 s, because the whole page (the pipe, ~100 line
+// reveals, every scroll trigger) was set up before the intro's first frame. A first visit now plays the intro first
+// and sets the rest up when it ends, or at the first scroll, key or touch, whichever comes first.
+let BUILD = 0, HOLD = false;
+const RVO = [];
+function after(intro, rest, first) {
+  if (!first || location.hash.length > 1 || scrollY > 10) { rest(); return; }
+  const tok = BUILD, evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  let ran = false; HOLD = true;
+  let fired = false;
+  const run = ev => {
+    if (fired) return; fired = true; evs.forEach(e => removeEventListener(e, run)); clearTimeout(tm);
+    if (ev && ev.type && intro.progress() < 1) intro.timeScale(4);
+    // one step per task, so a tap or a scroll gets through between them
+    const gap = () => new Promise(r => setTimeout(r, 0));
+    T3().then(gap).then(() => {
+      if (ran) return; ran = true;
+      if (tok !== BUILD || !ctx) return;
+      ctx.add(rest);
+      return gap().then(() => { if (tok !== BUILD) return; HOLD = false; ScrollTrigger.refresh(); window.Paint && Paint.wake(); });
+    });
+  };
+  evs.forEach(e => addEventListener(e, run, {passive: true}));
+  intro.eventCallback('onComplete', run);
+  let tm = setTimeout(run, 12000);
+  intro.eventCallback('onStart', () => { clearTimeout(tm); tm = setTimeout(run, (intro.duration() + .5) * 1000); });
+}
 function words(el, opts = {}) {
   const s = SplitText.create(el, {type: 'words,chars', mask: 'words'});
   return gsap.from(s.chars, {yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: opts.stagger || .02, scrollTrigger: opts.trigger === false ? null : {trigger: el, start: 'top 86%'}});
@@ -2096,12 +2179,29 @@ function reveal(root) {
   if (RM) return;
   const skip = 'header.top, footer, .chead, .contact, .twin, .stw, #stage, .tank, .sk, .term, .code, [aria-hidden="true"], .scr-ph, .yr';
   const busy = el => { for (let a = el; a && a !== root; a = a.parentElement) if (gsap.getTweensOf(a).length) return true; return false; };
-  $$('p, h3, figcaption, li > b, li > .when, li > time, .st-file', root).filter(el => el.offsetParent && el.textContent.trim() && !el.closest(skip) && !el.closest('.fh') && !el.querySelector('.fh') && !busy(el)).forEach(el => {
-    const st = {trigger: el, start: 'top 90%', once: true};
-    if (el.matches('p, h3') && el.textContent.trim().length > 40 && !el.querySelector('.fh, canvas'))
-      SplitText.create(el, {type: 'lines', autoSplit: true, onSplit: sp => gsap.from(sp.lines, {y: 22, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: st})});
-    else gsap.from(el, {y: 16, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: st});
-  });
+  const c = ctx, tok = BUILD, vh = innerHeight;
+  // what is already on screen stays as it is; the rest is split and hidden half a screen before it arrives, plays at 90%
+  // of the screen, and is put back together when it has played
+  const els = $$('p, h3, figcaption, li > b, li > .when, li > time, .st-file', root).filter(el => el.offsetParent && el.textContent.trim() && !el.closest(skip) && !el.closest('.fh') && !el.querySelector('.fh') && !busy(el)).filter(el => el.getBoundingClientRect().top > vh * .9);
+  // it plays once its top is above 90% of the screen, checked on scroll: an observer missed lines a fast scroll took
+  // from below the screen to above it between two frames, and left them hidden
+  const pend = new Set();
+  let raf = 0;
+  const chk = () => { for (const el of pend) if (el.getBoundingClientRect().top < innerHeight * .9) { pend.delete(el); el._rv && el._rv.play(); } if (!pend.size) removeEventListener('scroll', onS); };
+  const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; chk(); }); };
+  const prep = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return; prep.unobserve(x.target); if (tok !== BUILD || !c) return;
+    const el = x.target;
+    c.add(() => {
+      if (el.matches('p, h3') && el.textContent.trim().length > 40 && !el.querySelector('.fh, canvas')) {
+        const sp = SplitText.create(el, {type: 'lines', aria: 'none'});
+        el._rv = gsap.from(sp.lines, {y: 22, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, paused: true, onComplete: () => sp.revert()});
+      } else el._rv = gsap.from(el, {y: 16, opacity: 0, duration: .9, ease: 'expo.out', paused: true, clearProps: 'transform,opacity'});
+    });
+    pend.add(el); addEventListener('scroll', onS, {passive: true}); chk();
+  }), {rootMargin: '0px 0px 60% 0px'});
+  els.forEach(el => prep.observe(el));
+  RVO.push(prep, {disconnect() { pend.clear(); removeEventListener('scroll', onS); cancelAnimationFrame(raf); }});
 }
 function rise(sel, root, trigger, stagger = .08) { const els = $$(sel, root); if (els.length) gsap.from(els, {y: 34, opacity: 0, duration: 1.1, ease: 'expo.out', stagger, scrollTrigger: {trigger: trigger || els[0], start: 'top 86%'}}); }
 function parallax(root) {
@@ -2111,21 +2211,55 @@ function parallax(root) {
   });
 }
 const skTrigger = () => ScrollTrigger.create({trigger: '.sk', start: 'top 75%', end: 'bottom 25%', onToggle: s => s.isActive ? startAuto() : stopAuto()});
+let introEnd = null;
+function heroFill(hero, intro) {
+  const nm = $('.name', hero), cvs = $('canvas.paint', hero);
+  if (!nm || !cvs || !window.Paint) return null;
+  const W = hero.clientWidth, H = hero.clientHeight; if (!W || !H) return null;
+  // where the trunk leaves the cup (the same sums as the pipe network): on the straight part of the bottom edge
+  const PH = innerWidth <= 980, hl = hero.getBoundingClientRect().left, lane = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lane')) || 56;
+  const cr = parseFloat(getComputedStyle(hero).borderBottomLeftRadius) || 34, X = PH ? 0 : hl + lane / 2, Ox = Math.max(X, hl + cr + (PH ? 9 : 11) * 1.8) - hl;
+  const tw = document.createElement('div'); tw.className = 'htw'; tw.setAttribute('aria-hidden', 'true'); tw.inert = true;
+  const c = document.createElement('div'); c.className = 'name'; c.innerHTML = nm.innerHTML; c.style.cssText = nm.style.cssText; tw.appendChild(c);
+  hero.appendChild(tw);
+  const e = lq(hero, {amp: 24, hit: true, sx: Ox / W, swell: 1.4, hr: Math.max(80, W * .08)}); if (!e) { tw.remove(); return null; }
+  e.keep = true; e.twin = tw; e.anti = nm; e.ao = [nm.offsetLeft, nm.offsetTop];
+  cvs.style.clipPath = tw.style.clipPath = 'inset(100% 0 0 0)'; hero.classList.add('fillin');
+  const D = PH ? 1.9 : 2.1, at = f => D * Math.acos(1 - 2 * Math.min(1, Math.max(0, f))) / Math.PI;   // when the level (sine in-out) reaches f
+  const finish = () => {
+    if (!tw.isConnected) return;
+    const i = LQ.indexOf(e); if (i >= 0) LQ.splice(i, 1);
+    cvs.style.clipPath = ''; nm.style.clipPath = ''; tw.remove(); hero.classList.remove('fillin'); introEnd = null;
+  };
+  introEnd = finish;
+  intro.fromTo(e, {f: 0}, {f: 1, duration: D, ease: 'sine.inOut'}, 0);
+  intro.call(finish, null, D + .05);
+  const soc = $('.soc-b', hero), lvl = el => 1 - (el.offsetTop + el.offsetHeight * .5) / H;
+  return {soc: Math.max(0, at(lvl(soc)) - .25), hm: at(1 - (yr.offsetTop + yr.offsetHeight) / H) - .1, cap: at(1 - (yr.offsetTop + 30) / H) - .2, nav: .5};
+}
 const builders = {
   home(root, first) {
     const hero = $('#hero-paint'), R = parseFloat(getComputedStyle(hero).borderTopLeftRadius) || 30;
     const intro = gsap.timeline({delay: first ? .15 : .05});
-    intro.fromTo(hero, {clipPath: 'inset(14% 18% 14% 18% round 44px)'}, {clipPath: `inset(0% 0% 0% 0% round ${R}px)`, duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath'});
-    const nm = SplitText.create('.name', {type: 'chars', mask: 'chars', charsClass: 'ch'}); fitName();
-    intro.from(nm.chars, {yPercent: 115, rotate: 6, duration: 1.2, ease: 'expo.out', stagger: .035}, .75);
+    // a first visit to the top of home: the glass starts empty and fills from the outlet the pipe leaves by; the name is
+    // there from the first frame, light on the empty glass and dark where the liquid stands. Any other visit: the panel opens.
+    const T = (first && location.hash.length <= 1 && scrollY <= 10 && heroFill(hero, intro)) || null;
+    if (!T) {
+      intro.fromTo(hero, {clipPath: 'inset(14% 18% 14% 18% round 44px)'}, {clipPath: `inset(0% 0% 0% 0% round ${R}px)`, duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath'});
+      const nm = SplitText.create('.name', {type: 'chars', mask: 'chars', charsClass: 'ch'}); fitName();
+      intro.from(nm.chars, {yPercent: 115, rotate: 6, duration: 1.2, ease: 'expo.out', stagger: .035}, .55);
+    }
+    const at = T || {cap: .95, soc: 1.1, hm: 1.0, nav: 1.1};
     // then the year presses in, week by week, while the count runs up
-    intro.from('.yr-cap > *', {y: -12, opacity: 0, duration: .9, ease: 'expo.out', stagger: .08}, .95);
-    intro.from($$('.soc-b a'), {y: 14, opacity: 0, duration: .9, ease: 'expo.out', stagger: .06}, 1.1);
-    intro.from('#hmM span', {opacity: 0, duration: .8, stagger: .03}, 1.1);
-    intro.from('#hm i', {scale: 0, opacity: 0, duration: .5, ease: 'back.out(2)', stagger: .0024}, 1.0);
+    intro.from('.yr-cap > *', {y: -12, opacity: 0, duration: .9, ease: 'expo.out', stagger: .08}, at.cap);
+    intro.from($$('.soc-b a'), {y: 14, opacity: 0, duration: .9, ease: 'expo.out', stagger: .06}, at.soc);
+    intro.from('#hmM span', {opacity: 0, duration: .8, stagger: .03}, at.hm + .1);
+    // the squares press in by CSS: a GSAP tween over ~370 of them recalculated the page's styles once per square (3.9 s on a slow phone)
+    const hmEl = $('#hm'); hmEl.classList.remove('in'); hmEl.classList.add('pre'); intro.call(() => { hmEl.classList.remove('pre'); hmEl.classList.add('in'); }, null, at.hm);
     const cnt = {v: 0};
-    intro.to(cnt, {v: GH.total, duration: 1.7, ease: 'power3.out', onUpdate: () => $('#ghN').textContent = Math.round(cnt.v).toLocaleString('en-GB')}, 1.0);
-    if (first) intro.from($$('.top .in > *'), {y: -20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06}, 1.1);
+    intro.to(cnt, {v: GH.total, duration: T ? 1.3 : 1.7, ease: 'power3.out', onUpdate: () => $('#ghN').textContent = Math.round(cnt.v).toLocaleString('en-GB')}, at.hm);
+    if (first) intro.from($$('.top .in > *'), {y: -20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06}, at.nav);
+    after(intro, () => {
     heads(root);
     $$('.sh .lead', root).forEach(p => gsap.from(p, {y: 24, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: p, start: 'top 88%'}}));
     // the showcases open as they arrive, and their footage drifts
@@ -2151,14 +2285,16 @@ const builders = {
     $$('.df-l', root).forEach(l => gsap.fromTo(l, {backgroundSize: '0% 100%'}, {backgroundSize: '100% 100%', duration: 1.2, ease: 'expo.out', scrollTrigger: {trigger: l, start: 'top 85%'}}));
     $$('.ls', root).forEach(l => gsap.from($$('.ls-h, .ls-b', l), {y: 36, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: l, start: 'top 84%'}}));
     reveal(root);
+    }, first);
   },
-  case(root) {
+  case(root, first) {
     const P = $('.chead .panel', root), R = parseFloat(getComputedStyle(P).borderTopLeftRadius) || 30;
     const t = gsap.timeline({delay: .05});
     t.fromTo(P, {clipPath: 'inset(10% 8% 10% 8% round 60px)'}, {clipPath: `inset(0% 0% 0% 0% round ${R}px)`, duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath'});
     t.add(words($('.chead h1', root), {trigger: false, stagger: .04}), .55);
     t.from($$('.ctext .d, .ctext .lbl, .chead .back', root), {y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06}, .8);
     t.from($$('.chead [data-par]', root), {y: 80, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .1}, .7);
+    after(t, () => {
     heads(root);
     parallax(root);
     LQ.length = 0;
@@ -2192,6 +2328,7 @@ const builders = {
       gsap.to(track, {x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: {trigger: strip, start: 'center center', end: () => '+=' + (track.scrollWidth - innerWidth), pin: true, scrub: true, invalidateOnRefresh: true}});
     });
     reveal(root);
+    }, first);
   }
 };
 
@@ -2225,6 +2362,9 @@ if (PATHS) try {
   if (u !== location.pathname + location.hash) history.replaceState(history.state, '', u);
 } catch (e) { PATHS = false; }
 function showPage(name, first) {
+  BUILD++; HOLD = false; RVO.splice(0).forEach(o => o.disconnect());
+  if (introEnd) introEnd();
+  if (!first) T3();
   if (NET) NET.show(true);
   if (ctx) ctx.revert();
   mm.revert(); mm = gsap.matchMedia();
@@ -2317,13 +2457,15 @@ addEventListener('hashchange', () => { if (!PATHS) go(here()); });
 // keep the spot you're at in this history entry, so forward returns to it too
 let keepT = 0;
 addEventListener('scroll', () => { clearTimeout(keepT); keepT = setTimeout(() => { if (PATHS && !busy) try { history.replaceState({...history.state, y: scrollY}, ''); } catch (e) {} }, 200); }, {passive: true});
-Promise.all(['800 100px FT', '500 17px FT', '700 40px FT', '500 13px JBM'].map(f => document.fonts.load(f))).catch(() => {}).then(() => go(here(), true));
+Promise.all(['800 100px FT', '500 17px FT', '700 40px FT', '500 13px JBM'].map(f => document.fonts.load(f))).catch(() => {}).then(() => here().anchor ? T3().then(() => go(here(), true)) : go(here(), true));
 }
 }
 // the pipe network is three.js, drawn wherever motion is allowed; on a phone it runs down the left edge
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const s = document.createElement('script'); s.src = 'js/three-pipe.min.js'; s.onload = s.onerror = site; document.body.appendChild(s);
-} else site();
+// the 3D script (500 KB) downloads while the page starts (the preload in the head) and runs when the intro is done, or at
+// the first scroll; running it earlier took the intro's frames on a slow phone
+let T3p = null, ON3 = null;
+const T3 = () => T3p || (T3p = (matchMedia('(prefers-reduced-motion: reduce)').matches ? Promise.resolve() : new Promise(res => { const s = document.createElement('script'); s.src = 'js/three-pipe.min.js'; s.onload = s.onerror = () => res(); document.body.appendChild(s); })).then(() => ON3 && ON3()));
+site();
 </script>
 </body>
 </html>
