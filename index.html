@@ -807,7 +807,7 @@ body.piped .road-tube,body.piped .stops .node{visibility:hidden}
 @media(max-width:980px){
   .pn-dark.sk{display:flex;flex-direction:column;background:none;box-shadow:none;padding:0}
   .pn-dark.sk>.gls{display:none}
-  .sk-l,.sk-p{display:none}
+  .sk .sk-l,.sk .sk-p{display:none}
   .sk-deck{order:1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--m));padding:4px var(--m) 6px;scroll-padding-inline:var(--m);scrollbar-width:none;overscroll-behavior-x:contain}
   .sk-deck::-webkit-scrollbar{display:none}
   .sk-card{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:22px 20px;border-radius:22px;background:linear-gradient(160deg,rgb(167 139 250/.1),rgb(139 124 246/.03) 60%),#0e0d16;box-shadow:inset 0 1px 0 rgb(255 255 255/.12),inset 0 0 0 1px rgb(196 181 253/.12)}
@@ -825,6 +825,46 @@ body.piped .road-tube,body.piped .stops .node{visibility:hidden}
   .sk-side{order:3;margin-top:18px}
   .sk .vend{margin-top:0;font-size:16px}
 }
+</style>
+<style id="s24">
+/* site24 (owner, 2026-12-13: About "doesnt really fit the website design"; How "feels matte gray because of the
+   containers inside the parent"). Both now use the site's own material: liquid in one glass, fed by the pipe, and
+   type on it. No boxes inside boxes. Over the empty glass the words are light; a dark copy of them shows where the
+   liquid stands. */
+
+/* About: the facts in a glass tank of their own */
+.ab3 .sh{margin-bottom:clamp(56px,5.6vw,96px)}
+.ab-top>.tank{grid-column:2;grid-row:1;align-self:stretch;margin:0}
+.tank.lg{--wall:9px;--lr:var(--r);--tp:clamp(26px,2.5vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(380px,31vw,480px);padding:var(--tp);border-radius:var(--r);color:var(--ink);background:rgb(24 19 38/.86)}
+.tank.lg>canvas.paint{inset:var(--wall);width:calc(100% - 2 * var(--wall));height:calc(100% - 2 * var(--wall));border-radius:calc(var(--r) - var(--wall))}
+.tank.lg>.twin{padding:calc(var(--tp) - var(--wall));gap:28px}
+.tk-on,.tk-list{position:relative;z-index:2}
+.tk-on b{display:block;font-size:clamp(32px,2.9vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.tk-on span{display:block;margin-top:12px;font-size:clamp(18px,1.4vw,21px);font-weight:620}
+.tk-list{list-style:none;margin:0;padding:0;display:grid}
+.tk-list li{padding:13px 0;border-top:1.5px solid color-mix(in srgb,currentColor 24%,transparent);font-size:clamp(17px,1.35vw,20px);font-weight:640}
+@media(max-width:980px){.ab-top>.tank{grid-column:1;grid-row:auto;min-height:330px}}
+
+/* How: one glass. The rules are rows of type, the open one at full strength with its bar; the text sits on the glass */
+.st-in{color:var(--ink)}
+.st-tabs{gap:0}
+.st-tab,.st-tab:hover,.st-tab.on{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;color:inherit}
+.st-tab{padding:18px 6px 22px;opacity:.48;transition:opacity .4s}
+.st-tab.on,.st-tab:hover{opacity:1}
+.st-tab+.st-tab{border-top:1.5px solid color-mix(in srgb,currentColor 18%,transparent)}
+.st-tab b{color:inherit}
+.st-bar,.st-tab.on .st-bar{left:6px;right:6px;bottom:10px;height:2.5px;background:color-mix(in srgb,currentColor 18%,transparent)}
+.st-bar i,.st-tab.on .st-bar i{background:currentColor}
+.st-view{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+.st-story{color:inherit;opacity:.86}
+.st-rule p,.st-h{color:inherit}
+.st-file{color:inherit;opacity:.72}
+.stw{position:absolute;inset:var(--wall);z-index:3;pointer-events:none;clip-path:inset(100% 0 0 0);color:var(--plum);border-radius:calc(var(--lr) - var(--wall));overflow:hidden}
+.stw>.st-in{position:absolute;inset:calc(-1 * var(--wall));height:auto;color:var(--plum)}
+.stw .st-tab:not(.on){opacity:.55}
+.stw .st-story{opacity:1}
+.stw .st-file{opacity:.8}
+@media(max-width:980px){.st-p+.st-p{border-top:1.5px solid color-mix(in srgb,currentColor 18%,transparent)}}
 </style>
 </head>
 <body>
@@ -860,16 +900,14 @@ body.piped .road-tube,body.piped .stops .node{visibility:hidden}
           <p class="ab-say">I'm Joyren, 22. I build software by directing <span class="fh inl"><span class="t">AI agents</span></span>, and I run <span class="fh inl"><span class="t">StudySync</span></span>, the company I registered in November 2026.</p>
           <p class="ab-how">I read code, but I don't write it by hand. I decide what is worth building, write the brief and the rules, and check every result before it ships.</p>
         </div>
-        <aside class="me lg" id="me">
-          <div class="me-in">
-            <div class="me-row"><span class="ic-c on"><svg aria-hidden="true"><use href="#i-brief"/></svg></span><span class="me-t"><b>Open for work</b><small>Building with AI agents</small></span><span class="tog" role="img" aria-label="On"><i></i></span></div>
-            <div class="me-grid">
-              <div class="me-tile"><span class="ic-c"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="me-t"><b>Limburg</b><small>or remote</small></span></div>
-              <div class="me-tile"><span class="ic-c"><svg aria-hidden="true"><use href="#i-home"/></svg></span><span class="me-t"><b>Kerkrade</b><small>Home</small></span></div>
-              <div class="me-tile wide"><span class="ic-c"><svg aria-hidden="true"><use href="#i-lang"/></svg></span><span class="me-t"><b>Dutch and English</b><small>Languages</small></span></div>
-            </div>
-          </div>
-        </aside>
+        <div class="panel paint-host lg tank" id="about-tank">
+          <div class="tk-on"><b>Open for work</b><span>Building with AI agents</span></div>
+          <ul class="tk-list">
+            <li>On site in Limburg, or remote</li>
+            <li>Home in Kerkrade</li>
+            <li>Dutch and English</li>
+          </ul>
+        </div>
       </div>
       <ol class="dates trail" aria-label="My path so far">
         <li><span class="when">Before software</span><b>Hospitality and food production</b><p>Cafés, restaurants and food production: Vermaat, Delifrance, Kromme Toeter, Wok Parkstad Plaza, Sofine Foods. Tempo and precision under pressure come from there.</p></li>
@@ -959,22 +997,22 @@ body.piped .road-tube,body.piped .stops .node{visibility:hidden}
             <button class="st-tab" type="button" role="tab" id="st-t3" aria-controls="st-p3" aria-selected="false" data-i="3"><b>Agents check agents, then me</b><span class="st-bar" aria-hidden="true"><i></i></span></button>
             </div>
             <div class="st-view">
-            <article class="st-p on" id="st-p0" role="tabpanel" aria-labelledby="st-t0">
+            <article class="st-p on" id="st-p0" data-i="0" role="tabpanel" aria-labelledby="st-t0">
               <h3 class="st-h">Free to act, with a hard stop</h3>
               <p class="st-story">Agents don't ask me about every choice. Research, picks and fixes they decide themselves, finish end to end and report. They stop and ask before anything that costs money, pushes code, deploys, deletes, or starts a job that keeps running.</p>
               <div class="st-rule"><span class="st-file">how-we-work.md · every agent reads it before its first task</span><p>Act on your own recommendation. Stop before money, push, deploy or delete.</p></div>
             </article>
-            <article class="st-p" id="st-p1" role="tabpanel" aria-labelledby="st-t1">
+            <article class="st-p" id="st-p1" data-i="1" role="tabpanel" aria-labelledby="st-t1">
               <h3 class="st-h">Prototype first</h3>
               <p class="st-story">Nothing visual goes straight into a product. An agent builds a standalone prototype with real data, renders it, checks it itself, and shows me. Only after my OK does it go into the real app. This site went through more than fifteen versions that way.</p>
               <div class="st-rule"><span class="st-file">skills/design-pass/SKILL.md</span><p>A real prototype, checked by the agent, then my OK, then the build.</p></div>
             </article>
-            <article class="st-p" id="st-p2" role="tabpanel" aria-labelledby="st-t2">
+            <article class="st-p" id="st-p2" data-i="2" role="tabpanel" aria-labelledby="st-t2">
               <h3 class="st-h">A mistake happens once</h3>
               <p class="st-story">An agent forgets everything when its session ends, so telling it twice doesn't work. When something goes wrong, the fix goes into a skill every agent reads, the same day. Once an agent stopped my main session because its title was out of date. Since then every agent reads a session's last lines before trusting its title.</p>
               <div class="st-rule"><span class="st-file">skills/pick-up-work/SKILL.md · 22 skills in git, kept by the agents</span><p>The fix goes in a file, not in a reminder.</p></div>
             </article>
-            <article class="st-p" id="st-p3" role="tabpanel" aria-labelledby="st-t3">
+            <article class="st-p" id="st-p3" data-i="3" role="tabpanel" aria-labelledby="st-t3">
               <h3 class="st-h">Agents check agents, then me</h3>
               <p class="st-story">Before I see anything, another agent has tried to break it. Codex audits what Claude builds: it caught a backtest whose list of wallets was picked knowing the outcome. On StudySync, ten attacker agents went at the code and six defenders fixed every issue that held up. Then I judge the result, and agents read my past verdicts before they show me new work.</p>
               <div class="st-rule"><span class="st-file">skills/research-rigor/SKILL.md · skills/feedback-ledger/SKILL.md</span><p>Agents review agents first. I give the final verdict, and every verdict is kept.</p></div>
@@ -1251,13 +1289,24 @@ const goTo = (target, immediate) => {
 };
 
 /* SI's paint in the hero, the closing panel and SI's page */
-[...['#hero-paint', '#end-paint', '#si-paint'].map(s => $(s)), ...$$('.liquid'), ...$$('.endp'), ...$$('.road-tube i'), ...$$('.fh'), ...$$('.chead .panel')].forEach(el => el && window.Paint && Paint.attach(el));
-$$('#hero-paint, #end-paint, .endp, .stage.lg, .vessel, .chead .panel, .vglass').forEach(el => el.insertAdjacentHTML('beforeend', '<i class="gls" aria-hidden="true"></i>'));
-$$('#end-paint, .endp').forEach(el => {
+[...['#hero-paint', '#end-paint', '#si-paint', '#about-tank'].map(s => $(s)), ...$$('.liquid'), ...$$('.endp'), ...$$('.road-tube i'), ...$$('.fh'), ...$$('.chead .panel')].forEach(el => el && window.Paint && Paint.attach(el));
+$$('#hero-paint, #end-paint, .endp, #about-tank, .stage.lg, .vessel, .chead .panel, .vglass').forEach(el => el.insertAdjacentHTML('beforeend', '<i class="gls" aria-hidden="true"></i>'));
+$$('#end-paint, .endp, #about-tank').forEach(el => {
   const t = document.createElement('div'); t.className = 'twin'; t.setAttribute('aria-hidden', 'true'); t.inert = true;
   [...el.children].filter(c => !c.matches('canvas, .gls')).forEach(c => t.appendChild(c.cloneNode(true)));
   el.appendChild(t);
 });
+// How: the same, for a whole stage of tabs and rules. The copy is laid over the liquid's box and follows every switch
+{
+  const st = $('#stage'), si = st && $('.st-in', st);
+  if (si) {
+    const w = document.createElement('div'); w.className = 'stw'; w.setAttribute('aria-hidden', 'true'); w.inert = true;
+    const c = si.cloneNode(true);
+    c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+    c.querySelectorAll('[aria-controls], [aria-labelledby], [role]').forEach(e => { e.removeAttribute('aria-controls'); e.removeAttribute('aria-labelledby'); e.removeAttribute('role'); });
+    w.appendChild(c); st.appendChild(w);
+  }
+}
 
 /* videos play only while on screen */
 // the colour ring of a glow panel: the conic turns inside a still ring mask, big enough to cover the panel's corners
@@ -1497,9 +1546,9 @@ function pour(root) {
   // titles fill flat on a phone; on a desktop they are glass letters on the pipe network. The liquid words stay full.
   $$('.fh', root).forEach(h => { if (h.classList.contains('inl') || (P && h.classList.contains('tt'))) return; fill(lq(h, {amp: 9}), h, 'top 88%', 'top 50%'); });
   // the glass behind the work and the last panel: on a desktop the pipe decides when they start to fill
-  const work = lq($('#work-paint', root), {amp: 30}), end = lq($('#end-paint', root), {amp: 26});
-  if (!P) { fill(work, '.vessel', 'top 65%', 'bottom bottom'); fill(end, '#end-paint', 'top 95%', BOTTOM); }
-  [['#me', {scale: 60}], ['.vessel', {scale: 90, bez: 56}], ['#end-paint', {scale: 80, bez: 52}]].forEach(([q, o]) => LG.watch($(q, root), o));
+  const work = lq($('#work-paint', root), {amp: 30}), end = lq($('#end-paint', root), {amp: 26}), tank = lq($('#about-tank', root), {amp: 22});
+  if (!P) { fill(tank, '#about-tank', 'top 85%', 'bottom 55%'); fill(work, '.vessel', 'top 65%', 'bottom bottom'); fill(end, '#end-paint', 'top 95%', BOTTOM); }
+  [['#about-tank', {scale: 70, bez: 50}], ['.vessel', {scale: 90, bez: 56}], ['#end-paint', {scale: 80, bez: 52}]].forEach(([q, o]) => LG.watch($(q, root), o));
   // the road: the liquid runs through a tube and lights each stop it reaches (on a desktop the network does it)
   if (!P) roadFill(root);
 }
@@ -1808,6 +1857,9 @@ const NET = (() => {
       if (PH) $$('.stops li', pg).forEach(li => { const t = box($('time, .when, b', li)); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: t.l - 10, li}); });
       else { const rt = box(road); taps.push({kind: 'road', y: rt.t + rt.h / 2}); }
     }
+    // About's tank: on a wide screen it stands in the right column, so its feed runs under the title and drops into its top;
+    // on a phone it comes in from the side
+    $$('.tank', pg).forEach(v => { const vb = box(v), sh = $('.sh', v.closest('section') || pg), top = !PH && sh && vb.l - X > 240; taps.push({kind: 'tank', y: top ? (box(sh).b + vb.t) / 2 : vb.t + Math.min(vb.h * .3, H * .3), vb, v, top}); });
     $$('.vessel', pg).forEach(v => { const vb = box(v); taps.push({kind: 'vessel', y: vb.t + Math.min(vb.h * .3, H * .3), vb, liq: $('.liquid', v)}); });
     // a time line: a short tube off the trunk to each date
     $$('.dates li', pg).forEach(li => { const t = box($('time, .when', li) || li); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: PH ? t.l - 10 : box(li).l - 12, li}); });
@@ -1868,6 +1920,19 @@ const NET = (() => {
           b.run.set(s / L);
           ps.forEach((_, i) => { const lit = s >= S[i] - 2; if (ls[i].visible !== lit) { ls[i].visible = lit; dirty = true; } lis[i] && lis[i].classList.toggle('lit', lit); });
         };
+      } else if (tp.kind === 'tank') {
+        const {y, vb, v} = tp; let b, ix = 0;
+        if (tp.top) {
+          // along under the title, round the corner, and down through a flange in the tank's lid: the liquid pours in there
+          ix = vb.l + vb.w * .72; const rc = Math.max(8, Math.min(22, (vb.t - y) * .7));
+          ring(ix, vb.t, RB, 'y');
+          b = branch(y, [[X, y], [ix - rc, y], ...arcP(ix - rc, y + rc, rc, 270, 360).slice(1), [ix, vb.t + 4]], RB, {cap1: false, D: 180});
+        } else {
+          ring(vb.l, y, RB, 'x');
+          b = branch(y, [[X, y], [vb.l + 3, y]], RB, {cap1: false});
+        }
+        const D = Math.max(240, vb.h * 1.15);
+        b.after = x => { const e = LQ.find(q => q.host === v); if (!e) return; if (!e.gainSet) { e.stream = ix ? 12 : 0; e.sx = ix ? (ix - vb.l - 9) / Math.max(1, vb.w - 18) : .5; e.gain = .045 * D / 22; e.gainSet = true; } e.f = clamp(x / D); };
       } else if (tp.kind === 'vessel') {
         // Work: a short feed into the glass that holds the projects
         const y = tp.y, vb = tp.vb, liq = tp.liq;
@@ -1969,8 +2034,9 @@ ScrollTrigger.addEventListener('refresh', () => NET && NET.build());
 function howRun(root) {
   const run = $('#howRun', root), tabs = $$('.st-tab', root), ps = $$('.st-p', root), L = lq($('#stage-paint', root), {amp: 24});
   if (!run) return;
+  if (L) L.twin = $('.stw', root);
   let cur = -1, st = null;
-  const show = i => { if (i === cur) return; cur = i; tabs.forEach((t, j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i ? 'true' : 'false'); }); ps.forEach((p, j) => p.classList.toggle('on', j === i)); };
+  const show = i => { if (i === cur) return; cur = i; tabs.forEach(t => { const on = +t.dataset.i === i; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); }); ps.forEach(p => p.classList.toggle('on', +p.dataset.i === i)); };
   show(0);
   tabs.forEach((t, i) => t.addEventListener('click', () => {
     if (st && innerWidth > 980) { const y = st.start + (st.end - st.start) * (i + .5) / 4; lenis ? lenis.scrollTo(y, {duration: 1.1}) : scrollTo({top: y, behavior: 'smooth'}); }
@@ -1979,13 +2045,19 @@ function howRun(root) {
   mm.add('(min-width: 981px)', () => {
     st = ScrollTrigger.create({trigger: run, start: () => 'top ' + Math.max(84, innerHeight * .1) + 'px', end: 'bottom bottom', invalidateOnRefresh: true, onUpdate: s => {
       const p = s.progress; show(Math.min(3, Math.floor(p * 4)));
-      tabs.forEach((t, j) => t.style.setProperty('--p', Math.max(0, Math.min(1, p * 4 - j)).toFixed(3)));
-      if (L) { const tf = NET && PIPED() && !NET.gate ? 0 : Math.min(1, .34 + p * 1.1); if (tf !== L._t) { L._t = tf; gsap.to(L, {f: tf, duration: .8, ease: 'power2.out', overwrite: true}); } }
+      tabs.forEach(t => t.style.setProperty('--p', Math.max(0, Math.min(1, p * 4 - +t.dataset.i)).toFixed(3)));
+      if (L) { const tf = NET && PIPED() && !NET.gate ? 0 : Math.min(1, .3 + p * 2); if (tf !== L._t) { L._t = tf; gsap.to(L, {f: tf, duration: .8, ease: 'power2.out', overwrite: true}); } }
     }});
     if (L) L.st = st;
     return () => { st = null; };
   });
-  mm.add('(max-width: 980px)', () => { fill(L, '#stage', 'top 80%', 'bottom 75%'); });
+  mm.add('(max-width: 980px)', () => {
+    // the feed reaches the glass when its top is ~40% down the screen; from there the liquid climbs fast, so the rules are read in colour
+    fill(L, '#stage', PIPED() ? 'top 38%' : 'top 80%', 'top -10%');
+    // the rules stand one under the other here: each comes in with its dark copy, so the two stay one
+    const cp = $$('.stw .st-p', root);
+    $$('.st-in .st-p', root).filter(p => !p.closest('.stw')).forEach((p, i) => cp[i] && gsap.from([p, cp[i]], {y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: {trigger: p, start: 'top 88%', once: true}}));
+  });
 }
 
 /* ---------- motion per page; leaving a page undoes its animations ---------- */
@@ -1999,7 +2071,7 @@ function heads(root) { $$('h2', root).forEach(h => { if (h.closest('.contact') |
 // or a name as one piece. Text inside something that already moves, or that is drawn twice (the last panel), is left alone
 function reveal(root) {
   if (RM) return;
-  const skip = 'header.top, footer, .chead, .contact, .twin, .sk, .term, .code, [aria-hidden="true"], .scr-ph, .yr';
+  const skip = 'header.top, footer, .chead, .contact, .twin, .stw, #stage, .tank, .sk, .term, .code, [aria-hidden="true"], .scr-ph, .yr';
   const busy = el => { for (let a = el; a && a !== root; a = a.parentElement) if (gsap.getTweensOf(a).length) return true; return false; };
   $$('p, h3, figcaption, li > b, li > .when, li > time, .st-file', root).filter(el => el.offsetParent && el.textContent.trim() && !el.closest(skip) && !busy(el)).forEach(el => {
     const st = {trigger: el, start: 'top 90%', once: true};
@@ -2045,7 +2117,7 @@ const builders = {
     // the README cards arrive together, then their pictures settle
     gsap.from('.repo', {y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: {trigger: '.repos', start: 'top 85%', once: true}, clearProps: 'transform,opacity'});
     gsap.from('.rp-t tr', {y: 16, opacity: 0, duration: .9, ease: 'expo.out', stagger: .07, scrollTrigger: {trigger: '.rp-t', start: 'top 85%'}});
-    rise('.me > p', root, '.me', .06);
+    gsap.from('#about-tank', {opacity: 0, duration: 1.4, ease: 'power2.out', scrollTrigger: {trigger: '#about-tank', start: 'top 90%'}});
     // the timeline draws down as you read, and each step lights when the line reaches it
     const end = $('#end-paint');
     $$('#contact h2').forEach(h => words(h, {stagger: .04}));
