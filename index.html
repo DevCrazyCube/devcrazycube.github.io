@@ -913,6 +913,30 @@ html{overflow-anchor:none}
   .stops li:not(.lit) :is(b,p,.when),body.piped .dates li:not(.lit) :is(b,p,time,.when),.scr-g.live .scr-caps li:not(.on) :is(b,p){color:var(--ink3);transition:color .6s}
 }
 </style>
+<style id="s29">
+/* site29 (owner, 2026-12-14: "this part is very hard to follow i think its bad UX"). How was four tabs the scroll
+   switched, each rule said three times (tab, story, quote) with the biggest text last, and liquid tied to the whole
+   run cutting through it. Now the four rules stand one under the other and are read at your own pace: the rule's
+   name, what it means, and the file it lives in. */
+.how-run{height:auto}
+.stage.lg{position:relative;top:auto;height:auto}
+.st-in{display:block;height:auto}
+.st-tabs{display:none}
+.st-view{min-height:0}
+.st-p{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;transition:none}
+.st-p+.st-p{border-top:1.5px solid color-mix(in srgb,currentColor 18%,transparent)}
+.st-h{display:block;margin:0;color:inherit}
+.st-story{margin:0;opacity:1}
+.st-rule{margin:0}
+.st-file{margin:0}
+@media(min-width:981px){
+  .st-in{padding:clamp(10px,1.2vw,18px) clamp(30px,3.4vw,60px)}
+  .st-p{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;column-gap:clamp(32px,4.5vw,84px);row-gap:16px;align-items:start;padding:clamp(30px,3vw,46px) 0}
+  .st-h{grid-row:1/3;font-size:clamp(26px,2.3vw,38px);font-weight:760;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+  .st-story{font-size:clamp(18px,1.4vw,21px);line-height:1.55;max-width:46ch}
+  .st-file{font-size:14px}
+}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><img loading="lazy" decoding="async" alt="" id="silk"></div>
@@ -1032,37 +1056,31 @@ html{overflow-anchor:none}
 
   <section id="how" class="frame">
     <div class="how bare">
-      <div class="sh"><h2 class="fh tt"><span class="t">How I teach my agents</span></h2><p class="lead">What the agents decide alone, what they show me first, and where every lesson gets written down. Scroll, or pick one.</p></div>
+      <div class="sh"><h2 class="fh tt"><span class="t">How I teach my agents</span></h2><p class="lead">What the agents decide alone, what they show me first, and where every lesson gets written down.</p></div>
       <div class="how-run" id="howRun">
         <div class="stage lg" id="stage">
           <div class="liquid" id="stage-paint" aria-hidden="true"></div>
           <div class="st-in">
-            <div class="st-tabs" role="tablist" aria-label="Four ways I work with agents">
-            <button class="st-tab on" type="button" role="tab" id="st-t0" aria-controls="st-p0" aria-selected="true" data-i="0"><b>Free to act, with a hard stop</b><span class="st-bar" aria-hidden="true"><i></i></span></button>
-            <button class="st-tab" type="button" role="tab" id="st-t1" aria-controls="st-p1" aria-selected="false" data-i="1"><b>Prototype first</b><span class="st-bar" aria-hidden="true"><i></i></span></button>
-            <button class="st-tab" type="button" role="tab" id="st-t2" aria-controls="st-p2" aria-selected="false" data-i="2"><b>A mistake happens once</b><span class="st-bar" aria-hidden="true"><i></i></span></button>
-            <button class="st-tab" type="button" role="tab" id="st-t3" aria-controls="st-p3" aria-selected="false" data-i="3"><b>Agents check agents, then me</b><span class="st-bar" aria-hidden="true"><i></i></span></button>
-            </div>
             <div class="st-view">
-            <article class="st-p on" id="st-p0" data-i="0" role="tabpanel" aria-labelledby="st-t0">
+            <article class="st-p" data-i="0">
               <h3 class="st-h">Free to act, with a hard stop</h3>
               <p class="st-story">Research, picks and fixes the agents decide themselves, and they finish before they report. They stop and ask before anything that costs money, pushes code, deploys, deletes, or keeps running.</p>
-              <div class="st-rule"><span class="st-file">how-we-work.md · every agent reads it before its first task</span><p>Act on your own recommendation. Stop before money, push, deploy or delete.</p></div>
+              <div class="st-rule"><span class="st-file">how-we-work.md · every agent reads it before its first task</span></div>
             </article>
-            <article class="st-p" id="st-p1" data-i="1" role="tabpanel" aria-labelledby="st-t1">
+            <article class="st-p" data-i="1">
               <h3 class="st-h">Prototype first</h3>
               <p class="st-story">Nothing visual goes straight into a product. An agent builds a prototype with real data, checks it and shows me; only my OK puts it in the app. This site went through more than fifteen versions that way.</p>
-              <div class="st-rule"><span class="st-file">skills/design-pass/SKILL.md</span><p>A real prototype, checked by the agent, then my OK, then the build.</p></div>
+              <div class="st-rule"><span class="st-file">skills/design-pass/SKILL.md</span></div>
             </article>
-            <article class="st-p" id="st-p2" data-i="2" role="tabpanel" aria-labelledby="st-t2">
+            <article class="st-p" data-i="2">
               <h3 class="st-h">A mistake happens once</h3>
               <p class="st-story">An agent forgets everything when its session ends, so a fix goes into a skill every agent reads, the same day. Once an agent stopped my main session because its title was out of date; now every agent reads a session's last lines first.</p>
-              <div class="st-rule"><span class="st-file">skills/pick-up-work/SKILL.md · 22 skills in git, kept by the agents</span><p>The fix goes in a file, not in a reminder.</p></div>
+              <div class="st-rule"><span class="st-file">skills/pick-up-work/SKILL.md · 22 skills in git, kept by the agents</span></div>
             </article>
-            <article class="st-p" id="st-p3" data-i="3" role="tabpanel" aria-labelledby="st-t3">
+            <article class="st-p" data-i="3">
               <h3 class="st-h">Agents check agents, then me</h3>
               <p class="st-story">Before I see anything, another agent has tried to break it. Codex audits what Claude builds: it caught a backtest whose wallets were picked knowing the outcome. Then I judge, and the agents read my past verdicts before they show me new work.</p>
-              <div class="st-rule"><span class="st-file">skills/research-rigor/SKILL.md · skills/feedback-ledger/SKILL.md</span><p>Agents review agents first. I give the final verdict, and every verdict is kept.</p></div>
+              <div class="st-rule"><span class="st-file">skills/research-rigor/SKILL.md · skills/feedback-ledger/SKILL.md</span></div>
             </article>
             </div>
           </div>
@@ -2111,32 +2129,23 @@ ScrollTrigger.addEventListener('refresh', () => NET && !HOLD && NET.build());
 
 // how: scrolling through the run walks the four lessons and fills the stage; a tab jumps to its lesson
 function howRun(root) {
-  const run = $('#howRun', root), tabs = $$('.st-tab', root), ps = $$('.st-p', root), L = lq($('#stage-paint', root), {amp: 24});
+  const run = $('#howRun', root), L = lq($('#stage-paint', root), {amp: 24});
   if (!run) return;
   if (L) L.twin = $('.stw', root);
-  let cur = -1, st = null;
-  const show = i => { if (i === cur) return; cur = i; tabs.forEach(t => { const on = +t.dataset.i === i; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); }); ps.forEach(p => p.classList.toggle('on', +p.dataset.i === i)); };
-  show(0);
-  tabs.forEach((t, i) => t.addEventListener('click', () => {
-    if (st && innerWidth > 980) { const y = st.start + (st.end - st.start) * (i + .5) / 4; lenis ? lenis.scrollTo(y, {duration: 1.1}) : scrollTo({top: y, behavior: 'smooth'}); }
-    else show(i);
-  }));
   mm.add('(min-width: 981px)', () => {
-    st = ScrollTrigger.create({trigger: run, start: () => 'top ' + Math.max(84, innerHeight * .1) + 'px', end: 'bottom bottom', invalidateOnRefresh: true, onUpdate: s => {
-      const p = s.progress; show(Math.min(3, Math.floor(p * 4)));
-      tabs.forEach(t => t.style.setProperty('--p', Math.max(0, Math.min(1, p * 4 - +t.dataset.i)).toFixed(3)));
-      if (L) { const tf = NET && PIPED() && !NET.gate ? 0 : Math.min(1, .3 + p * 2); if (tf !== L._t) { L._t = tf; gsap.to(L, {f: tf, duration: .8, ease: 'power2.out', overwrite: true}); } }
+    // the liquid waits for the feed (the pipe's gate), then rises as the rules come up the screen, full by the time
+    // the second one is read, so most of the reading is on full colour
+    const st = ScrollTrigger.create({trigger: '#stage', start: 'top 75%', end: 'center 45%', invalidateOnRefresh: true, onUpdate: t => {
+      if (!L) return;
+      const tf = NET && PIPED() && !NET.gate ? 0 : Math.min(1, .25 + t.progress * 1.1);
+      if (tf !== L._t) { L._t = tf; gsap.to(L, {f: tf, duration: .8, ease: 'power2.out', overwrite: true}); }
     }});
     if (L) L.st = st;
-    return () => { st = null; };
   });
-  mm.add('(max-width: 980px)', () => {
-    // the feed reaches the glass when its top is ~40% down the screen; from there the liquid climbs fast, so the rules are read in colour
-    fill(L, '#stage', PIPED() ? 'top 38%' : 'top 80%', 'top -10%');
-    // the rules stand one under the other here: each comes in with its dark copy, so the two stay one
-    const cp = $$('.stw .st-p', root);
-    $$('.st-in .st-p', root).filter(p => !p.closest('.stw')).forEach((p, i) => cp[i] && gsap.from([p, cp[i]], {y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: {trigger: p, start: 'top 88%', once: true}}));
-  });
+  // the feed reaches the glass when its top is ~40% down the screen; from there the liquid climbs fast
+  mm.add('(max-width: 980px)', () => fill(L, '#stage', PIPED() ? 'top 38%' : 'top 80%', 'top -10%'));
+  const cp = $$('.stw .st-p', root);
+  $$('.st-in .st-p', root).filter(p => !p.closest('.stw')).forEach((p, i) => cp[i] && gsap.from([p, cp[i]], {y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: {trigger: p, start: 'top 88%', once: true}}));
 }
 
 /* ---------- motion per page; leaving a page undoes its animations ---------- */
