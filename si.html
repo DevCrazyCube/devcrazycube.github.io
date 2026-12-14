@@ -937,6 +937,12 @@ html{overflow-anchor:none}
   .st-file{font-size:14px}
 }
 </style>
+<style id="s30">
+/* site30 (owner, 2026-12-14: "flaschcards not centered . also make those screens use the recorded version"): the
+   stills were first frames of the README's recordings, the flashcard one caught mid-swipe. They are the recordings now. */
+.scr-stick .phone>video{position:absolute;top:var(--pp);left:var(--pp);width:calc(100% - 2 * var(--pp));height:calc(100% - 2 * var(--pp));opacity:0}
+.scr-stick .phone>video.on{opacity:1}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><img loading="lazy" decoding="async" alt="" id="silk"></div>
@@ -1113,9 +1119,9 @@ html{overflow-anchor:none}
 </div>
 <div class="cmedia">
 <span class="glow-ss"></span>
-<div class="phone" data-par="-6" style="left:8%;top:56%;translate:0 -50%;rotate:-7deg"><img loading="lazy" decoding="async" src="a/ss-cards-light-1.webp" alt="Flashcards in StudySync"></div>
-<div class="phone" data-par="8" style="right:8%;top:44%;translate:0 -50%;rotate:6deg"><img loading="lazy" decoding="async" src="a/ss-end-light-1.webp" alt="The daily goal reached in StudySync"></div>
-<div class="phone" data-par="-12" style="left:50%;top:50%;translate:-50% -50%;z-index:2;width:clamp(170px,17.5vw,290px)"><img loading="lazy" decoding="async" src="a/ss-path-light-1.webp" alt="The week path in StudySync"></div>
+<div class="phone" data-par="-6" style="left:8%;top:56%;translate:0 -50%;rotate:-7deg"><video muted loop playsinline preload="none" data-auto poster="a/ss-cards-poster.webp" src="a/ss-cards.mp4" aria-label="Flashcards in StudySync"></video></div>
+<div class="phone" data-par="8" style="right:8%;top:44%;translate:0 -50%;rotate:6deg"><video muted loop playsinline preload="none" data-auto poster="a/ss-end-light-1.webp" src="a/ss-end.mp4" aria-label="The daily goal reached in StudySync"></video></div>
+<div class="phone" data-par="-12" style="left:50%;top:50%;translate:-50% -50%;z-index:2;width:clamp(170px,17.5vw,290px)"><video muted loop playsinline preload="none" data-auto poster="a/ss-path-light-1.webp" src="a/ss-path.mp4" aria-label="The week path in StudySync"></video></div>
 </div>
 </div></header>
 
@@ -1144,8 +1150,8 @@ html{overflow-anchor:none}
 <section class="sec wrap cs scr" aria-label="Six screens of StudySync">
 <div class="sh"><h2 class="fh tt"><span class="t">In the app</span></h2></div>
 <div class="scr-g">
-<div class="scr-ph"><div class="scr-stick"><div class="phone"><img loading="lazy" decoding="async" src="a/ss-path-light-1.webp" alt="The week path" class="on"><img src="a/ss-cards-light-1.webp" alt="Flashcards" loading="lazy"><img src="a/ss-quiz-light-1.webp" alt="A quiz question" loading="lazy"><img src="a/ss-step-light-1.webp" alt="Typing a term" loading="lazy"><img src="a/ss-chest-1.webp" alt="A chest opening" loading="lazy"><img src="a/ss-end-light-1.webp" alt="The daily goal" loading="lazy"></div></div></div>
-<ol class="scr-caps"><li class="on"><div class="phone scr-m"><img src="a/ss-path-light-1.webp" alt="The week path" loading="lazy"></div><b>The week path</b><p>Short steps, and a crown for the week check.</p></li><li><div class="phone scr-m"><img src="a/ss-cards-light-1.webp" alt="Flashcards" loading="lazy"></div><b>Flashcards</b><p>The ones you miss come back later.</p></li><li><div class="phone scr-m"><img src="a/ss-quiz-light-1.webp" alt="A quiz question" loading="lazy"></div><b>Quizzes</b><p>An explanation when you get one wrong.</p></li><li><div class="phone scr-m"><img src="a/ss-step-light-1.webp" alt="Typing a term" loading="lazy"></div><b>Typing the term</b><p>Small typos count, capitals don't.</p></li><li><div class="phone scr-m"><img src="a/ss-chest-1.webp" alt="A chest opening" loading="lazy"></div><b>Chests</b><p>Earned by studying. Nothing in the app costs money.</p></li><li><div class="phone scr-m"><img src="a/ss-end-light-1.webp" alt="The daily goal" loading="lazy"></div><b>The daily goal</b><p>A goal for every day, counted in XP.</p></li></ol>
+<div class="scr-ph"><div class="scr-stick"><div class="phone"><video class="on" muted loop playsinline preload="none" poster="a/ss-path-light-1.webp" src="a/ss-path.mp4" aria-label="The week path"></video><video muted loop playsinline preload="none" poster="a/ss-cards-poster.webp" src="a/ss-cards.mp4" aria-label="Flashcards"></video><video muted loop playsinline preload="none" poster="a/ss-quiz-light-1.webp" src="a/ss-quiz.mp4" aria-label="A quiz question"></video><video muted loop playsinline preload="none" poster="a/ss-typed-poster.webp" src="a/ss-typed.mp4" aria-label="Typing a term"></video><video muted loop playsinline preload="none" poster="a/ss-chest-1.webp" src="a/ss-chest.mp4" aria-label="A chest opening"></video><video muted loop playsinline preload="none" poster="a/ss-end-light-1.webp" src="a/ss-end.mp4" aria-label="The daily goal"></video></div></div></div>
+<ol class="scr-caps"><li class="on"><div class="phone scr-m"><video muted loop playsinline preload="none" data-auto poster="a/ss-path-light-1.webp" src="a/ss-path.mp4" aria-label="The week path"></video></div><b>The week path</b><p>Short steps, and a crown for the week check.</p></li><li><div class="phone scr-m"><video muted loop playsinline preload="none" data-auto poster="a/ss-cards-poster.webp" src="a/ss-cards.mp4" aria-label="Flashcards"></video></div><b>Flashcards</b><p>The ones you miss come back later.</p></li><li><div class="phone scr-m"><video muted loop playsinline preload="none" data-auto poster="a/ss-quiz-light-1.webp" src="a/ss-quiz.mp4" aria-label="A quiz question"></video></div><b>Quizzes</b><p>An explanation when you get one wrong.</p></li><li><div class="phone scr-m"><video muted loop playsinline preload="none" data-auto poster="a/ss-typed-poster.webp" src="a/ss-typed.mp4" aria-label="Typing a term"></video></div><b>Typing the term</b><p>Small typos count, capitals don't.</p></li><li><div class="phone scr-m"><video muted loop playsinline preload="none" data-auto poster="a/ss-chest-1.webp" src="a/ss-chest.mp4" aria-label="A chest opening"></video></div><b>Chests</b><p>Earned by studying. Nothing in the app costs money.</p></li><li><div class="phone scr-m"><video muted loop playsinline preload="none" data-auto poster="a/ss-end-light-1.webp" src="a/ss-end.mp4" aria-label="The daily goal"></video></div><b>The daily goal</b><p>A goal for every day, counted in XP.</p></li></ol>
 </div>
 </section>
 
@@ -2317,17 +2323,22 @@ const builders = {
     // the app screens: one phone holds still; each caption that reaches the middle swaps its screen in
     const scr = $('.scr-g', root);
     if (scr) mm.add('(min-width: 981px)', () => {
-      const caps = $$('.scr-caps li', scr), imgs = $$('.scr-stick :is(.phone, .scr-win)>img', scr), stick = $('.scr-stick', scr);
-      let cur = 0; scr.classList.add('live');
+      const caps = $$('.scr-caps li', scr), imgs = $$('.scr-stick :is(.phone, .scr-win)>:is(img, video)', scr), stick = $('.scr-stick', scr);
+      let cur = 0, vis = false; scr.classList.add('live');
+      const play = () => imgs.forEach((v, k) => { if (v.tagName !== 'VIDEO') return; if (k === cur && vis && !RM) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+      const pio = new IntersectionObserver(es => { vis = es[0].isIntersecting; play(); }, {threshold: .2});
+      pio.observe(stick);
       const show = i => {
         if (i === cur) return;
         gsap.to(imgs[cur], {opacity: 0, duration: .45, ease: 'power1.out', overwrite: true});
         gsap.fromTo(imgs[i], {opacity: 0, yPercent: 3}, {opacity: 1, yPercent: 0, duration: .6, ease: 'power2.out', overwrite: true});
         caps[cur].classList.remove('on'); caps[i].classList.add('on'); cur = i;
+        if (imgs[i].tagName === 'VIDEO') imgs[i].currentTime = 0;
+        play();
       };
       caps.forEach((li, i) => ScrollTrigger.create({trigger: li, start: 'top 55%', end: 'bottom 55%', onToggle: st => st.isActive && show(i)}));
       ScrollTrigger.create({trigger: $('.scr-caps', scr), start: 'top 55%', end: 'bottom 55%', onUpdate: st => { stick._p = st.progress; }, onLeaveBack: () => { stick._p = 0; }});
-      return () => { scr.classList.remove('live'); gsap.set(imgs, {clearProps: 'all'}); caps.forEach((li, i) => li.classList.toggle('on', !i)); imgs.forEach((im, i) => im.classList.toggle('on', !i)); };
+      return () => { pio.disconnect(); imgs.forEach(v => v.tagName === 'VIDEO' && v.pause()); scr.classList.remove('live'); gsap.set(imgs, {clearProps: 'all'}); caps.forEach((li, i) => li.classList.toggle('on', !i)); imgs.forEach((im, i) => im.classList.toggle('on', !i)); };
     });
     rise('.film .fm, .film .prose', root, $('.film', root));
     rise('.points > div', root, $('.points', root));
