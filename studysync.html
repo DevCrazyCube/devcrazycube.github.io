@@ -1348,8 +1348,9 @@ window.drawSilk = drawSilk;
 
 /* smooth scroll on GSAP's clock */
 let lenis = null;
+const LERP = .04;   // Heavier: a wheel flick settles in about 1.9 s (.1 took 0.8 s)
 if (!RM && window.Lenis) {
-  lenis = new Lenis({lerp: .1});
+  lenis = new Lenis({lerp: LERP});
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
