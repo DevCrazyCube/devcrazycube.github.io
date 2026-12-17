@@ -30,7 +30,7 @@
 @font-face{font-family:"JBM";src:url(a/mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
 @property --gi{syntax:'<number>';inherits:true;initial-value:.35}
-:root{color-scheme:dark;--ink:#efebf7;--ink2:#c4bfd4;--ink3:#8f8aa3;--line:rgb(255 255 255/.08);--line2:rgb(255 255 255/.13);--plum:#16131c;--acc:#b7a6ff;
+:root{color-scheme:dark;--page-rgb:5 5 7;--page:rgb(var(--page-rgb));--ink:#efebf7;--ink2:#c4bfd4;--ink3:#8f8aa3;--line:rgb(255 255 255/.08);--line2:rgb(255 255 255/.13);--plum:#16131c;--acc:#b7a6ff;
 --rb:#f472b6,#c084fc 18%,#8b7cf6 36%,#60a5fa 52%,#7dd3fc 62%,#a78bfa 81%,#f472b6;--uc:linear-gradient(100deg,var(--rb));--ease:cubic-bezier(.16,1,.3,1);
 --pad:max(4vw,18px);--max:1240px;--m:clamp(10px,1.4vw,22px);--in:clamp(20px,2.9vw,52px);--fmax:1720px;--r:clamp(22px,2.4vw,34px);--mono:JBM,ui-monospace,monospace;--gap:clamp(16px,2vw,28px);
 --title: clamp(40px, 5.8vw, 88px);
@@ -51,7 +51,7 @@
 html,body{margin:0}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{background:#0b0b15;color:var(--ink);font:500 18px/1.6 FT,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--page);color:var(--ink);font:500 18px/1.6 FT,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
@@ -109,7 +109,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .pn .fh{font-size:clamp(48px,6vw,100px)}
 .work{display:grid;gap:var(--m)}
 .win{border-radius:14px;overflow:hidden;background:#0e0c12;box-shadow:0 50px 90px -40px rgb(0 0 0/.9),inset 0 0 0 1px rgb(255 255 255/.1)}
-.win video,.win img{width:100%}
+.win video,.win img{width:100%;height:auto}
 .yr{position:absolute;z-index:2;left:var(--in);right:var(--in);top:var(--in);color:var(--plum);--hg:clamp(2px,.36vw,5px)}
 .yr-cap{display:flex;position:relative;z-index:3;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-bottom:clamp(10px,1.2vw,16px);font-size:15px;font-weight:650;line-height:1.3}
 .yr-cap a{text-decoration:none}
@@ -130,7 +130,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .sk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,3.4vw,64px);align-items:stretch}
 .sk .sh{margin-bottom:clamp(24px,2.6vw,40px)}
 .sk-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;margin-left:-12px}
-.sk-l button{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 12px;border-radius:10px;font-family:var(--mono);font-size:14.5px;color:var(--ink2);transition:background .3s,color .3s}
+.sk-l button{display:flex;min-height:44px;align-items:center;gap:10px;text-align:left;padding:7px 12px;border-radius:10px;font-family:var(--mono);font-size:14.5px;color:var(--ink2);transition:background .3s,color .3s}
 .sk-l button::before{content:"";width:6px;height:6px;border-radius:50%;background:rgb(255 255 255/.2);flex:none;transition:background .3s}
 .sk-l button:hover{background:rgb(255 255 255/.05);color:var(--ink)}
 .sk-l button[aria-selected=true]{background:rgb(255 255 255/.09);color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.1)}
@@ -173,7 +173,7 @@ body:not(:has(.page.on)) footer{visibility:hidden}
 .film .phone{position:relative;width:100%;max-width:340px}
 .prose{display:grid;gap:18px;font-size:clamp(17.5px,1.35vw,19.5px);color:var(--ink2);max-width:62ch}
 .prose b{color:var(--ink);font-weight:650}
-.prose a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 1px no-repeat,var(--uc);background-size:100% 1px,0% 2px;background-position:0 100%,0 100%;background-repeat:no-repeat;transition:background-size .6s var(--ease);padding-bottom:2px}
+.prose a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 1px no-repeat,var(--uc);background-size:100% 1px,0% 2px;background-position:0 calc(100% - 8px),0 calc(100% - 8px);background-repeat:no-repeat;transition:background-size .6s var(--ease);padding-bottom:2px}
 .prose a:hover{background-size:0% 1px,100% 2px}
 .split{align-items:start}.split>h2{grid-column:1/6}.split>.prose{grid-column:7/13}
 .wipe{position:fixed;inset:0;z-index:80;pointer-events:none;display:none;place-items:center;overflow:hidden;background:linear-gradient(120deg,#f472b6,#c084fc 30%,#8b7cf6 55%,#60a5fa 80%,#7dd3fc)}
@@ -205,7 +205,7 @@ body:not(:has(.page.on)) footer{visibility:hidden}
 .stops .node{position:absolute;left:20px;top:-39px;width:18px;height:18px;border-radius:50%;background:#0e0d16;box-shadow:inset 0 0 0 2px var(--line2);transition:background .6s,box-shadow .6s}
 .stops li.lit .node{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 22px var(--c)}
 .stops .when{font-size:14px;font-weight:650;color:var(--c)}
-.stops b{font-size:clamp(18px,1.35vw,21px);font-weight:720;letter-spacing:-.015em;line-height:1.2}
+.stops h3{font-size:clamp(18px,1.35vw,21px);font-weight:720;letter-spacing:-.015em;line-height:1.2}
 .stops p{font-size:15.5px;line-height:1.5;color:var(--ink2)}
 @media(max-width:980px){.stops{grid-template-columns:minmax(0,1fr);padding:0 0 0 40px;gap:16px}.road-tube{left:9px;right:auto;top:0;bottom:0;width:4px;height:auto}.stops .node{left:-38px;top:24px}}
 @media(prefers-reduced-motion:reduce){.stops li{transform:none}}
@@ -237,7 +237,7 @@ body:not(.piped) .stops li.lit .node{animation:chroma 4s linear infinite}
 .dates li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 32px;padding:20px 0;border-top:1px solid var(--line);transition:opacity .7s}
 .dates li:last-child{border-bottom:1px solid var(--line)}
 .dates time{grid-row:1/3;color:var(--ink3);font-size:15px;font-weight:580;padding-top:.35em}
-.dates b{font-size:clamp(20px,1.6vw,25px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.dates h3{font-size:clamp(20px,1.6vw,25px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .dates p{grid-column:2;color:var(--ink2);margin:0}
 @media(min-width:981px){body.piped .case>.cs{padding-left:calc(var(--in) + var(--lane))}}
 @media(max-width:980px){.cs .split>.sh{grid-column:1/-1;margin-bottom:28px}}
@@ -266,7 +266,7 @@ box-shadow:inset 2px 2px 0 -1px rgb(255 255 255/.8),inset 0 0 0 1px rgb(255 255 
 .stops li{padding:0}
 .stops li{gap:6px}
 .stops .when{font-size:14px;font-weight:650;color:var(--ink3)}
-.stops b{font-size:clamp(21px,1.8vw,27px);font-weight:740;letter-spacing:-.02em;line-height:1.15}
+.stops h3{font-size:clamp(21px,1.8vw,27px);font-weight:740;letter-spacing:-.02em;line-height:1.15}
 .stops p{font-size:clamp(16px,1.2vw,18px);line-height:1.55;max-width:34ch}
 @media(min-width:981px){
 .stops{display:block;padding:0;--st:clamp(52px,4.6vw,76px)}
@@ -274,13 +274,12 @@ box-shadow:inset 2px 2px 0 -1px rgb(255 255 255/.8),inset 0 0 0 1px rgb(255 255 
 .stops li:nth-child(1){--k:0}.stops li:nth-child(2){--k:1}.stops li:nth-child(3){--k:2}.stops li:nth-child(4){--k:3}.stops li:nth-child(5){--k:4}
 body:not(.piped) .stops li:nth-child(n){--k:0}
 .stops .when{grid-column:1;grid-row:1/span 2;padding:4px 0 0 calc(34px + var(--k) * var(--st))}
-.stops b,.stops p{grid-column:2}
+.stops h3,.stops p{grid-column:2}
 .stops p{max-width:60ch}
 .stops .node{left:calc(var(--k) * var(--st));top:calc(28px + var(--label) * .75 - 9px)}
 .road{margin-top:clamp(40px,4vw,64px)}
 body:not(.piped) .road-tube{left:9px;right:auto;top:0;bottom:0;width:4px;height:auto}
 }
-body{background:#050507}
 .bg{display:none}
 .lg{background:linear-gradient(160deg,rgb(167 139 250/.12),rgb(139 124 246/.04) 45%,rgb(125 150 250/.07))}
 .lg::before{background:linear-gradient(172deg,rgb(240 234 255/.2),rgb(255 255 255/0) 26%),radial-gradient(90% 50% at 18% -6%,rgb(196 181 253/.16),transparent 60%);box-shadow:inset 0 2px 1px -1px rgb(255 255 255/.75),inset 0 -3px 8px -2px rgb(0 0 0/.4),inset 0 0 0 var(--wall) rgb(196 181 253/.05),inset 0 0 34px rgb(167 139 250/.08)}
@@ -318,7 +317,6 @@ body.piped .fh.tt .t{background:none;color:transparent;mix-blend-mode:normal;box
 body.piped .road-tube,body.piped .stops .node{visibility:hidden}
 .code .cl{display:block;padding-left:2ch;text-indent:-2ch}
 @media(max-width:980px){
-body.piped .chead+section{padding-top:150px}
 body.piped .dates li{padding-left:24px}
 body.piped .stops{padding-left:24px}
 body.piped .stops li{transition:opacity .7s}
@@ -358,14 +356,14 @@ html{overflow-anchor:none}
 #hm.in i{animation:hmIn .5s cubic-bezier(.34,1.7,.64,1) backwards;animation-delay:calc(var(--i) * 2.4ms)}
 @keyframes hmIn{from{opacity:0;transform:scale(0)}}
 #hero-paint.fillin{background:linear-gradient(172deg,rgb(255 255 255/.1),rgb(255 255 255/0) 30%),linear-gradient(160deg,rgb(167 139 250/.1),rgb(125 150 250/.04) 60%),rgb(21 17 34/.94)}
-#hero-paint.fillin>.name{color:var(--ink)}
-.htw{position:absolute;inset:0;z-index:3;pointer-events:none;color:var(--plum)}
-.htw .name{color:var(--plum)}
+/* The name remains one layer as the wave passes beneath it. */
+#hero-paint .name { color:var(--page); transition:text-shadow var(--quick) }
+#hero-paint.fillin .name { text-shadow:0 2px 3px rgb(172 151 255 / .24), 0 6px 24px rgb(141 163 255 / .18) }
+.lt #hero-paint.fillin .name { text-shadow:0 2px 3px rgb(56 37 128 / .23), 0 8px 24px rgb(67 47 145 / .18) }
 .cs{padding-block:clamp(72px,7.5vw,124px) 0}
 :root.lt{color-scheme:light;--ink:#16131c;--ink2:#4f495e;--ink3:#6e6879;--line:rgb(22 19 28/.08);--line2:rgb(22 19 28/.13);--acc:#6a4fe0;
---pg:#fcfbfe;--sf:#fff;--sf2:#f6f5f9;--bd:#e3e0ea;--bd2:#eceaf1;
+--page-rgb:252 251 254;--sf:#fff;--sf2:#f6f5f9;--bd:#e3e0ea;--bd2:#eceaf1;
 --sh1:0 1px 2px rgb(40 30 80/.06),0 14px 34px -14px rgb(60 40 140/.16),0 44px 90px -44px rgb(60 40 140/.22)}
-.lt body{background:var(--pg)}
 .lt body::after{opacity:.022}
 .lt ::selection{background:#e4dcff}
 .lt .btn{color:var(--ink);background:var(--sf);box-shadow:inset 0 0 0 1px rgb(22 19 28/.1),0 1px 2px rgb(22 19 28/.06)}
@@ -433,7 +431,7 @@ box-shadow:inset 2px 2px 0 -1px rgb(255 255 255/.9),inset 0 0 0 1px rgb(22 19 28
 .pj .kv{width:100%;max-width:460px}
 .pj .btn{margin-top:6px}
 .pj-m{position:relative;border-radius:clamp(18px,1.8vw,28px);overflow:hidden;background:#0b0a12;box-shadow:0 40px 80px -40px rgb(0 0 0/.75);transition:translate .8s var(--ease),box-shadow .8s}
-.pj-m video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b0a12}
+.pj-m video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b0a12}
 .pj-m video.nat{aspect-ratio:1000/756}
 a.pj:hover .pj-m{translate:0 -6px}
 a.pj:hover .btn{background:var(--ink);color:var(--plum)}
@@ -463,9 +461,7 @@ body.piped .pj-t,body.piped .rules h3,body.piped .rl-b{transition:opacity .8s}
 .lt a.pj:hover .btn{background:var(--ink);color:#fff;box-shadow:0 10px 26px -12px rgb(106 79 224/.55)}
 .lt .rl-f b{color:#5b3fd6}
 
-:root { --page:#050507; --safe:calc(var(--lane) + var(--in)); --edge:var(--in) }
-:root.lt { --page:#fcfbfe }
-body { background:var(--page) }
+:root { --safe:calc(var(--lane) + var(--in)); --edge:var(--in) }
 .top .in { width:min(100% - 2 * var(--m), var(--fmax)); margin-inline:auto }
 :focus-visible { outline:3px solid var(--acc); outline-offset:4px }
 h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline:none }
@@ -475,7 +471,7 @@ h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline:none }
 #p-home > section.frame:not(.contact), body .page.case > .cs { padding-inline:var(--safe) var(--edge) }
 #p-home > #work .sh { padding:0 }
 body .page .sh .fh { font-size:var(--title); letter-spacing:-.045em; text-wrap:balance }
-.sh .lead, .pj .pj-d, .cs .film:not(.wide) .prose .lead, .prose .lead, .ab4 .ab4-on, .dates li b {
+.sh .lead, .pj .pj-d, .cs .film:not(.wide) .prose .lead, .prose .lead, .ab4 .ab4-on, .dates li h3 {
   font-size:var(--lead); line-height:1.35; font-weight:620; letter-spacing:-.015em; color:var(--ink); text-wrap:pretty
 }
 .page .tk, .ab4 .ab4-say { font-size:var(--item); font-weight:740; letter-spacing:-.035em; line-height:1.08; text-wrap:balance; align-self:start }
@@ -493,7 +489,7 @@ body .page .sh .fh { font-size:var(--title); letter-spacing:-.045em; text-wrap:b
 .page .dates { max-width:none }
 .page .dates li { align-items:start; row-gap:8px; padding:24px 0 }
 .page .dates li :is(.when, time) { padding:0; align-self:start; font-size:var(--label); font-weight:640; line-height:1.5; color:var(--ink2) }
-.page .dates li > :is(b,p) { grid-column:2 }
+.page .dates li > :is(h3,p) { grid-column:2 }
 .pj-m { margin:0 }
 body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0 20px 48px -24px rgb(22 19 28 / .4) }
 .fm video { height:auto; max-width:100%; width:auto; max-height:72svh }
@@ -514,8 +510,9 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 .term pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:var(--code) }
 @media (max-width:980px) {
   :root { --safe:24px; --edge:16px; --section:96px; --row:32px; --tracks:minmax(0,1fr) }
-  body.piped .chead + .cs { padding-top:40px }
-  .page .dates li > :is(b,p), .lm :is(.lbl,p), .case .split > .prose { grid-column:1 }
+  /* Leave room for the bend before the 3D script arrives. */
+  .case .chead + .cs { padding-top:40px }
+  .page .dates li > :is(h3,p), .lm :is(.lbl,p), .case .split > .prose { grid-column:1 }
   .page .dates li :is(time, .when) { grid-row:auto }
   .lm h3 { grid-area:auto; order:-1 }
   .case .split { gap:var(--row) }
@@ -628,20 +625,17 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 /* Round 6 */
 /* Text on the liquid takes the page's own colour: white on the white page, black on the black one, as if cut out of
    the glass. Buttons keep their own colours. */
-:root { --pg:5 5 7 }
-:root.lt { --pg:252 251 254 }
-.yr, .yr-cap a, .soc a, #hero-paint .name, .htw, .htw .name, .twin,
+.yr, .yr-cap a, .soc a, .twin,
 .chead .panel.painted .ctext, .chead .panel.painted .ctext p.d, .chead .panel.painted .back,
-.chead.si .ctext, .chead.si .ctext p.d, .chead.si .back { color:rgb(var(--pg)) }
-#hero-paint.fillin > .name { color:var(--ink) }
-.hm i { background:rgb(var(--pg)/var(--a,.08)) }
-.hm i:hover { outline-color:rgb(var(--pg)) }
-.hm-m span { color:rgb(var(--pg)/.72) }
-.soc a:hover { background:rgb(var(--pg)/.18) }
-.chead .panel.painted .lbl, .chead.si .lbl { color:rgb(var(--pg)/.78) }
+.chead.si .ctext, .chead.si .ctext p.d, .chead.si .back { color:var(--page) }
+.hm i { background:rgb(var(--page-rgb)/var(--a,.08)) }
+.hm i:hover { outline-color:var(--page) }
+.hm-m span { color:rgb(var(--page-rgb)/.72) }
+.soc a:hover { background:rgb(var(--page-rgb)/.18) }
+.chead .panel.painted .lbl, .chead.si .lbl { color:rgb(var(--page-rgb)/.78) }
 /* white type on the pale blue of the paint needs a little help: a soft violet shadow under the small text only */
 .lt :is(.yr-cap, .hm-m span, .yr .role, .soc a, .twin p, .twin .lbl, .chead .panel.painted :is(.ctext p.d, .lbl, .back)) { text-shadow:0 1px 2px rgb(52 30 110/.28), 0 0 14px rgb(52 30 110/.14) }
-.lt .hm-m span { color:rgb(var(--pg)/.9) }
+.lt .hm-m span { color:rgb(var(--page-rgb)/.9) }
 
 /* About: the statement, then how I work and "Open for work" under it on the same edge, then the facts as rows on the
    page's two columns, label left and value right, the same as the path under them */
@@ -652,10 +646,9 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 
 /* the stair's steps read like the path's rows: a label and a title in the same styles */
 .stops .when { font-size:var(--label); font-weight:640; line-height:1.5; color:var(--ink2) }
-.stops li b { font-size:var(--lead); line-height:1.35; font-weight:620; letter-spacing:-.015em; color:var(--ink) }
+.stops li h3 { font-size:var(--lead); line-height:1.35; font-weight:620; letter-spacing:-.015em; color:var(--ink) }
 
-/* Round 7: the CV page. One column of glass at the top, then the same rows as About's path and the same list as its
-   facts; on paper it is a plain two-page CV */
+/* The web CV uses the About rows. Its print view is independent of the two-page download. */
 .chead.cvh .panel { grid-template-columns:minmax(0,1fr); min-height:min(44svh,400px) }
 .cvh .acts { display:flex; flex-wrap:wrap; gap:10px; margin:0 }
 .cvh .btn { background:#16131c; color:#fff; box-shadow:none }
@@ -672,11 +665,18 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 .cvp :is(.dates, .kv) a { color:inherit; text-decoration:underline; text-decoration-color:var(--line2); text-underline-offset:3px; text-decoration-thickness:1.5px }
 .cvp :is(.dates, .kv) a:hover { text-decoration-color:currentColor }
 @media (max-width:980px) { .cvp .dates li > :is(.cv-m, .cv-u, .cv-a) { grid-column:1 } .chead.cvh .panel { min-height:0 } .chead.cvh .ctext { gap:28px } }
-.cvp :is(.kv dd, .cv-a) { overflow-wrap:break-word }
+.cvp :is(.kv dd, .cv-a) { overflow-wrap:anywhere }
+@media screen {
+  .cvp :is(.kv, .dates) a, .sh .lead a, .prose a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; vertical-align:baseline }
+  .cvp :is(.kv, .cv-m) a, .sh .lead a, .prose a { margin-block:-8px }
+  .cvp .dates .cv-a { row-gap:0; margin-bottom:-8px }
+}
 @media (max-width:980px) { .cvp .kv > div { grid-template-columns:minmax(0,1fr); row-gap:2px } }
 @media print {
   @page { size:A4; margin:14mm 15mm 16mm; background:#fff }
   html, body { background:#fff !important; color-scheme:light !important }
+  /* The full-page grain otherwise embeds a large raster on every sheet. */
+  body::after { content:none }
   body:has(#p-cv.on) { --ink:#16131c; --ink2:#3d3848; --ink3:#6e6879; --line:#ddd; --line2:#ccc; color:#16131c }
   body:has(#p-cv.on) :is(header.top, footer, .wipe, .tip, canvas, .gls, .cend, .chead .back, .cvh .acts) { display:none !important }
   #p-cv * { opacity:1 !important; transform:none !important; clip-path:none !important; text-shadow:none !important }
@@ -685,12 +685,12 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
   #p-cv .ctext { padding:0 0 4mm; color:#16131c !important }
   #p-cv .ctext :is(.lbl, .d) { color:#3d3848 !important }
   #p-cv .chead h1 { font-size:26pt; color:#16131c !important }
-  #p-cv .sec { padding:0 !important; margin:0 0 5mm !important; width:auto }
+  #p-cv .sec { padding:0 !important; margin:0 0 4mm !important; width:auto }
   #p-cv .fh.tt { margin:0 0 2mm; font-size:13pt !important; letter-spacing:0 }
   #p-cv .fh.tt .t { color:#16131c !important; -webkit-text-fill-color:#16131c; background:none !important; mix-blend-mode:normal !important; box-shadow:none !important }
   #p-cv .fh.tt::before { display:none }
   #p-cv .sh .lead { font-size:10.5pt; max-width:none }
-  #p-cv :is(.dates li, .kv > div) { grid-template-columns:32mm minmax(0,1fr) !important; column-gap:5mm; padding:2.2mm 0 !important; break-inside:avoid }
+  #p-cv :is(.dates li, .kv > div) { grid-template-columns:32mm minmax(0,1fr) !important; column-gap:5mm; padding:1.8mm 0 !important; break-inside:avoid }
   #p-cv .dates li { padding-left:0 !important }
   #p-cv .dates li { row-gap:0 !important }
   #p-cv .dates li > .when { grid-column:1 !important; grid-row:1 / span 4 !important }
@@ -704,8 +704,8 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
   #p-cv .ctext { display:block !important }
   #p-cv .ctext > div { margin:0 }
   #p-cv .dates .when, #p-cv .kv dt { font-size:8.5pt }
-  #p-cv .dates b { font-size:10.5pt }
-  #p-cv :is(.dates p, .kv dd) { font-size:9.5pt; line-height:1.4 }
+  #p-cv .dates h3 { font-size:10.5pt }
+  #p-cv :is(.dates p, .kv dd) { font-size:9.3pt; line-height:1.36 }
   #p-cv .sh + .kv { margin-top:2mm }
   #p-cv a { text-decoration:none !important }
 }
@@ -720,7 +720,7 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 @media screen and (min-width:981px) {
   #p-cv .cvl li { grid-template-rows:auto auto 1fr auto; row-gap:0; padding-block:28px }
   #p-cv .cvl li > .when { grid-column:1; grid-row:1 }
-  #p-cv .cvl li > b { grid-column:1; grid-row:2; margin-top:6px; max-width:30ch; text-wrap:balance }
+  #p-cv .cvl li > h3 { grid-column:1; grid-row:2; margin-top:6px; max-width:30ch; text-wrap:balance }
   #p-cv .cvl li > .cv-m { grid-column:1; grid-row:3; margin-top:8px; max-width:40ch }
   #p-cv .cvl li > .cv-u { grid-column:2; grid-row:1 / 4; margin-top:0 }
   #p-cv .cvl li > .cv-a { grid-column:2; grid-row:4; margin-top:14px }
@@ -729,10 +729,18 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 }
 .cvp .cv-u > p { grid-column:auto; line-height:1.6 }  /* `.dates p` (any depth) put them in a 2nd column of .cv-u */
 .cv-on { display:flex; align-items:center; gap:10px; margin:18px 0 0; font-size:var(--label); font-weight:650; color:var(--ink) }
-.chead .panel.painted .cv-on { color:rgb(var(--pg)) }
-.chead .panel.painted .cv-on .alive { background:rgb(var(--pg)) }  /* the rainbow ring is the paint's own colours */
+.chead .panel.painted .cv-on { color:var(--page) }
+.chead .panel.painted .cv-on .alive { background:var(--page) }  /* the rainbow ring is the paint's own colours */
 .lt .chead .panel.painted .cv-on { text-shadow:0 1px 2px rgb(52 30 110/.28), 0 0 14px rgb(52 30 110/.14) }
 @media print { .cv-on { display:none !important } }
+
+/* Text and media enter in place. These classes never go on pipe targets. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes enterContent { from { opacity:0; transform:translateY(var(--rise)) } }
+  .text-in, .media-in { --rise:14px; animation:enterContent var(--settle) }
+  .media-in { --rise:32px; animation-duration:720ms }
+  :is(.text-in, .media-in):focus-within { animation:none }
+}
 
 /* Navigation */
 .top { position:fixed; z-index:50; inset:0 0 auto; color:var(--ink); background:var(--page); transition:transform var(--quick) }
@@ -742,7 +750,7 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 .top :is(a, button) { display:inline-flex; align-items:center; justify-content:center; min-height:48px; gap:8px; text-decoration:none; font-size:var(--label); font-weight:640; line-height:1.4; white-space:nowrap; color:inherit }
 .top .brand { margin-right:auto }
 .top nav { display:flex; align-items:center; gap:24px }
-.top nav a, .bgsw button { position:relative; color:var(--ink2) }
+.top nav a, .bgsw button { min-width:44px; position:relative; color:var(--ink2) }
 .top nav a:last-of-type { color:var(--ink) }
 .top nav a::after, .bgsw button::after {
   content:""; position:absolute; inset:auto 0 6px; height:2px; border-radius:2px;
@@ -752,6 +760,7 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 .bgsw button[aria-pressed="true"]::after { transform:none }
 .top nav a:is(:hover, [aria-current]), .bgsw button:is(:hover, [aria-pressed="true"]) { color:var(--ink) }
 .bgsw { display:flex; gap:8px; padding-inline-start:24px; position:relative }
+html:not(.preview) .bgsw { display:none }
 .bgsw::before { content:""; position:absolute; left:0; top:12px; height:24px; border-left:1px solid var(--line) }
 .bgsw button { min-width:48px }
 .top .menu { display:none }
@@ -777,8 +786,14 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 
 </style>
 <script>
-/* site33 trial: which page to show. ?bg=white or ?bg=black in the address wins, then the last pick, then white */
-(function () { var q = /[?&]bg=(white|black)/.exec(location.search), v = q ? q[1] : null; try { v = v || localStorage.getItem('jt-bg'); } catch (e) {} if (v !== 'black') document.documentElement.classList.add('lt'); })();
+/* Reserve space for the local colour controls before the first paint. */
+(() => {
+  const root = document.documentElement;
+  if (!/(^|\.)github\.io$/i.test(location.hostname)) root.classList.add('preview');
+  let theme = /[?&]bg=(white|black)/.exec(location.search)?.[1];
+  try { theme ||= localStorage.getItem('jt-bg'); } catch {}
+  root.classList.toggle('lt', theme !== 'black');
+})();
 </script>
 </head>
 <body>
@@ -796,6 +811,10 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
       <a href="./#skills">The skills</a>
       <a href="cv">CV</a>
       <a href="./#contact">Put me to work.<svg class="ar" aria-hidden="true"><use href="#arr"/></svg></a>
+      <div class="bgsw" role="group" aria-label="Page colour">
+        <button type="button" data-v="white">White</button>
+        <button type="button" data-v="black">Black</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -822,23 +841,24 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
       <div class="sh"><h2 class="fh tt"><span class="t">About</span></h2></div>
       <p class="ab4-say"><span>I'm Joyren, 22, and I run StudySync,</span> <span>the company I&nbsp;registered in November 2026.</span></p>
       <div class="ab4-row">
-        <p class="ab4-how">I don't write code by hand. I decide what is worth building, write the brief and the rules, read the small changes myself and test every result in the running app before it ships. Reviewer agents and automated tests check the code.</p>
+        <p class="ab4-how">I decide what to build and write the brief and rules for my agents. They write most of the code. I read some smaller changes myself. Other agents and automated tests check the code, and I test every result in the app before it ships. I can also write and debug code by hand. I’m slower that way and often use the docs and Stack Overflow.</p>
         <div class="ab4-open">
           <p class="ab4-on">Open for work<span class="alive" aria-hidden="true"></span></p>
           <dl class="kv">
             <div><dt>Where</dt><dd>On site in Limburg, or remote</dd></div>
             <div><dt>Hours</dt><dd>Full time</dd></div>
+            <div><dt>When I start</dt><dd>I’ll stop studying at Zuyd and run StudySync on the side.</dd></div>
             <div><dt>Home</dt><dd>Kerkrade</dd></div>
             <div><dt>Speaks</dt><dd>Dutch and English</dd></div>
           </dl>
         </div>
       </div>
       <ol class="dates trail" aria-label="My path so far">
-        <li><span class="when">Before software</span><b>Hospitality and food production</b><p>Vermaat, Delifrance, Kromme Toeter, Wok Parkstad Plaza, Sofine Foods. Tempo under pressure comes from there.</p></li>
-        <li><span class="when">2023 to 2025</span><b>Mbo 4 Software Developer</b><p>Vista college. Where I learned how software is built.</p></li>
-        <li><span class="when">2024</span><b>Intern, Zuyd Data Intelligence</b><p>Reinforcement learning, from simulation to a self-built car.</p></li>
-        <li><span class="when">2025 to now</span><b>Applied Data Science and AI</b><p>Zuyd Hogeschool, bachelor.</p></li>
-        <li><span class="when">2026 to now</span><b>Founder, StudySync</b><p>A study app for schools: product, direction and sales.</p></li>
+        <li><span class="when">Before software</span><h3>Hospitality and food production</h3><p>Vermaat, Delifrance, Kromme Toeter, Wok Parkstad Plaza, Sofine Foods. Tempo under pressure comes from there.</p></li>
+        <li><span class="when">2023 to 2025</span><h3>MBO 4 Software Developer</h3><p>Vista college. Where I learned how software is built.</p></li>
+        <li><span class="when">2024</span><h3>Intern, Zuyd Data Intelligence</h3><p>Reinforcement learning, from simulation to a self-built car.</p></li>
+        <li><span class="when">2025 to now</span><h3>Applied Data Science and AI</h3><p>Zuyd Hogeschool, bachelor.</p></li>
+        <li><span class="when">2026 to now</span><h3>Founder, StudySync</h3><p>A study app for schools: product, direction and sales.</p></li>
       </ol>
     </div>
   </section>
@@ -857,7 +877,7 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
           </dl>
           <span class="btn" id="pj-ss-go"><span>Open the case</span><svg class="ar" aria-hidden="true"><use href="#arr"/></svg></span>
         </div>
-        <div class="pj-m"><video class="nat" muted loop playsinline preload="none" poster="a/ss-week-poster.webp" src="a/ss-week.mp4" data-auto aria-label="Three StudySync screens in dark mode playing: a course path at week 4, matching terms to meanings, and a path chest opening"></video></div>
+        <div class="pj-m"><video class="nat" muted loop playsinline preload="none" poster="a/ss-week-poster.webp" src="a/ss-week.mp4" width="1000" height="756" data-auto aria-label="Three StudySync screens in dark mode playing: a course path at week 4, matching terms to meanings, and a path chest opening"></video></div>
       </a>
       <a class="pj" href="si" data-tick aria-labelledby="pj-si pj-si-go">
         <div class="pj-t">
@@ -870,15 +890,15 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
           </dl>
           <span class="btn" id="pj-si-go"><span>Open the case</span><svg class="ar" aria-hidden="true"><use href="#arr"/></svg></span>
         </div>
-        <div class="pj-m"><video muted loop playsinline preload="none" poster="a/si-poster.webp" src="a/si-loop.mp4" data-auto aria-label="SI on a desktop: a coding agent plans and adds a dark mode to a settings page"></video></div>
+        <div class="pj-m"><video muted loop playsinline preload="none" poster="a/si-poster.webp" src="a/si-loop.mp4" width="960" height="540" data-auto aria-label="SI on a desktop: a coding agent plans and adds a dark mode to a settings page"></video></div>
       </a>
       <div class="pj" id="piper" data-tick>
         <div class="pj-t">
           <h3 class="pj-n tk" id="pj-pp">Piper</h3>
           <p class="pj-d">Learning and wellness data, cleaned and pseudonymised before anyone can analyse it.</p>
           <dl class="kv">
-            <div><dt>My part</dt><dd>The dashboard, front end and back end, and the security pillar</dd></div>
-            <div><dt>Team</dt><dd>Four students, a Zuyd data engineering course</dd></div>
+            <div><dt>My part</dt><dd>Data pipeline, dashboard and security</dd></div>
+            <div><dt>Team</dt><dd>Four students at Zuyd. My three teammates focused on research.</dd></div>
             <div><dt>Built with</dt><dd>Python, FastAPI, PostgreSQL, React</dd></div>
           </dl>
           <a class="btn" href="https://github.com/DevCrazyCube/piper" target="_blank" rel="noopener"><span>Open on GitHub</span><svg class="ar" aria-hidden="true"><use href="#arr"/></svg></a>
@@ -902,7 +922,7 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
   </section>
 
   <section id="skills" class="frame">
-    <div class="sh"><h2 class="fh tt"><span class="t">The skills</span></h2><p class="lead">What my agents read before they build: skills in one Git repository that Claude Code, Codex and Gemini all read. Pick one to read real lines from it. Most are public in <a href="https://github.com/DevCrazyCube/agent-skills" target="_blank" rel="noopener">agent-skills</a>.</p></div>
+    <div class="sh"><h2 class="fh tt"><span class="t">The skills</span></h2><p class="lead">These are the instructions I give Claude Code, Codex and Gemini CLI. Choose a skill to read an excerpt. Most are public in <a href="https://github.com/DevCrazyCube/agent-skills" target="_blank" rel="noopener">agent-skills</a>.</p></div>
     <div class="pn pn-dark sk">
       <div class="sk-side">
         <div class="sk-l" id="skL" role="tablist" aria-label="Skills"></div>
@@ -937,9 +957,9 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 </div>
 <div class="cmedia">
 
-<div class="phone"><video muted loop playsinline preload="none" data-auto poster="a/ss-cards-poster.webp" src="a/ss-cards.mp4" aria-label="Flashcards in StudySync"></video></div>
-<div class="phone"><video muted loop playsinline preload="none" data-auto poster="a/ss-end-light-1.webp" src="a/ss-end.mp4" aria-label="The daily goal reached in StudySync"></video></div>
-<div class="phone"><video muted loop playsinline preload="none" data-auto poster="a/ss-path-light-1.webp" src="a/ss-path.mp4" aria-label="The week path in StudySync"></video></div>
+<div class="phone"><video muted loop playsinline preload="none" data-auto poster="a/ss-cards-poster.webp" src="a/ss-cards.mp4" width="480" height="1038" aria-label="Flashcards in StudySync"></video></div>
+<div class="phone"><video muted loop playsinline preload="none" data-auto poster="a/ss-end-light-1.webp" src="a/ss-end.mp4" width="480" height="1038" aria-label="The daily goal reached in StudySync"></video></div>
+<div class="phone"><video muted loop playsinline preload="none" data-auto poster="a/ss-path-light-1.webp" src="a/ss-path.mp4" width="480" height="1038" aria-label="The week path in StudySync"></video></div>
 </div>
 </div></header>
 
@@ -956,11 +976,11 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 <div class="road">
 <span class="road-tube" aria-hidden="true"><i></i></span>
 <ol class="stops">
-<li><span class="node" aria-hidden="true"></span><span class="when">Connect</span><b>The school's platform</b><p>Moodle with the student's own key, or Canvas with a school sign-in. StudySync only reads.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">Sync</span><b>Courses, weeks and files</b><p>Lectures, materials, assignments and deadlines, per week, with the student's own access.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">Write</span><b>Cards, quizzes, sheets</b><p>Claude writes flashcards and a quiz per week and a cheatsheet per course, each marked as AI-made.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">Practise</span><b>The week path</b><p>Matching, picking and typing the week's own terms, in short steps. No AI runs while you practise.</p></li>
-<li><span class="node" aria-hidden="true"></span><span class="when">Check</span><b>A crown for the week</b><p>The week's quiz is the check. Pass it and the week gets its crown.</p></li>
+<li><span class="node" aria-hidden="true"></span><span class="when">Connect</span><h3>The school's platform</h3><p>Moodle with the student's own key, or Canvas with a school sign-in. StudySync only reads.</p></li>
+<li><span class="node" aria-hidden="true"></span><span class="when">Sync</span><h3>Courses, weeks and files</h3><p>Lectures, materials, assignments and deadlines, per week, with the student's own access.</p></li>
+<li><span class="node" aria-hidden="true"></span><span class="when">Write</span><h3>Cards, quizzes, sheets</h3><p>Claude writes flashcards and a quiz per week and a cheatsheet per course, each marked as AI-made.</p></li>
+<li><span class="node" aria-hidden="true"></span><span class="when">Practise</span><h3>The week path</h3><p>Matching, picking and typing the week's own terms, in short steps. No AI runs while you practise.</p></li>
+<li><span class="node" aria-hidden="true"></span><span class="when">Check</span><h3>A crown for the week</h3><p>The week's quiz is the check. Pass it and the week gets its crown.</p></li>
 </ol>
 </div>
 </section>
@@ -1003,14 +1023,14 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 <section class="sec wrap cs">
 <div class="sh"><h2 class="fh tt"><span class="t">So far</span></h2></div>
 <ol class="dates">
-<li><time datetime="2026-04-23">23 April 2026</time><b>The first commit</b></li>
-<li><time datetime="2026-04-25">25 April</time><b>Moodle sync works</b></li>
-<li><time datetime="2026-07-01">1 July</time><b>Attackers against defenders</b></li>
-<li><time datetime="2026-10-13">13 October</time><b>Every school kept apart</b></li>
-<li><time datetime="2026-10-16">16 October</time><b>Canvas, end to end</b></li>
-<li><time datetime="2026-11-13">13 November</time><b>Blackboard, and chests</b></li>
-<li><time datetime="2026-11-27">27 November</time><b>In Google Play</b><p>In the Netherlands and Belgium.</p></li>
-<li><time datetime="2026-12-03">3 December</time><b>Vista college</b><p>Presented at the practoraat afternoon, with my former mentor.</p></li>
+<li><time datetime="2026-04-23">23 April 2026</time><h3>The first commit</h3></li>
+<li><time datetime="2026-04-25">25 April</time><h3>Moodle sync works</h3></li>
+<li><time datetime="2026-07-01">1 July</time><h3>Attackers against defenders</h3></li>
+<li><time datetime="2026-10-13">13 October</time><h3>Every school kept apart</h3></li>
+<li><time datetime="2026-10-16">16 October</time><h3>Canvas, end to end</h3></li>
+<li><time datetime="2026-11-13">13 November</time><h3>Blackboard, and chests</h3></li>
+<li><time datetime="2026-11-27">27 November</time><h3>In Google Play</h3><p>In the Netherlands and Belgium.</p></li>
+<li><time datetime="2026-12-03">3 December</time><h3>Vista college</h3><p>Presented at the practoraat afternoon, with my former mentor.</p></li>
 </ol>
 </section>
 
@@ -1042,7 +1062,7 @@ body .pj-m, .fm video, .cmedia .win { border-radius:var(--media-r); box-shadow:0
 <div><p class="lbl">Idea, product and direction · 2026 · open source</p><h1>SI</h1><p class="d">One window for all my coding agents, and one agent that keeps an eye on the rest. This paint is SI's own.</p></div>
 <p class="lbl">Electron · tmux · Linux · Android</p>
 </div>
-<div class="cmedia"><div class="win"><img loading="lazy" decoding="async" src="a/si-home.webp" alt="SI's home: ask SI how your agents are doing"></div></div>
+<div class="cmedia"><div class="win"><img loading="lazy" decoding="async" src="a/si-home.webp" width="1400" height="904" alt="SI's home: ask SI how your agents are doing"></div></div>
 </div></header>
 
 <section class="sec wrap cs">
@@ -1121,38 +1141,38 @@ Write tests for the date helpers  Done            Claude Code  orbit
 </div></header>
 
 <section class="sec wrap cs">
-<div class="sh"><h2 class="fh tt"><span class="t">Profile</span></h2><p class="lead">I decide what gets built, write the specifications the agents work from, read the small changes myself and test every result in the running app before it ships. The code itself is checked by automated tests and independent reviewer agents.</p></div>
-<dl class="kv"><div><dt>Looking for</dt><dd>A full-time role built around AI agents, in Limburg or remote. A junior developer role is welcome too.</dd></div><div><dt>Based in</dt><dd>Kerkrade, Netherlands</dd></div><div><dt>Email</dt><dd><a href="mailto:officialjoy04@gmail.com">officialjoy04@gmail.com</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/DevCrazyCube" target="_blank" rel="noopener">github.com/DevCrazyCube</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/joyren-terken-0bb02429a" target="_blank" rel="noopener">linkedin.com/in/joyren-terken-0bb02429a</a></dd></div><div><dt>Languages</dt><dd>Dutch (native), English (fluent)</dd></div></dl>
+<div class="sh"><h2 class="fh tt"><span class="t">Profile</span></h2><p class="lead">I write the specifications and test every result in the running app. AI agents write most of the code. I read some smaller changes myself. Independent agents and automated tests check the code. I can also write and debug code by hand, though I work more slowly and often use documentation and Stack Overflow.</p></div>
+<dl class="kv"><div><dt>Looking for</dt><dd>A full-time role built around AI agents, in Limburg or remote. A junior developer role is welcome too.</dd></div><div><dt>When I start</dt><dd>I’ll stop studying at Zuyd and run StudySync on the side.</dd></div><div><dt>Based in</dt><dd>Kerkrade, Netherlands</dd></div><div><dt>Email</dt><dd><a href="mailto:officialjoy04@gmail.com">officialjoy04@gmail.com</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/DevCrazyCube" target="_blank" rel="noopener">github.com/DevCrazyCube</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/joyren-terken-0bb02429a" target="_blank" rel="noopener">linkedin.com/in/joyren-terken-0bb02429a</a></dd></div><div><dt>Languages</dt><dd>Dutch (native), English (fluent)</dd></div></dl>
 </section>
 
 <section class="sec wrap cs">
 <div class="sh"><h2 class="fh tt"><span class="t">Education</span></h2></div>
 <ol class="dates cvl" aria-label="Education">
-<li><span class="when">Sep 2025 to now</span><b>Bachelor, Applied Data Science &amp; AI</b><p class="cv-m">Zuyd Hogeschool</p></li>
-<li><span class="when">Sep 2023 to Jul 2025</span><b>MBO 4, Software Developer</b><p class="cv-m">Vista college</p></li>
-<li><span class="when">Sep 2022 to Jul 2023</span><b>MBO 1, Entree</b><p class="cv-m">Vista college</p></li>
+<li><span class="when">Sep 2025 to now</span><h3>Bachelor, Applied Data Science &amp; AI</h3><p class="cv-m">Zuyd Hogeschool</p></li>
+<li><span class="when">Sep 2023 to Jul 2025</span><h3>MBO 4, Software Developer</h3><p class="cv-m">Vista college</p></li>
+<li><span class="when">Sep 2022 to Jul 2023</span><h3>MBO 1, Entree</h3><p class="cv-m">Vista college</p></li>
 </ol>
 </section>
 
 <section class="sec wrap cs">
 <div class="sh"><h2 class="fh tt"><span class="t">Experience</span></h2></div>
 <ol class="dates cvl" aria-label="Experience">
-<li><span class="when">Apr 2026 to now</span><b>Founder, StudySync</b><p class="cv-m">Own company, Kerkrade · <a href="https://studysync.nl" target="_blank" rel="noopener">studysync.nl</a></p><div class="cv-u"><p>Study platform for Dutch and Belgian schools; company registered in November 2026. I own the product, the design and sales.</p><p>Built for schools, not students: once a school signs a data processing agreement, StudySync handles its students’ data as the school’s GDPR processor.</p><p>Android app on Google Play in the Netherlands and Belgium since November 2026.</p><p>Presented StudySync at a practoraat session at Vista college, December 2026. In private beta, working toward the first paying school.</p></div></li>
-<li><span class="when">2024</span><b>Intern, Reinforcement Learning, Zuyd Data Intelligence</b><p class="cv-m">Internship during MBO studies</p><div class="cv-u"><p><strong>C.A.R.L. autonomous vehicle:</strong> trained an agent in simulation and moved it to a vehicle I built myself, with distance sensors (sim-to-real).</p><p><strong>Flappy Bird AI:</strong> PPO agent; its best model scores a median of 356 over 30 seeded test games.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/Flappybird-Reinforcement-learning" target="_blank" rel="noopener">Flappy Bird AI on GitHub</a></p></li>
-<li><span class="when">Before and during studies</span><b>Hospitality and food production</b><p class="cv-m">Vermaat (Discovery Museum), Delifrance, Kromme Toeter, Wok Parkstad Plaza, Sofine Foods</p><div class="cv-u"><p>Café, all-round hospitality and production work: speed, precision and teamwork under pressure.</p></div></li>
+<li><span class="when">Apr 2026 to now</span><h3>Founder, StudySync</h3><p class="cv-m">Own company, Kerkrade · <a href="https://studysync.nl" target="_blank" rel="noopener">studysync.nl</a></p><div class="cv-u"><p>Study platform for Dutch and Belgian schools; company registered in November 2026. I own the product, the design and sales.</p><p>Built for schools, not students: once a school signs a data processing agreement, StudySync handles its students’ data as the school’s GDPR processor.</p><p>Android app on Google Play in the Netherlands and Belgium since November 2026.</p><p>Presented StudySync at a practoraat session at Vista college, December 2026. In private beta, working toward the first paying school.</p></div></li>
+<li><span class="when">2024</span><h3>Intern, Reinforcement Learning, Zuyd Data Intelligence</h3><p class="cv-m">Internship during MBO studies</p><div class="cv-u"><p><strong>C.A.R.L. autonomous vehicle:</strong> trained an agent in simulation and moved it to a vehicle I built myself, with distance sensors (sim-to-real).</p><p><strong>Flappy Bird AI:</strong> PPO agent; its best model scores a median of 356 and a mean of 294.9 over 30 seeded test games.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/Flappybird-Reinforcement-learning" target="_blank" rel="noopener">Flappy Bird AI on GitHub</a></p></li>
+<li><span class="when">Before and during studies</span><h3>Hospitality and food production</h3><p class="cv-m">Vermaat (Discovery Museum), Delifrance, Kromme Toeter, Wok Parkstad Plaza, Sofine Foods</p><div class="cv-u"><p>Café, all-round hospitality and production work: speed, precision and teamwork under pressure.</p></div></li>
 </ol>
 </section>
 
 <section class="sec wrap cs">
 <div class="sh"><h2 class="fh tt"><span class="t">Projects</span></h2></div>
 <ol class="dates cvl" aria-label="Projects">
-<li><span class="when">Apr 2026 to now</span><b>StudySync</b><p class="cv-m">Full-stack study platform · Next.js, Express, PostgreSQL, Android</p><div class="cv-u"><p>A student connects Moodle or Canvas once; every course week becomes flashcards, a weekly quiz and a summary, written by Claude and marked as AI-made.</p><p>About 690 commits, 92 merged pull requests and 4,000+ automated tests, all written by AI agents from my specifications, checked by reviewer agents, then tested by me in the app.</p><p>Next.js 16 and React 19 on Vercel, Express API in TypeScript on Railway, PostgreSQL on Supabase, Android app through Capacitor, GitHub Actions on every pull request.</p><p>Four learning platforms on one course model: Moodle (live), Canvas (tested end to end), Blackboard Learn (built), Brightspace (in progress). Each school’s data is kept separate.</p><p>Adversarial review: ten attacker agents raised 24 issues, 20 held up, and all 20 were fixed.</p></div><p class="cv-a"><a href="studysync">Read the case</a><a href="https://github.com/DevCrazyCube/studysync-showcase" target="_blank" rel="noopener">studysync-showcase on GitHub</a></p></li>
-<li><span class="when">2026</span><b>SI</b><p class="cv-m">Open-source desktop app for running coding agents · Electron · MIT license</p><div class="cv-u"><p>One window for every coding-agent session (Claude Code, Codex, Gemini CLI), sorted by which one needs you: an approval, a reply or a review.</p><p>One tmux session per agent, a command-line tool that answers from the live sessions, and an Android companion app over SSH.</p></div><p class="cv-a"><a href="si">Read the case</a><a href="https://github.com/DevCrazyCube/super-intelligence" target="_blank" rel="noopener">super-intelligence on GitHub</a></p></li>
-<li><span class="when">Dec 2026 to now</span><b>Agent Skills Library</b><p class="cv-m">Shared skills for Claude Code, Codex and Gemini CLI · open source</p><div class="cv-u"><p>19 public skills every coding agent on my machine reads before it works: design process, UX rules, web performance, leak-free research and picking up unfinished work.</p><p>A curator agent turns recurring mistakes and my corrections into rules every night. Every change is privacy-checked and pushed to GitHub automatically.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/agent-skills" target="_blank" rel="noopener">agent-skills on GitHub</a></p></li>
-<li><span class="when">Jun 2026</span><b>Piper</b><p class="cv-m">Learning-analytics data pipeline · four-person Zuyd project · Python, FastAPI, PostgreSQL, React</p><div class="cv-u"><p>My part: the dashboard, front end and back end, and the security pillar: pseudonymised people with encrypted ids, aggregate-only analytics, row-level security, an audit log and erasure.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/piper" target="_blank" rel="noopener">piper on GitHub</a></p></li>
-<li><span class="when">Nov 2026 to now</span><b>Smart-contract security research</b><p class="cv-m">Bug bounty programs on Immunefi, Sherlock and Cantina · Foundry</p><div class="cv-u"><p>Agent workflow that ranks live programs on code age, audits and payout, then sends reviewer agents and a red team at one target. A lead only counts with a passing proof of concept.</p><p>Reviewed more than a dozen DeFi codebases, among them SSV Network, Morpho and Lido, with mainnet-fork tests and real-state fuzzing. One invariant bypass in a swap SDK proven.</p></div></li>
-<li><span class="when">2026</span><b>Trading Research Lab</b><p class="cv-m">Framework for testing trading strategies · public repository</p><div class="cv-u"><p>Strategies are frozen and hashed before they see data, holdouts stay sealed until the final test, and nothing places real orders.</p><p>16 pre-registered strategy books on FX, ETFs and crypto and 6.4 million simulated trades, with the losses reported as plainly as the wins.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/trading-research-lab" target="_blank" rel="noopener">trading-research-lab on GitHub</a></p></li>
-<li><span class="when">2026</span><b>VitalMap</b><p class="cv-m">Data visualisation · Flask, D3.js</p><div class="cv-u"><p>Interactive world map of births and deaths per country, from 1950 to the UN projections for 2100.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/VitalMap" target="_blank" rel="noopener">VitalMap on GitHub</a></p></li>
+<li><span class="when">Apr 2026 to now</span><h3>StudySync</h3><p class="cv-m">Full-stack study platform · Next.js, Express, PostgreSQL, Android</p><div class="cv-u"><p>A student connects Moodle or Canvas once; every course week becomes flashcards, a weekly quiz and a summary, written by Claude and marked as AI-made.</p><p>About 690 commits, 92 merged pull requests and 4,000+ automated tests, all written by AI agents from my specifications, checked by reviewer agents, then tested by me in the app.</p><p>Next.js 16 and React 19 on Vercel, Express API in TypeScript on Railway, PostgreSQL on Supabase, Android app through Capacitor, GitHub Actions on every pull request.</p><p>Four learning platforms on one course model: Moodle (live), Canvas (tested end to end), Blackboard Learn (built), Brightspace (in progress). Each school’s data is kept separate.</p><p>Adversarial review: ten attacker agents raised 24 issues, 20 held up, and all 20 were fixed.</p></div><p class="cv-a"><a href="studysync">Read the case</a><a href="https://github.com/DevCrazyCube/studysync-showcase" target="_blank" rel="noopener">studysync-showcase on GitHub</a></p></li>
+<li><span class="when">2026</span><h3>SI</h3><p class="cv-m">Open-source desktop app for running coding agents · Electron · MIT license</p><div class="cv-u"><p>One window for every coding-agent session (Claude Code, Codex, Gemini CLI), sorted by which one needs you: an approval, a reply or a review.</p><p>One tmux session per agent, a command-line tool that answers from the live sessions, and an Android companion app over SSH.</p></div><p class="cv-a"><a href="si">Read the case</a><a href="https://github.com/DevCrazyCube/super-intelligence" target="_blank" rel="noopener">super-intelligence on GitHub</a></p></li>
+<li><span class="when">Nov 2026 to now</span><h3>Agent Skills Library</h3><p class="cv-m">Shared skills for Claude Code, Codex and Gemini CLI · open source</p><div class="cv-u"><p>19 public skills every coding agent on my machine reads before it works: design process, UX rules, web performance, leak-free research and picking up unfinished work.</p><p>A curator agent turns recurring mistakes and my corrections into rules every night. Every change is privacy-checked and pushed to GitHub automatically.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/agent-skills" target="_blank" rel="noopener">agent-skills on GitHub</a></p></li>
+<li><span class="when">Jun 2026</span><h3>Piper</h3><p class="cv-m">Learning-analytics data pipeline · four-person Zuyd project · Python, FastAPI, PostgreSQL, React</p><div class="cv-u"><p>I built the data pipeline and both the front end and back end of the dashboard. My three teammates focused on research.</p><p>I used encrypted IDs to pseudonymise records and limited analytics to aggregates. I also implemented row-level security, an audit log and data erasure.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/piper" target="_blank" rel="noopener">piper on GitHub</a></p></li>
+<li><span class="when">Nov 2026 to now</span><h3>Smart-contract security research</h3><p class="cv-m">Bug bounty programs on Immunefi, Sherlock and Cantina · Foundry</p><div class="cv-u"><p>An agent workflow that ranks live programs on code age, audits and payout, then sends reviewer agents and a red team at one target; with it I reviewed more than a dozen DeFi codebases, among them SSV Network, Morpho and Lido.</p></div></li>
+<li><span class="when">2026</span><h3>Trading Research Lab</h3><p class="cv-m">Framework for testing trading strategies · public repository</p><div class="cv-u"><p>Strategies are frozen and hashed before they see data, holdouts stay sealed until the final test, and nothing places real orders.</p><p>16 pre-registered strategy books on FX, ETFs and crypto, with the losses reported as plainly as the wins.</p><p>A separate test of minute-scale momentum on BTC, ETH and SOL: 6.4 million simulated trades, and every pair loses after costs.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/trading-research-lab" target="_blank" rel="noopener">trading-research-lab on GitHub</a></p></li>
+<li><span class="when">2026</span><h3>VitalMap</h3><p class="cv-m">Data visualisation · Flask, D3.js</p><div class="cv-u"><p>Interactive world map of births and deaths per country, from 1950 to the UN projections for 2100.</p></div><p class="cv-a"><a href="https://github.com/DevCrazyCube/VitalMap" target="_blank" rel="noopener">VitalMap on GitHub</a></p></li>
 </ol>
 </section>
 
@@ -1223,14 +1243,9 @@ if (!RM && window.Lenis) {
   gsap.ticker.lagSmoothing(0);
 }
 // The colour comparison is only for local review.
-const hdr = $('.top'), menu = $('.menu'), nav = $('#navigation');
-if (!/(^|\.)github\.io$/i.test(location.hostname)) {
-  const bar = document.createElement('div');
-  bar.className = 'bgsw';
-  bar.setAttribute('role', 'group');
-  bar.setAttribute('aria-label', 'Page colour');
-  bar.innerHTML = '<button type="button" data-v="white">White</button><button type="button" data-v="black">Black</button>';
-  nav.appendChild(bar);
+const hdr = $('.top'), menu = $('.menu');
+if (document.documentElement.classList.contains('preview')) {
+  const bar = $('.bgsw', hdr);
   const set = value => {
     const light = value === 'white';
     document.documentElement.classList.toggle('lt', light);
@@ -1275,27 +1290,17 @@ const goTo = (target, immediate) => {
   else window.scrollTo(0, pos);
 };
 
-/* SI's paint in the hero, the closing panel and SI's page */
-[...['#hero-paint', '#end-paint', '#si-paint', '#about-say', '#about-tank'].map(s => $(s)), ...$$('.liquid'), ...$$('.endp'), ...$$('.road-tube i'), ...$$('.fh'), ...$$('.chead .panel')].forEach(el => el && window.Paint && Paint.attach(el));
-$$('#hero-paint, #end-paint, .endp, .tank, .stage.lg, .vessel, .chead .panel, .vglass').forEach(el => el.insertAdjacentHTML('beforeend', '<i class="gls" aria-hidden="true"></i>'));
-$$('#end-paint, .endp, .tank').forEach(el => {
-  const t = document.createElement('div'); t.className = 'twin'; t.setAttribute('aria-hidden', 'true'); t.inert = true;
+/* The two glasses on each page. The closing copy supplies ink below its waterline. */
+const panels = $$('#hero-paint, #end-paint, .chead .panel, .endp');
+if (window.Paint) [...panels, ...$$('.road-tube i, .fh')].forEach(el => Paint.attach(el));
+panels.forEach(el => el.insertAdjacentHTML('beforeend', '<i class="gls" aria-hidden="true"></i>'));
+$$('#end-paint, .endp').forEach(el => {
+  const t = document.createElement('div');
+  t.className = 'twin'; t.setAttribute('aria-hidden', 'true'); t.inert = true;
   [...el.children].filter(c => !c.matches('canvas, .gls')).forEach(c => t.appendChild(c.cloneNode(true)));
   el.appendChild(t);
 });
-// How: the same, for a whole stage of tabs and rules. The copy is laid over the liquid's box and follows every switch
-{
-  const st = $('#stage'), si = st && $('.st-in', st);
-  if (si) {
-    const w = document.createElement('div'); w.className = 'stw'; w.setAttribute('aria-hidden', 'true'); w.inert = true;
-    const c = si.cloneNode(true);
-    c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-    c.querySelectorAll('[aria-controls], [aria-labelledby], [role]').forEach(e => { e.removeAttribute('aria-controls'); e.removeAttribute('aria-labelledby'); e.removeAttribute('role'); });
-    w.appendChild(c); st.appendChild(w);
-  }
-}
 
-/* videos play only while on screen */
 // the colour ring of a glow panel: the conic turns inside a still ring mask, big enough to cover the panel's corners
 const rro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--d', Math.ceil(Math.hypot(e.contentRect.width, e.contentRect.height) + 4) + 'px')));
 $$('.glow').forEach(g => { g.insertAdjacentHTML('beforeend', '<i class="rng" aria-hidden="true"><b></b></i>'); rro.observe(g); });
@@ -1320,19 +1325,14 @@ document.addEventListener('pointermove', e => {
   g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }, {passive: true});
 
-/* buttons lean toward the cursor; the showcases tilt toward it */
+/* Contact buttons lean towards the cursor. */
 if (fine && !RM) {
   $$('.mag').forEach(b => {
     const xTo = gsap.quickTo(b, 'x', {duration: .6, ease: 'elastic.out(1,.4)'}), yTo = gsap.quickTo(b, 'y', {duration: .6, ease: 'elastic.out(1,.4)'});
     b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .25); yTo((e.clientY - r.top - r.height / 2) * .35); });
     b.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
   });
-  $$('.show').forEach(s => {
-    const st = $('.stage', s); gsap.set(st, {transformPerspective: 1600});
-    const rx = gsap.quickTo(st, 'rotationX', {duration: .9, ease: 'power3'}), ry = gsap.quickTo(st, 'rotationY', {duration: .9, ease: 'power3'});
-    st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 5); rx(-((e.clientY - r.top) / r.height - .5) * 4); });
-    st.addEventListener('pointerleave', () => { rx(0); ry(0); });
-  });
+
 }
 
 /* ---------- a year on GitHub, drawn from the real calendar ---------- */
@@ -1386,7 +1386,6 @@ function fitName() {
   const room = H - (yr.offsetTop + yr.offsetHeight) - inset - 24 - SOC;
   // one line from edge to edge, as wide as the year above it; on a phone, two lines as wide as the panel
   nameEl.style.setProperty('--nfs', Math.min(100 * W / w100 * .995, room / (two ? 1.95 : 1.12)) + 'px');
-  $$('.htw .name').forEach(n => n.style.setProperty('--nfs', nameEl.style.getPropertyValue('--nfs')));
 }
 let rsz = 0;
 addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (page === 'home') { buildYear(); fitName(); ScrollTrigger.refresh(); } }, 120); });
@@ -1590,7 +1589,6 @@ function lq(host, o = {}) {
 }
 function clipOf(e, t) {
   const w = e.cv.clientWidth, h = e.cv.clientHeight, f = e.f * e.cap, k = e.k;
-  e.wp = null;
   if (f <= .001) return 'inset(100% 0 0 0)';
   if (f >= .999) return 'none';
   if (e.down) return `inset(0 0 ${((1 - f) * 100).toFixed(2)}% 0)`;
@@ -1624,17 +1622,10 @@ function clipOf(e, t) {
       poured = true;
     }
     if (foot && Math.abs(x - sx) < foot) continue;
-    const y = wave(x); pts.push(`${x.toFixed(1)}px ${y.toFixed(1)}px`); if (e.anti && poured) (e.wp || (e.wp = [])).push([x, y]);
+    const y = wave(x); pts.push(`${x.toFixed(1)}px ${y.toFixed(1)}px`);
   }
   pts.push(`${w}px ${h}px`);
   return `polygon(${pts.join(',')})`;
-}
-function antiOf(e) {
-  const f = e.f * e.cap;
-  if (f <= .001 || !e.wp) return f >= .999 ? 'inset(0 0 100% 0)' : 'none';
-  const [ox, oy] = e.ao, w = e.cv.clientWidth, P = [`${-ox}px ${-oy}px`, `${(w - ox).toFixed(1)}px ${-oy}px`];
-  for (let i = e.wp.length - 1; i >= 0; i--) P.push(`${(e.wp[i][0] - ox).toFixed(1)}px ${(e.wp[i][1] - oy).toFixed(1)}px`);
-  return `polygon(${P.join(',')})`;
 }
 gsap.ticker.add(() => {
   if (!LQ.length) return;
@@ -1649,25 +1640,24 @@ gsap.ticker.add(() => {
     // a calm surface at rest moves slowly: 30 frames a second show it; a scroll gets every frame
     if (e.k < .02 && e.f === e.last && t - (e.tc || 0) < .033) continue;
     e.tc = t;
-    if (e.anti) e.ao = [e.anti.offsetLeft, e.anti.offsetTop];
-    const c = clipOf(e, t); e.cv.style.clipPath = c; if (e.twin) e.twin.style.clipPath = c; if (e.anti) e.anti.style.clipPath = antiOf(e); e.last = e.f;
+    const c = clipOf(e, t); e.cv.style.clipPath = c; if (e.twin) e.twin.style.clipPath = c; e.last = e.f;
   }
 });
 ScrollTrigger.addEventListener('refresh', () => LQ.forEach(e => e.gainSet = false));
 const cl = v => typeof v === 'string' ? `clamp(${v})` : v;
 const BOTTOM = () => ScrollTrigger.maxScroll(window) - 2;   // the end of the page
 function fill(e, trigger, start, end) { if (e) e.st = gsap.fromTo(e, {f: 0}, {f: 1, ease: 'none', scrollTrigger: {trigger, start: cl(start), end: cl(end), scrub: .5}}).scrollTrigger; }
+// All pages run from the fully painted header to a glass at the end of the pipe.
 function pour(root) {
-  { const keep = LQ.filter(e => e.keep); LQ.length = 0; LQ.push(...keep); }
-  const P = PIPED();
-  // titles fill flat on a phone; on a desktop they are glass letters on the pipe network. The liquid words stay full.
-  $$('.fh', root).forEach(h => { if (h.classList.contains('inl') || (P && h.classList.contains('tt'))) return; fill(lq(h, {amp: 9}), h, 'top 88%', 'top 50%'); });
-  // the glass behind the work and the last panel: on a desktop the pipe decides when they start to fill
-  const work = lq($('#work-paint', root), {amp: 30}), end = lq($('#end-paint', root), {amp: 26}), tanks = $$('.tank', root).map(t => lq(t, {amp: 22}));
-  if (!P) { tanks.forEach(e => e && fill(e, e.host, 'top 85%', 'bottom 55%')); fill(work, '.vessel', 'top 65%', 'bottom bottom'); fill(end, '#end-paint', 'top 95%', BOTTOM); }
-  [['#about-say', {scale: 70, bez: 50}], ['#about-tank', {scale: 70, bez: 50}], ['.vessel', {scale: 90, bez: 56}], ['#end-paint', {scale: 80, bez: 52}]].forEach(([q, o]) => LG.watch($(q, root), o));
-  // the road: the liquid runs through a tube and lights each stop it reaches (on a desktop the network does it)
-  if (!P) roadFill(root);
+  const home = root.id === 'p-home', piped = PIPED();
+  const end = $('#end-paint, .endp', root);
+  const pool = lq(end, {amp: 26});
+  if (!piped) {
+    $$('.fh', root).forEach(h => fill(lq(h, {amp: 9}), h, home ? 'top 88%' : 'top 92%', home ? 'top 50%' : 'top 60%'));
+    fill(pool, end, 'top 95%', BOTTOM);
+    roadFill(root);
+  }
+  $$('.contact h2', root).forEach(h => words(h, {stagger: .04}));
 }
 // the road on a phone: the liquid runs through a flat tube and lights each stop it reaches
 function roadFill(root) {
@@ -1681,10 +1671,6 @@ function roadFill(root) {
 }
 
 
-
-/* ---------- liquid glass: a displacement map per box bends what's behind its rim (Chrome); elsewhere a plain blur ---------- */
-// the glass is CSS: blur and the pipe glass's rims (an SVG lens here cost most of the scroll's frame time)
-const LG = {watch() {}};
 
 /* ---------- the pipe network (desktop): one glass line leaves the cup and runs down the page, and everything that fills hangs off it ---------- */
 const PIPED = () => !!window.THREE && !RM;
@@ -1981,7 +1967,7 @@ const makeNET = () => {
     const road = $('.road-tube', pg), nodes = $$('.stops .node', pg);
     if (road && nodes.length) {
       // a phone has no room for stairs: each step gets a tick off the trunk, like the dates
-      if (PH) $$('.stops li', pg).forEach(li => { const t = box($('time, .when, b', li)); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: t.l - 10, li}); });
+      if (PH) $$('.stops li', pg).forEach(li => { const t = box($('time, .when, h3', li)); taps.push({kind: 'tick', y: t.t + Math.min(t.h / 2, 13), x: t.l - 10, li}); });
       else { const rt = box(road); taps.push({kind: 'road', y: rt.t + rt.h / 2}); }
     }
     // About's two glasses stand side by side under the title. Each feed runs along under the title and drops into its
@@ -2170,29 +2156,8 @@ ON3 = () => {
 };
 ScrollTrigger.addEventListener('refresh', () => NET && !HOLD && NET.build());
 
-// how: scrolling through the run walks the four lessons and fills the stage; a tab jumps to its lesson
-function howRun(root) {
-  const run = $('#howRun', root), L = lq($('#stage-paint', root), {amp: 24});
-  if (!run) return;
-  if (L) L.twin = $('.stw', root);
-  mm.add('(min-width: 981px)', () => {
-    // the liquid waits for the feed (the pipe's gate), then rises as the rules come up the screen, full by the time
-    // the second one is read, so most of the reading is on full colour
-    const st = ScrollTrigger.create({trigger: '#stage', start: 'top 75%', end: 'center 45%', invalidateOnRefresh: true, onUpdate: t => {
-      if (!L) return;
-      const tf = NET && PIPED() && !NET.gate ? 0 : Math.min(1, .25 + t.progress * 1.1);
-      if (tf !== L._t) { L._t = tf; gsap.to(L, {f: tf, duration: .8, ease: 'power2.out', overwrite: true}); }
-    }});
-    if (L) L.st = st;
-  });
-  // the feed reaches the glass when its top is ~40% down the screen; from there the liquid climbs fast
-  mm.add('(max-width: 980px)', () => fill(L, '#stage', PIPED() ? 'top 38%' : 'top 80%', 'top -10%'));
-  const cp = $$('.stw .st-p', root);
-  $$('.st-in .st-p', root).filter(p => !p.closest('.stw')).forEach((p, i) => cp[i] && gsap.from([p, cp[i]], {y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: {trigger: p, start: 'top 88%', once: true}}));
-}
-
 /* ---------- motion per page; leaving a page undoes its animations ---------- */
-let ctx = null, mm = gsap.matchMedia();
+let ctx = null;
 // Lighthouse, Dec 2026: on a slow phone the hero's name painted at 10.5 s, because the whole page (the pipe, ~100 line
 // reveals, every scroll trigger) was set up before the intro's first frame. A first visit now plays the intro first
 // and sets the rest up when it ends, or at the first scroll, key or touch, whichever comes first.
@@ -2225,62 +2190,51 @@ function words(el, opts = {}) {
   return gsap.from(s.chars, {yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: opts.stagger || .02, scrollTrigger: opts.trigger === false ? null : {trigger: el, start: 'top 86%'}});
 }
 function heads(root) { $$('h2', root).forEach(h => { if (h.closest('.contact') || h.classList.contains('nohead') || (h.classList.contains('tt') && PIPED())) return; if (!h.querySelector('.rb')) words($('.t', h) || h); else gsap.from(h, {y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: h, start: 'top 86%'}}); }); }
-// every piece of text that has no motion of its own comes in as you reach it: a paragraph a line at a time, a label
-// or a name as one piece. Text inside something that already moves, or that is drawn twice (the last panel), is left alone
+// Leave line wrapping, links and every element measured by the pipe alone.
+// Only animate content entering the viewport. A jump or keyboard focus shows it immediately.
 function reveal(root) {
-  if (RM) return;
-  const skip = 'header.top, footer, .chead, .contact, .twin, .stw, #stage, .tank, .sk, .term, .code, [aria-hidden="true"], .scr-ph, .yr, .pj-n, .kv, .lab-r, .lab-k, .ab4-on';
-  const busy = el => { for (let a = el; a && a !== root; a = a.parentElement) if (gsap.getTweensOf(a).length) return true; return false; };
-  const c = ctx, tok = BUILD, vh = innerHeight;
-  // what is already on screen stays as it is; the rest is split and hidden half a screen before it arrives, plays at 90%
-  // of the screen, and is put back together when it has played
-  const els = $$('p, h3, figcaption, li > b, li > .when, li > time, .st-file', root).filter(el => el.offsetParent && el.textContent.trim() && !el.closest(skip) && !el.closest('.fh') && !el.querySelector('.fh') && !busy(el)).filter(el => el.getBoundingClientRect().top > vh);
-  // it plays once its top is above 90% of the screen, checked on scroll: an observer missed lines a fast scroll took
-  // from below the screen to above it between two frames, and left them hidden
-  const pend = new Set();
-  let raf = 0;
-  const chk = () => { for (const el of pend) if (el.getBoundingClientRect().top < innerHeight) { pend.delete(el); el._rv && el._rv.play(); } if (!pend.size) removeEventListener('scroll', onS); };
-  const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; chk(); }); };
-  const prep = new IntersectionObserver(es => es.forEach(x => {
-    if (!x.isIntersecting) return; prep.unobserve(x.target); if (tok !== BUILD || !c) return;
-    const el = x.target;
-    c.add(() => {
-      if (el.matches('p, h3') && el.textContent.trim().length > 40 && !el.querySelector('.fh, canvas')) {
-        const sp = SplitText.create(el, {type: 'lines', aria: 'none'});
-        el._rv = gsap.from(sp.lines, {y: 22, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, paused: true, onComplete: () => sp.revert()});
-      } else el._rv = gsap.from(el, {y: 16, opacity: 0, duration: .9, ease: 'expo.out', paused: true, clearProps: 'transform,opacity'});
-    });
-    pend.add(el); addEventListener('scroll', onS, {passive: true}); chk();
-  }), {rootMargin: '0px 0px 60% 0px'});
-  els.forEach(el => prep.observe(el));
-  RVO.push(prep, {disconnect() { pend.clear(); removeEventListener('scroll', onS); cancelAnimationFrame(raf); }});
-}
-function rise(sel, root, trigger, stagger = .08) { const els = $$(sel, root); if (els.length) gsap.from(els, {y: 34, opacity: 0, duration: 1.1, ease: 'expo.out', stagger, scrollTrigger: {trigger: trigger || els[0], start: 'top 86%'}}); }
-function parallax(root) {
-  $$('[data-par]', root).forEach(el => {
-    const host = el.closest('.panel, .stage') || el;
-    gsap.fromTo(el, {yPercent: -(+el.dataset.par)}, {yPercent: +el.dataset.par, ease: 'none', scrollTrigger: {trigger: host, start: 'top bottom', end: 'bottom top', scrub: true}});
+  const media = '.pj-m, .film .fm, .sk-deck, .sk-p';
+  const text = '.sh .lead, .ab4-say, .ab4-how, .ab4-on, .ab4 .kv > div, .pj-d, .pj .kv > div, .pj .btn, .rl-b, .how-foot, .sk-side, .sk-nav, .dates h3, .dates p, .stops h3, .stops p, .prose > p, .lm p';
+  const generation = BUILD;
+  const observer = new IntersectionObserver(entries => {
+    if (generation !== BUILD) return;
+    for (const {target, isIntersecting, boundingClientRect: rect} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (rect.top < innerHeight * .3 || target.matches(':focus-within') || matchMedia('print').matches) continue;
+      target.classList.add(target.matches(media) ? 'media-in' : 'text-in');
+    }
   });
+  for (const el of $$(text + ', ' + media, root)) {
+    if (el.offsetHeight && el.getBoundingClientRect().top >= innerHeight) observer.observe(el);
+  }
+  RVO.push(observer);
+}
+function content(root) {
+  heads(root);
+  pour(root);
+  reveal(root);
 }
 let introEnd = null;
 function heroFill(hero, intro) {
-  const nm = $('.name', hero), cvs = $('canvas.paint', hero);
-  if (!nm || !cvs || !window.Paint) return null;
+  const cvs = $('canvas.paint', hero);
+  if (!cvs || !window.Paint) return null;
   const W = hero.clientWidth, H = hero.clientHeight; if (!W || !H) return null;
   // where the trunk leaves the cup (the same sums as the pipe network): on the straight part of the bottom edge
   const PH = innerWidth <= 980, hl = hero.getBoundingClientRect().left, lane = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lane')) || 56;
   const cr = parseFloat(getComputedStyle(hero).borderBottomLeftRadius) || 34, X = PH ? 0 : hl + lane / 2, Ox = Math.max(X, hl + cr + (PH ? 9 : 11) * 1.8) - hl;
-  const tw = document.createElement('div'); tw.className = 'htw'; tw.setAttribute('aria-hidden', 'true'); tw.inert = true;
-  const c = document.createElement('div'); c.className = 'name'; c.innerHTML = nm.innerHTML; c.style.cssText = nm.style.cssText; tw.appendChild(c);
-  hero.appendChild(tw);
-  const e = lq(hero, {amp: 24, hit: true, sx: Ox / W, swell: 1.4, hr: Math.max(80, W * .08)}); if (!e) { tw.remove(); return null; }
-  e.keep = true; e.twin = tw; e.anti = nm; e.ao = [nm.offsetLeft, nm.offsetTop];
-  cvs.style.clipPath = tw.style.clipPath = 'inset(100% 0 0 0)'; hero.classList.add('fillin');
+  const e = lq(hero, {amp: 24, hit: true, sx: Ox / W, swell: 1.4, hr: Math.max(80, W * .08)});
+  if (!e) return null;
+  cvs.style.clipPath = 'inset(100% 0 0 0)';
+  hero.classList.add('fillin');
   const D = PH ? 1.9 : 2.1, at = f => D * Math.acos(1 - 2 * Math.min(1, Math.max(0, f))) / Math.PI;   // when the level (sine in-out) reaches f
   const finish = () => {
-    if (!tw.isConnected) return;
+    if (introEnd !== finish) return;
     const i = LQ.indexOf(e); if (i >= 0) LQ.splice(i, 1);
-    cvs.style.clipPath = ''; nm.style.clipPath = ''; tw.remove(); hero.classList.remove('fillin'); introEnd = null;
+    lqo.unobserve(hero);
+    cvs.style.clipPath = '';
+    hero.classList.remove('fillin');
+    introEnd = null;
   };
   introEnd = finish;
   intro.fromTo(e, {f: 0}, {f: 1, duration: D, ease: 'sine.inOut'}, 0);
@@ -2292,8 +2246,7 @@ const builders = {
   home(root, first) {
     const hero = $('#hero-paint'), R = parseFloat(getComputedStyle(hero).borderTopLeftRadius) || 30;
     const intro = gsap.timeline({delay: first ? .15 : .05});
-    // a first visit to the top of home: the glass starts empty and fills from the outlet the pipe leaves by; the name is
-    // there from the first frame, light on the empty glass and dark where the liquid stands. Any other visit: the panel opens.
+    // The outlet feeds the glass on the first visit. Later visits open the full panel.
     const T = (first && location.hash.length <= 1 && scrollY <= 10 && heroFill(hero, intro)) || null;
     if (!T) {
       intro.fromTo(hero, {clipPath: 'inset(14% 18% 14% 18% round 44px)'}, {clipPath: `inset(0% 0% 0% 0% round ${R}px)`, duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath'});
@@ -2311,38 +2264,7 @@ const builders = {
     const cnt = {v: 0};
     intro.to(cnt, {v: GH.total, duration: T ? 1.3 : 1.7, ease: 'power3.out', onUpdate: () => $('#ghN').textContent = Math.round(cnt.v).toLocaleString('en-GB')}, at.hm);
     if (first) intro.from($$('.top .in > *'), {y: -20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06}, at.nav);
-    after(intro, () => {
-    heads(root);
-    $$('.sh .lead', root).forEach(p => gsap.from(p, {y: 24, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: p, start: 'top 88%'}}));
-    // the showcases open as they arrive, and their footage drifts
-    $$('.show', root).forEach(s => {
-      const st = $('.stage', s);
-      gsap.from($$('.pn-t .meta, .pn-t .btn', s), {y: 24, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: s, start: 'top 70%'}});
-      gsap.from($$('.phone, .win', st), {y: 140, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: {trigger: s, start: 'top 72%'}});
-    });
-    parallax(root);
-    gsap.from(['.sk-l', '.sk .vend', '.sk-p', '.sk-deck', '.sk-nav'], {y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: '.sk', start: 'top 98%'}});
-    // the README cards arrive together, then their pictures settle
-    // site34: each project's footage rises as it arrives; the facts and the lab's results come in a line at a time
-    $$('.pj', root).forEach(pj => {
-      const m = $('.pj-m', pj); if (m) gsap.from(m, {y: 90, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: {trigger: pj, start: 'top 80%', once: true}, clearProps: 'transform,opacity'});
-      // the name only fades: the pipe measures where it stands, so it must not be moved when the pipe is built
-      gsap.from($('.pj-n', pj), {opacity: 0, duration: 1.2, ease: 'power2.out', scrollTrigger: {trigger: pj, start: 'top 82%', once: true}, clearProps: 'opacity'});
-      gsap.from($$('.kv>div, .btn, .lab-k, .lab-r>div', pj), {y: 22, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06, scrollTrigger: {trigger: pj, start: 'top 82%', once: true}, clearProps: 'transform,opacity'});
-    });
-    gsap.from($$('.ab4-on, .ab4 .kv>div', root), {y: 22, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: {trigger: '.ab4-row', start: 'top 85%', once: true}, clearProps: 'transform,opacity'});
-    $$('.tank', root).forEach(t => gsap.from(t, {opacity: 0, duration: 1.4, ease: 'power2.out', scrollTrigger: {trigger: t, start: 'top 90%'}}));
-    // the timeline draws down as you read, and each step lights when the line reaches it
-    const end = $('#end-paint');
-    $$('#contact h2').forEach(h => words(h, {stagger: .04}));
-    pour(root);
-    howRun(root);
-    LG.watch($('#stage', root), {scale: 80, bez: 54});
-    // each rule arrives as an added line
-    $$('.df-l', root).forEach(l => gsap.fromTo(l, {backgroundSize: '0% 100%'}, {backgroundSize: '100% 100%', duration: 1.2, ease: 'expo.out', scrollTrigger: {trigger: l, start: 'top 85%'}}));
-    $$('.ls', root).forEach(l => gsap.from($$('.ls-h, .ls-b', l), {y: 36, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: l, start: 'top 84%'}}));
-    reveal(root);
-    }, first);
+    after(intro, () => content(root), first);
   },
   case(root, first) {
     const P = $('.chead .panel', root), R = parseFloat(getComputedStyle(P).borderTopLeftRadius) || 30;
@@ -2351,25 +2273,7 @@ const builders = {
     t.add(words($('.chead h1', root), {trigger: false, stagger: .04}), .55);
     t.from($$('.ctext .d, .ctext .lbl, .chead .back', root), {y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06}, .8);
     const cm = $$('.chead .cmedia', root); if (cm.length) t.from(cm, {y: 80, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .1}, .7);
-    after(t, () => {
-    heads(root);
-    parallax(root);
-    LQ.length = 0;
-    // on a desktop the titles are glass on the pipe, and the pipe fills the glasses; on a phone they fill as you scroll
-    const PP = PIPED();
-    $$('.fh', root).forEach(h => { if (PP && h.classList.contains('tt')) return; fill(lq(h, {amp: 9}), h, 'top 92%', 'top 60%'); });
-    $$('.vessel>.liquid', root).forEach(l => { const e = lq(l, {amp: 22}); if (!PP) fill(e, l.parentElement, 'top 70%', 'bottom 70%'); LG.watch(l.parentElement, {scale: 90, bez: 56}); });
-    if (!PP) roadFill(root);
-    const endp = $('.endp', root); if (endp) { const e = lq(endp, {amp: 26}); if (!PP) fill(e, endp, 'top 95%', BOTTOM); LG.watch(endp, {scale: 80, bez: 52}); $$('.cend h2', root).forEach(h => words(h, {stagger: .04})); }
-    rise('.film .fm, .film .prose', root, $('.film', root));
-    rise('.points > div', root, $('.points', root));
-        const strip = $('#strip', root);
-    if (strip) mm.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', () => {
-      const track = $('.track', strip);
-      gsap.to(track, {x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: {trigger: strip, start: 'center center', end: () => '+=' + (track.scrollWidth - innerWidth), pin: true, scrub: true, invalidateOnRefresh: true}});
-    });
-    reveal(root);
-    }, first);
+    after(t, () => content(root), first);
   }
 };
 
@@ -2405,10 +2309,11 @@ if (PATHS) try {
 function showPage(name, first) {
   BUILD++; HOLD = false; RVO.splice(0).forEach(o => o.disconnect());
   if (introEnd) introEnd();
+  $$('.page.on .text-in, .page.on .media-in').forEach(el => el.classList.remove('text-in', 'media-in'));
   if (!first) T3();
   if (NET) NET.show(true);
   if (ctx) ctx.revert();
-  mm.revert(); mm = gsap.matchMedia();
+  lqo.disconnect(); LQ.length = 0;
   ScrollTrigger.getAll().forEach(s => s.kill());
   $$('.page').forEach(p => p.classList.toggle('on', p.id === PAGES[name]));
   const root = document.getElementById(PAGES[name]);
