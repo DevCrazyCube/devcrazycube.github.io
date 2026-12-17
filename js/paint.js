@@ -213,11 +213,13 @@ function ensure(r, now) {
   if (!g) { r.failed = true; return null }
   r.gl = g; g.placed(now); return g;
 }
+const shown = c => c.checkVisibility ? c.checkVisibility({visibilityProperty: true, checkVisibilityCSS: true}) : c.offsetWidth > 0;
 function loop(now) {
   raf = 0;
   let live = false;
   for (const r of pool) {
     if (!r.vis || !r.dc.isConnected || document.hidden) continue;
+    if (!shown(r.dc)) continue;   // a canvas nobody can see (a title drawn by the pipe, a hidden tube) costs nothing
     r.seen = now;
     const g = ensure(r, now); if (!g) continue;
     if (r.splats.length) g.splats.push(...r.splats.splice(0));
