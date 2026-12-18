@@ -357,9 +357,7 @@ html{overflow-anchor:none}
 @keyframes hmIn{from{opacity:0;transform:scale(0)}}
 #hero-paint.fillin{background:linear-gradient(172deg,rgb(255 255 255/.1),rgb(255 255 255/0) 30%),linear-gradient(160deg,rgb(167 139 250/.1),rgb(125 150 250/.04) 60%),rgb(21 17 34/.94)}
 /* The name remains one layer as the wave passes beneath it. */
-#hero-paint .name { color:var(--page); transition:text-shadow var(--quick) }
-#hero-paint.fillin .name { text-shadow:0 2px 3px rgb(172 151 255 / .24), 0 6px 24px rgb(141 163 255 / .18) }
-.lt #hero-paint.fillin .name { text-shadow:0 2px 3px rgb(56 37 128 / .23), 0 8px 24px rgb(67 47 145 / .18) }
+#hero-paint .name { color:var(--page) }  /* no shadow: on the empty white glass it drew grey ghost letters before the paint came */
 .cs{padding-block:clamp(72px,7.5vw,124px) 0}
 :root.lt{color-scheme:light;--ink:#16131c;--ink2:#4f495e;--ink3:#6e6879;--line:rgb(22 19 28/.08);--line2:rgb(22 19 28/.13);--acc:#6a4fe0;
 --page-rgb:252 251 254;--sf:#fff;--sf2:#f6f5f9;--bd:#e3e0ea;--bd2:#eceaf1;
